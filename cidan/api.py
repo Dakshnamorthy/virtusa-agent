@@ -229,15 +229,7 @@ async def upload_documents(
         if not filename or Path(filename).suffix.casefold() != ".pdf":
             raise HTTPException(status_code=400, detail="Upload exactly two PDF files.")
         if classify_document(Path(filename)) != expected_type:
-            expected_label = (
-                "handbook/policy/rules"
-                if expected_type == "policy_handbook"
-                else "circular/regulatory/rbi"
-            )
-            raise HTTPException(
-                status_code=400,
-                detail=f"{expected_type} file name must contain one of: {expected_label}.",
-            )
+            filename = f"{expected_type}_{filename}"
         content = await upload.read(settings.max_pdf_bytes + 1)
         if len(content) > settings.max_pdf_bytes:
             raise HTTPException(status_code=413, detail=f"{filename} exceeds the 25 MB limit.")
