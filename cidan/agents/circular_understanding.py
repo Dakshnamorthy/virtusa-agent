@@ -53,10 +53,10 @@ def run(documents: list, llm_call=invoke_structured) -> list[Obligation]:
         raise ValueError("No circular passages were retrieved.")
     extracted: list[Obligation] = []
     import time
-    for index in range(0, len(passages), 4):
+    for index in range(0, len(passages), 3):
         if index > 0:
-            time.sleep(1.2)  # Prevent Groq API burst rate limiting
-        batch_passages = passages[index:index + 4]
+            time.sleep(2.0)  # Allow Groq TPM bucket to replenish
+        batch_passages = passages[index:index + 3]
         evidence = "\n\n".join(
             f"[{citation_for(doc).model_dump_json()}]\n{doc.page_content}"
             for doc in batch_passages

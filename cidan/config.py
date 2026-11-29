@@ -56,9 +56,7 @@ def get_settings() -> Settings:
     return Settings(
         groq_api_key=os.getenv("GROQ_API_KEY") or None,
         cidan_access_token=os.getenv("CIDAN_ACCESS_TOKEN") or None,
-        llm_model="llama-3.1-8b-instant"
-        if os.getenv("LLM_MODEL") in ("qwen/qwen3.8-27b", "qwen3.8-27b", None, "")
-        else os.getenv("LLM_MODEL", "llama-3.1-8b-instant"),
+        llm_model=os.getenv("LLM_MODEL", "qwen/qwen3.8-27b"),
         embedding_model=os.getenv("EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5"),
         chroma_persist_directory=chroma_dir,
         outputs_directory=outputs_dir,
