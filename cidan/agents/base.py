@@ -17,7 +17,7 @@ def structured_llm(schema: type[T]) -> Any:
         groq_api_key=settings.groq_api_key,
         timeout=settings.llm_timeout_seconds,
         max_tokens=settings.llm_max_output_tokens,
-        max_retries=2,
+        max_retries=5,
         temperature=0,
     )
     return model.with_structured_output(schema, method="json_schema")
