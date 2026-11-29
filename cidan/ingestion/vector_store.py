@@ -25,6 +25,8 @@ def ingest(settings: Settings | None = None) -> dict[str, object]:
     active = settings or get_settings()
     pages = load_source_pdfs(active)
     chunks = split_documents(pages)
+    print(f"[INGESTION] 📄 Loaded {len(pages)} source pages. Chunked into {len(chunks)} passages.", flush=True)
+    print(f"[INGESTION] 🧠 Initializing FastEmbed embeddings with model '{active.embedding_model}'...", flush=True)
     store = create_vector_store(active)
     ids = [chunk.metadata["chunk_id"] for chunk in chunks]
     for document_type in {page.metadata["document_type"] for page in pages}:
@@ -32,7 +34,9 @@ def ingest(settings: Settings | None = None) -> dict[str, object]:
         previous_ids = previous.get("ids", [])
         if previous_ids:
             store.delete(ids=previous_ids)
+    print(f"[INGESTION] ⚡ Vectorizing & indexing {len(chunks)} document chunks on CPU with ChromaDB...", flush=True)
     store.add_documents(chunks, ids=ids)
+    print(f"[INGESTION] ✅ Vector store ingestion finished! Indexed {len(chunks)} chunks.", flush=True)
     manifest_path = active.chroma_persist_directory.parent / "ingestion_manifest.json"
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_documents: dict[str, dict[str, object]] = {}
