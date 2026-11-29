@@ -245,9 +245,11 @@ async def upload_documents(
         with tempfile.TemporaryDirectory(prefix=".cidan-upload-", dir=source_directory) as staging:
             staging_directory = Path(staging)
             for index, (_, filename, content) in enumerate(validated):
-                staged_path = staging_directory / f"validated-{index}.pdf"
+                staged_path = staging_directory / filename
                 staged_path.write_bytes(content)
-                load_pdf(staged_path, settings.max_pdf_bytes)
+                print(f"[CIDAN VIRTUSA AGENT] 🔍 Validating PDF text extractability: '{filename}' ({len(content)} bytes)...", flush=True)
+                docs = load_pdf(staged_path, settings.max_pdf_bytes)
+                print(f"[CIDAN VIRTUSA AGENT] ✓ Validated '{filename}': {len(docs)} readable pages extracted.", flush=True)
                 staged_files.append((staged_path, filename))
 
             for old_pdf in source_directory.glob("*.pdf"):
