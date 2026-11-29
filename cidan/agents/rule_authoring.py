@@ -27,8 +27,11 @@ def run(
     if not eligible:
         return []
     obligation_by_id = {item["obligation_id"]: item for item in obligations}
+    import time
     proposals = []
-    for finding in eligible:
+    for idx, finding in enumerate(eligible):
+        if idx > 0:
+            time.sleep(0.8)  # Prevent burst rate limiting
         item = obligation_by_id[finding.obligation_id]
         compact_obligation = {
             "obligation_id": item["obligation_id"],

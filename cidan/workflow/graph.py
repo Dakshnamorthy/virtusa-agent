@@ -83,8 +83,11 @@ def build_graph() -> Any:
             from cidan.ingestion.retrieval import retrieve
 
             print(f"[AGENT 2] 🔍 Cross-referencing {len(obligations)} obligations against bank internal policy handbook...", flush=True)
+            import time
             findings = []
             for idx, obligation in enumerate(obligations, start=1):
+                if idx > 1:
+                    time.sleep(0.8)  # Prevent burst rate limiting
                 query = (
                     f"{obligation.text} {obligation.applicability} "
                     f"{obligation.product_type} {obligation.required_action}"
