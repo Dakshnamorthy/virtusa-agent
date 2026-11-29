@@ -86,7 +86,15 @@ from cidan.services.rule_validation_service import (
 )
 from cidan.workflow.persistence import load_workflow, list_workflows
 
-logger = logging.getLogger(__name__)
+import sys
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+    stream=sys.stdout,
+)
+logger = logging.getLogger("cidan")
+logger.setLevel(logging.INFO)
 bearer_scheme = HTTPBearer(auto_error=False)
 app = FastAPI(
     title="CIDAN - Regulatory Circular to Live Rule Engine",
@@ -204,6 +212,12 @@ async def upload_documents(
     circular: UploadFile = File(..., description="Text-readable PDF circular/regulation"),
     _: None = Depends(require_access_token),
 ) -> dict[str, Any]:
+    print("\n" + "=" * 80, flush=True)
+    print(f"[CIDAN VIRTUSA AGENT] 📥 REQUEST RECEIVED: POST /documents/upload", flush=True)
+    print(f"[CIDAN VIRTUSA AGENT] 📄 Circular File: '{circular.filename}'", flush=True)
+    print(f"[CIDAN VIRTUSA AGENT] 📘 Handbook File: '{handbook.filename}'", flush=True)
+    print("=" * 80 + "\n", flush=True)
+
     settings = get_settings()
     uploads = [
         (handbook, "policy_handbook"),
@@ -250,11 +264,13 @@ async def upload_documents(
                 staged_path.replace(source_directory / filename)
     except (OSError, ValueError) as exc:
         logger.exception("Source PDF upload failed")
+        print(f"[CIDAN VIRTUSA AGENT] ❌ Upload validation failed: {exc}", flush=True)
         raise HTTPException(
             status_code=400,
             detail=f"Could not store or validate uploaded PDFs: {exc}",
         ) from exc
 
+    print(f"[CIDAN VIRTUSA AGENT] ✅ Both source PDFs validated & stored in {source_directory}. Ready for /ingest.", flush=True)
     return {
         "message": "Both source PDFs were stored. Run POST /ingest before analysis.",
         "documents": [
@@ -267,34 +283,51 @@ async def upload_documents(
 
 @app.post("/ingest")
 def ingest_documents(_: None = Depends(require_access_token)) -> dict[str, Any]:
+    print("\n" + "=" * 80, flush=True)
+    print(f"[CIDAN VIRTUSA AGENT] 📥 REQUEST RECEIVED: POST /ingest", flush=True)
+    print(f"[CIDAN VIRTUSA AGENT] 🔄 Chunking and vectorizing source PDFs into ChromaDB vector store...", flush=True)
+    print("=" * 80 + "\n", flush=True)
     try:
         from cidan.ingestion.vector_store import ingest
 
-        return ingest()
+        res = ingest()
+        print(f"[CIDAN VIRTUSA AGENT] ✅ Ingestion complete: {res.get('indexed_chunks', 0)} chunks vectorized.", flush=True)
+        return res
     except ConfigurationError as exc:
+        print(f"[CIDAN VIRTUSA AGENT] ❌ Configuration error during ingestion: {exc}", flush=True)
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except ValueError as exc:
+        print(f"[CIDAN VIRTUSA AGENT] ❌ Value error during ingestion: {exc}", flush=True)
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except FileNotFoundError as exc:
+        print(f"[CIDAN VIRTUSA AGENT] ❌ Files not found: {exc}", flush=True)
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:
         if isinstance(exc, ConfigurationError):
             raise HTTPException(status_code=503, detail=str(exc)) from exc
         logger.exception("Document ingestion failed")
+        print(f"[CIDAN VIRTUSA AGENT] ❌ Ingestion failed: {exc}", flush=True)
         raise HTTPException(status_code=502, detail="Ingestion failed; check local logs.") from exc
 
 
 @app.post("/workflows/analyze", status_code=201)
 def analyze(_: None = Depends(require_access_token)) -> dict[str, Any]:
+    print("\n" + "=" * 80, flush=True)
+    print(f"[CIDAN VIRTUSA AGENT] 📥 REQUEST RECEIVED: POST /workflows/analyze", flush=True)
+    print(f"[CIDAN VIRTUSA AGENT] 🚀 Starting 4 Autonomous Agents Execution Pipeline...", flush=True)
+    print("=" * 80 + "\n", flush=True)
     try:
         from cidan.services.workflow_service import execute_workflow
 
         result = execute_workflow()
+        print(f"[CIDAN VIRTUSA AGENT] ✅ Analysis workflow completed with stage: '{result.get('stage')}'", flush=True)
     except Exception as exc:
         logger.exception("Workflow execution failed unexpectedly")
+        print(f"[CIDAN VIRTUSA AGENT] ❌ Workflow execution failed: {exc}", flush=True)
         raise HTTPException(status_code=500, detail="Workflow failed; check local logs.") from exc
     if result.get("error"):
         status = 503 if "GROQ_API_KEY" in result["error"] else 502
+        print(f"[CIDAN VIRTUSA AGENT] ⚠️ Workflow finished with error: {result['error']}", flush=True)
         raise HTTPException(
             status_code=status,
             detail={"message": result["error"], "workflow_id": result["workflow_id"]},
@@ -668,13 +701,21 @@ def extract_circular_endpoint(
     if request.bank_id and request.bank_id != user.bank_id:
         raise HTTPException(status_code=403, detail="Cross-bank access denied.")
 
-    return extract_obligations_from_circular(
+    print("\n" + "=" * 80, flush=True)
+    print(f"[AGENT 1] 🤖 AGENT 1 RUNNING: Circular Understanding & Obligation Extraction...", flush=True)
+    print(f"[AGENT 1] 📄 Input: {request.filename or 'Regulatory Circular'} ({len(request.circular_text)} characters)", flush=True)
+    print("=" * 80 + "\n", flush=True)
+
+    extracted = extract_obligations_from_circular(
         circular_text=request.circular_text,
         circular_number=request.circular_number,
         authority=request.authority,
         filename=request.filename,
         bank_id=user.bank_id,
     )
+
+    print(f"[AGENT 1] ✅ AGENT 1 COMPLETED: Extracted {len(extracted)} obligations from circular!", flush=True)
+    return extracted
 
 
 @app.post(
@@ -756,6 +797,9 @@ def analyze_deltas_endpoint(
         )
 
     # 3. Execute Delta Analysis
+    print("\n" + "=" * 80, flush=True)
+    print(f"[AGENT 2] 🤖 AGENT 2 RUNNING: Policy Mapping & Delta Gap Analysis...", flush=True)
+    print(f"[AGENT 2] 🔍 Cross-referencing {len(bank_existing)} bank rules with {len(obligations)} regulatory obligations...", flush=True)
     result = run_delta_analysis(
         bank_id=user.bank_id,
         existing_rules=bank_existing,
@@ -764,6 +808,8 @@ def analyze_deltas_endpoint(
         circular_id=request.circular_id,
         circular_number=request.circular_number,
     )
+    print(f"[AGENT 2] ✅ AGENT 2 COMPLETED: Identified {len(result.deltas)} policy delta findings!", flush=True)
+    print("=" * 80 + "\n", flush=True)
 
     # Persist analysis result in database
     BackendPersistence.save_delta_analysis(result, user.bank_id)
@@ -842,11 +888,16 @@ def validate_rule_endpoint(
     if request.bank_id and request.bank_id != user.bank_id:
         raise HTTPException(status_code=403, detail="Cross-bank access denied.")
 
+    print("\n" + "=" * 80, flush=True)
+    print(f"[AGENT 4] 🤖 AGENT 4 RUNNING: Sandbox Rule Testing & Validation...", flush=True)
+    print(f"[AGENT 4] 🧪 Validating Rule: {request.rule.rule_code}...", flush=True)
     findings = validate_rule_ir(
         rule=request.rule,
         delta_id=request.delta_id,
         bank_id=user.bank_id,
     )
+    print(f"[AGENT 4] ✅ AGENT 4 COMPLETED: Validation finished with {len(findings)} findings!", flush=True)
+    print("=" * 80 + "\n", flush=True)
     BackendPersistence.save_validations(findings, user.bank_id)
     return findings
 
