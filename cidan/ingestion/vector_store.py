@@ -23,6 +23,23 @@ def create_vector_store(settings: Settings | None = None) -> Chroma:
 
 def ingest(settings: Settings | None = None) -> dict[str, object]:
     active = settings or get_settings()
+    from cidan.ingestion.pdf_loader import find_pdfs, ingestion_status
+    status = ingestion_status(active)
+    pdfs = find_pdfs(active)
+    if len(pdfs) == 2 and all(status.get(p.name) == "indexed" for p in pdfs):
+        manifest_path = active.chroma_persist_directory.parent / "ingestion_manifest.json"
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            chunk_count = manifest.get("chunks", 0)
+            print(f"[INGESTION] ⚡ Vector store already up to date ({chunk_count} chunks indexed). Reusing existing vector store.", flush=True)
+            return {
+                "documents": sorted({p.name for p in pdfs}),
+                "chunks": chunk_count,
+                "ingested_at": manifest.get("ingested_at"),
+            }
+        except Exception:
+            pass
+
     pages = load_source_pdfs(active)
     chunks = split_documents(pages)
     print(f"[INGESTION] 📄 Loaded {len(pages)} source pages. Chunked into {len(chunks)} passages.", flush=True)
