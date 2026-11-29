@@ -38,7 +38,11 @@ class Settings:
 
 def get_settings() -> Settings:
     source_dir = Path(os.getenv("SOURCE_PDF_DIRECTORY", "data/source_pdfs"))
-    chroma_dir = Path(os.getenv("CHROMA_PERSIST_DIRECTORY", "storage/chroma"))
+    chroma_dir = Path(
+        os.getenv("CHROMA_PERSIST_DIRECTORY")
+        or os.getenv("CHROMA_PERSIST_DIRECTOR")
+        or "storage/chroma"
+    )
     outputs_dir = Path(os.getenv("OUTPUTS_DIRECTORY", "outputs"))
     try:
         llm_max_output_tokens = int(os.getenv("LLM_MAX_OUTPUT_TOKENS", "400"))
