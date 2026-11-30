@@ -124,11 +124,16 @@ def run(
             raise ValueError(f"Policy citation is not supported: {chunk_id}")
         verified_citations.append(citation_for(policy_source))
     judgment_data = judgment.model_dump(exclude={"cited_policy_chunk_ids"})
+    matched_provision = (
+        f"[Page {verified_citations[0].page}] {verified_citations[0].excerpt[:220]}"
+        if verified_citations
+        else None
+    )
     return [
         PolicyFinding(
             obligation_id=obligation.obligation_id,
             circular_citation=obligation.source,
-            matching_policy_provision=None,
+            matching_policy_provision=matched_provision,
             policy_citations=verified_citations,
             **judgment_data,
         )
