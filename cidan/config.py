@@ -30,10 +30,31 @@ class Settings:
     supabase_url: str = "https://vettckrwudnnvoalvjno.supabase.co"
     supabase_service_role_key: str | None = None
     supabase_anon_key: str | None = None
+    groq_api_keys: tuple[str, ...] = ()
 
     @property
     def llm_configured(self) -> bool:
-        return bool(self.groq_api_key)
+        return bool(self.groq_api_key or self.groq_api_keys)
+
+
+def _load_groq_api_keys() -> tuple[str, ...]:
+    keys: list[str] = []
+    primary = os.getenv("GROQ_API_KEY", "").strip()
+    if primary:
+        keys.append(primary)
+
+    multi = os.getenv("GROQ_API_KEYS", "")
+    for item in multi.split(","):
+        cleaned = item.strip()
+        if cleaned and cleaned not in keys:
+            keys.append(cleaned)
+
+    for idx in range(1, 11):
+        numbered = os.getenv(f"GROQ_API_KEY_{idx}", "").strip()
+        if numbered and numbered not in keys:
+            keys.append(numbered)
+
+    return tuple(keys)
 
 
 def get_settings() -> Settings:
@@ -53,8 +74,10 @@ def get_settings() -> Settings:
     source_dir = source_dir if source_dir.is_absolute() else ROOT / source_dir
     chroma_dir = chroma_dir if chroma_dir.is_absolute() else ROOT / chroma_dir
     outputs_dir = outputs_dir if outputs_dir.is_absolute() else ROOT / outputs_dir
+    groq_keys = _load_groq_api_keys()
     return Settings(
-        groq_api_key=os.getenv("GROQ_API_KEY") or None,
+        groq_api_key=groq_keys[0] if groq_keys else None,
+        groq_api_keys=groq_keys,
         cidan_access_token=os.getenv("CIDAN_ACCESS_TOKEN") or None,
         llm_model=os.getenv("LLM_MODEL", "qwen/qwen3.8-27b"),
         embedding_model=os.getenv("EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5"),
