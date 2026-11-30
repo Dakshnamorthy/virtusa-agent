@@ -26,6 +26,10 @@ def find_pdfs(settings: Settings | None = None) -> list[Path]:
 
 def classify_document(path: Path) -> str:
     name = path.name.casefold()
+    if name.startswith("circular_"):
+        return "circular"
+    if name.startswith("policy_handbook_"):
+        return "policy_handbook"
     if any(token in name for token in ("policy", "handbook", "rules")):
         return "policy_handbook"
     if any(token in name for token in ("circular", "regulatory", "rbi")):
