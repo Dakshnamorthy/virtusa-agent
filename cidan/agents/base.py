@@ -65,6 +65,7 @@ def structured_llm(
     schema: type[T],
     api_key: str | None = None,
     max_retries: int | None = None,
+    max_tokens: int | None = None,
 ) -> Any:
     settings = require_llm_settings(get_settings())
     chosen_key = api_key or settings.groq_api_key
@@ -77,14 +78,19 @@ def structured_llm(
         model=settings.llm_model,
         groq_api_key=chosen_key,
         timeout=settings.llm_timeout_seconds,
-        max_tokens=settings.llm_max_output_tokens,
+        max_tokens=max_tokens or settings.llm_max_output_tokens,
         max_retries=retries,
         temperature=0,
     )
     return model.with_structured_output(schema, method="json_schema")
 
 
-def invoke_structured(schema: type[T], system_prompt: str, user_prompt: str) -> T:
+def invoke_structured(
+    schema: type[T],
+    system_prompt: str,
+    user_prompt: str,
+    max_tokens: int | None = None,
+) -> T:
     settings = require_llm_settings(get_settings())
     keys = settings.groq_api_keys or (
         (settings.groq_api_key,) if settings.groq_api_key else ()
@@ -94,7 +100,12 @@ def invoke_structured(schema: type[T], system_prompt: str, user_prompt: str) -> 
 
     for attempt_num, (key_idx, key) in enumerate(ordered, start=1):
         retries = 5 if (len(ordered) == 1 or attempt_num == len(ordered)) else 0
-        runnable = structured_llm(schema, api_key=key, max_retries=retries)
+        runnable = structured_llm(
+            schema,
+            api_key=key,
+            max_retries=retries,
+            max_tokens=max_tokens,
+        )
         try:
             return runnable.invoke([("system", system_prompt), ("human", user_prompt)])
         except Exception as exc:

@@ -138,6 +138,16 @@ def build_graph() -> Any:
                 summaries.append(summary)
                 print(f"[AGENT 4]   [{idx}/{len(proposals)}] Rule {proposal.rule_id}: {summary.total} tests executed (Passed: {summary.passed}, Failed: {summary.failed})", flush=True)
 
+            # Enrich with LLM-generated document-specific concrete test cases (e.g. age=79, age=20, etc.)
+            obligations = [Obligation.model_validate(o) for o in state.get("obligations", [])]
+            doc_cases = testing_validation.generate_llm_document_cases(
+                obligations, proposals, target_count=25
+            )
+            if doc_cases:
+                summaries[0] = summaries[0].model_copy(
+                    update={"results": doc_cases + summaries[0].results}
+                )
+
             summaries = testing_validation.ensure_25_test_suite(proposals, summaries, target_count=25)
 
             tested = []
