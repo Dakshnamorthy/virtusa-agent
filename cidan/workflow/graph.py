@@ -144,9 +144,27 @@ def build_graph() -> Any:
                 obligations, proposals, target_count=25
             )
             if doc_cases:
-                summaries[0] = summaries[0].model_copy(
-                    update={"results": doc_cases + summaries[0].results}
-                )
+                if summaries:
+                    summaries[0] = summaries[0].model_copy(
+                        update={"results": doc_cases + summaries[0].results}
+                    )
+                else:
+                    from cidan.models import TestSummary
+
+                    total_doc = len(doc_cases)
+                    passed_doc = sum(1 for r in doc_cases if r.passed)
+                    failed_doc = total_doc - passed_doc
+                    summaries.append(
+                        TestSummary(
+                            total=total_doc,
+                            passed=passed_doc,
+                            failed=failed_doc,
+                            skipped=0,
+                            invalid=0,
+                            pass_rate=(passed_doc / total_doc) if total_doc else None,
+                            results=doc_cases,
+                        )
+                    )
 
             summaries = testing_validation.ensure_25_test_suite(proposals, summaries, target_count=25)
 
