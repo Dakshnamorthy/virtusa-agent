@@ -9,11 +9,20 @@ from cidan.ingestion.chunking import split_documents
 from cidan.ingestion.pdf_loader import load_source_pdfs
 
 COLLECTION_NAME = "cidan_source_documents_fastembed"
+_EMBEDDINGS_CACHE: dict[str, FastEmbedEmbeddings] = {}
+
+
+def _get_embeddings(model_name: str) -> FastEmbedEmbeddings:
+    cached = _EMBEDDINGS_CACHE.get(model_name)
+    if cached is None:
+        cached = FastEmbedEmbeddings(model_name=model_name)
+        _EMBEDDINGS_CACHE[model_name] = cached
+    return cached
 
 
 def create_vector_store(settings: Settings | None = None) -> Chroma:
     active = settings or get_settings()
-    embeddings = FastEmbedEmbeddings(model_name=active.embedding_model)
+    embeddings = _get_embeddings(active.embedding_model)
     return Chroma(
         collection_name=COLLECTION_NAME,
         embedding_function=embeddings,
