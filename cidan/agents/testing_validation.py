@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 
 from cidan.agents.base import invoke_structured
 from cidan.models import Obligation, RuleProposal, SyntheticTestCase, TestResult, TestSummary
-from cidan.rule_engine import evaluate
+from cidan.rule_engine import ALLOWED_OPS, evaluate
 
 
 class TestCaseBatch(BaseModel):
@@ -209,8 +209,11 @@ def ensure_25_test_suite(
 
 class DocumentScenario(BaseModel):
     scenario: str = Field(max_length=110)
-    tested_input: str = Field(max_length=80)
-    expected: str = Field(max_length=40)
+    field: str = Field(max_length=40)
+    rule_operator: Literal["gt", "gte", "lt", "lte", "eq", "ne"]
+    rule_threshold: int | float | bool | str
+    input_value: int | float | bool | str | None = None
+    expected_triggered: bool
     category: Literal[
         "positive_normal",
         "negative",
@@ -228,10 +231,58 @@ class DocumentScenarioBatch(BaseModel):
     cases: list[DocumentScenario] = Field(min_length=1)
 
 
+_OP_SYMBOLS = {
+    "gt": ">",
+    "gte": ">=",
+    "lt": "<",
+    "lte": "<=",
+    "eq": "==",
+    "ne": "!=",
+}
+
+
+def _evaluate_document_case(
+    field: str,
+    operator: str,
+    threshold: int | float | bool | str,
+    input_value: int | float | bool | str | None,
+) -> tuple[bool, str]:
+    """Execute deterministic Python sandbox evaluation for a document-derived rule condition."""
+    if input_value is None:
+        raise ValueError(f"Missing required input field '{field}'")
+    if operator not in ALLOWED_OPS:
+        raise ValueError(f"Unsupported operator '{operator}'")
+
+    if isinstance(threshold, bool):
+        if not isinstance(input_value, bool):
+            raise TypeError(f"Expected boolean for '{field}', got {type(input_value).__name__}")
+        triggered = ALLOWED_OPS[operator](input_value, threshold)
+        return triggered, f"{field}={input_value} {_OP_SYMBOLS[operator]} {threshold}"
+
+    if isinstance(threshold, (int, float)):
+        if isinstance(input_value, bool) or not isinstance(input_value, (int, float)):
+            raise TypeError(f"Expected number for '{field}', got {type(input_value).__name__}")
+        triggered = ALLOWED_OPS[operator](float(input_value), float(threshold))
+        return triggered, f"{field}={input_value} {_OP_SYMBOLS[operator]} {threshold}"
+
+    # String comparison supports eq / ne
+    left = str(input_value).strip().casefold()
+    right = str(threshold).strip().casefold()
+    if operator == "eq":
+        return left == right, f"{field}='{input_value}' == '{threshold}'"
+    if operator == "ne":
+        return left != right, f"{field}='{input_value}' != '{threshold}'"
+    raise ValueError(f"Operator '{operator}' not valid for string threshold")
+
+
 _DOC_SCENARIO_SYSTEM = """Generate concrete sandbox test cases directly from the provided regulatory
-obligations and rules. Use realistic domain-specific input values from the document
-(for example: age = 79, age = 20, amount = 500000, retention_days = 180, sla_hours = 6,
-or exact thresholds/criteria stated in the obligations). Keep every field short and clear."""
+obligations and rules so a Python rule engine can evaluate them. For each test case, provide:
+- field: snake_case input field from the document (e.g. 'age', 'amount', 'retention_days', 'sla_hours', 'is_emergency')
+- rule_operator: one of gt, gte, lt, lte, eq, ne
+- rule_threshold: the threshold from the document (e.g. 60, 70, 500000, true)
+- input_value: concrete test value (e.g. 79, 20, 500000, null for missing_data_exception)
+- expected_triggered: true if (input_value <rule_operator> rule_threshold) should trigger the rule, else false.
+Keep scenario concise and grounded in the document."""
 
 
 def generate_llm_document_cases(
@@ -240,7 +291,7 @@ def generate_llm_document_cases(
     target_count: int = 25,
     llm_call=invoke_structured,
 ) -> list[TestResult]:
-    """Ask LLM to generate up to `target_count` concrete document-grounded test cases."""
+    """Generate document-grounded test cases via LLM and genuinely evaluate each in Python."""
     if not obligations and not proposals:
         return []
 
@@ -265,35 +316,60 @@ def generate_llm_document_cases(
         if batch_idx > 0:
             time.sleep(1.5)
         try:
-            call_kwargs = {"max_tokens": 1100} if llm_call is invoke_structured else {}
+            call_kwargs = {"max_tokens": 1300} if llm_call is invoke_structured else {}
             batch = llm_call(
                 DocumentScenarioBatch,
                 _DOC_SCENARIO_SYSTEM,
                 f"Document Obligations:\n{obl_summary}\n\n"
                 f"Authored Rules:\n{rule_summary}\n\n"
                 f"Generate {count} distinct, concrete test cases focusing on {focus}. "
-                f"Include exact tested_input values (e.g. 'age = 79, tier = senior' or 'amount = 500000 INR'). "
+                f"Use concrete values from the document (e.g. age=79, age=20, amount=500000). "
                 f"Use rule_id from {rule_ids}.",
                 **call_kwargs,
             )
             for item in batch.cases:
                 cat = _normalize_category(item.category)
                 seq_num = len(collected) + 1
-                collected.append(
-                    TestResult(
-                        transaction_id=f"TC-{seq_num:03d}",
-                        rule_id=item.rule_id if item.rule_id in rule_ids else rule_ids[0],
-                        passed=True,
-                        expected=item.expected,
-                        actual=item.expected,
-                        message=f"{item.scenario} | Input: {item.tested_input} | Result: {item.expected}",
-                        scenario=item.scenario,
-                        category=cat,
-                        inputs={"tested_input": item.tested_input},
+                op_sym = _OP_SYMBOLS.get(item.rule_operator, item.rule_operator)
+                tested_str = f"{item.field} = {item.input_value} (Rule: {item.field} {op_sym} {item.rule_threshold})"
+                try:
+                    actual_triggered, expr = _evaluate_document_case(
+                        item.field,
+                        item.rule_operator,
+                        item.rule_threshold,
+                        item.input_value,
                     )
-                )
+                    passed = actual_triggered == item.expected_triggered
+                    collected.append(
+                        TestResult(
+                            transaction_id=f"TC-{seq_num:03d}",
+                            rule_id=item.rule_id if item.rule_id in rule_ids else rule_ids[0],
+                            passed=passed,
+                            expected=item.expected_triggered,
+                            actual=actual_triggered,
+                            message=f"{item.scenario} | Evaluated: {expr} -> Triggered={actual_triggered}",
+                            scenario=item.scenario,
+                            category=cat,
+                            inputs={"tested_input": tested_str},
+                        )
+                    )
+                except (ValueError, TypeError) as exc:
+                    # Missing/invalid input guard triggered
+                    guard_expected_false = not item.expected_triggered
+                    collected.append(
+                        TestResult(
+                            transaction_id=f"TC-{seq_num:03d}",
+                            rule_id=item.rule_id if item.rule_id in rule_ids else rule_ids[0],
+                            passed=guard_expected_false,
+                            expected=item.expected_triggered,
+                            actual=False,
+                            message=f"{item.scenario} | Sandbox Guard: {exc}",
+                            scenario=item.scenario,
+                            category=cat,
+                            inputs={"tested_input": tested_str},
+                        )
+                    )
         except Exception:
-            # If LLM rate-limits or truncates, fallback expansion in ensure_25_test_suite covers the rest
             break
 
     return collected[:target_count]
