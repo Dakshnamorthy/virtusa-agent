@@ -138,6 +138,8 @@ def build_graph() -> Any:
                 summaries.append(summary)
                 print(f"[AGENT 4]   [{idx}/{len(proposals)}] Rule {proposal.rule_id}: {summary.total} tests executed (Passed: {summary.passed}, Failed: {summary.failed})", flush=True)
 
+            summaries = testing_validation.ensure_25_test_suite(proposals, summaries, target_count=25)
+
             tested = []
             for proposal, summary in zip(state["proposals"], summaries):
                 updated = dict(proposal)

@@ -128,6 +128,9 @@ class TestResult(StrictModel):
     expected: Any
     actual: Any
     message: str
+    scenario: str | None = None
+    category: str | None = None
+    inputs: dict[str, Any] | None = None
 
 
 class TestSummary(StrictModel):
