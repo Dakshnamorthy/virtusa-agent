@@ -329,6 +329,35 @@ def analyze(_: None = Depends(require_access_token)) -> dict[str, Any]:
     return result
 
 
+class RemediateWorkflowRequest(BaseModel):
+    obligations: list[dict[str, Any]] = Field(default_factory=list)
+    findings: list[dict[str, Any]] = Field(default_factory=list)
+    proposals: list[dict[str, Any]] = Field(default_factory=list)
+    tests: list[dict[str, Any]] = Field(default_factory=list)
+
+
+@app.post("/workflows/remediate")
+def remediate_workflow(
+    request: RemediateWorkflowRequest,
+    _: None = Depends(require_access_token),
+) -> dict[str, Any]:
+    print("\n" + "=" * 80, flush=True)
+    print("[CIDAN VIRTUSA AGENT] 📥 REQUEST RECEIVED: POST /workflows/remediate", flush=True)
+    print("=" * 80 + "\n", flush=True)
+    try:
+        from cidan.agents import remediation
+
+        return remediation.run(
+            obligations=request.obligations,
+            findings=request.findings,
+            proposals=request.proposals,
+            tests=request.tests,
+        )
+    except Exception as exc:
+        logger.exception("Workflow remediation failed unexpectedly")
+        raise HTTPException(status_code=500, detail=f"Remediation failed: {exc}") from exc
+
+
 @app.get("/workflows")
 def workflows(_: None = Depends(require_access_token)) -> list[dict[str, Any]]:
     return [
