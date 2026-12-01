@@ -85,6 +85,42 @@ def structured_llm(
     return model.with_structured_output(schema, method="json_schema")
 
 
+def _invoke_railway_structured(
+    schema: type[T],
+    system_prompt: str,
+    user_prompt: str,
+    base_url: str,
+    api_key: str | None,
+    model_name: str,
+    max_tokens: int,
+) -> T:
+    from openai import OpenAI
+
+    client = OpenAI(
+        base_url=base_url,
+        api_key=api_key or "railway-cidan",
+        timeout=120.0,
+    )
+    response = client.chat.completions.create(
+        model=model_name,
+        messages=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ],
+        temperature=0,
+        max_tokens=max_tokens,
+        response_format={
+            "type": "json_schema",
+            "json_schema": {
+                "name": schema.__name__,
+                "schema": schema.model_json_schema(),
+            },
+        },
+    )
+    content = response.choices[0].message.content or ""
+    return schema.model_validate_json(content)
+
+
 def invoke_structured(
     schema: type[T],
     system_prompt: str,
@@ -125,8 +161,42 @@ def invoke_structured(
                     flush=True,
                 )
                 continue
+            if settings.railway_llm_base_url and _is_rotatable_error(exc):
+                logger.warning(
+                    "[RAILWAY FALLBACK] All Groq keys failed (%s). Falling back to Railway LLM for %s.",
+                    type(exc).__name__,
+                    schema.__name__,
+                )
+                print(
+                    f"[RAILWAY FALLBACK] 🚂 Groq exhausted; falling back to Railway LLM ({settings.railway_llm_model})...",
+                    flush=True,
+                )
+                return _invoke_railway_structured(
+                    schema,
+                    system_prompt,
+                    user_prompt,
+                    base_url=settings.railway_llm_base_url,
+                    api_key=settings.railway_llm_api_key,
+                    model_name=settings.railway_llm_model,
+                    max_tokens=max_tokens or settings.llm_max_output_tokens,
+                )
             logger.exception("LLM agent invocation failed for schema %s", schema.__name__)
             raise
+
+    if settings.railway_llm_base_url:
+        print(
+            f"[RAILWAY FALLBACK] 🚂 Using Railway LLM ({settings.railway_llm_model})...",
+            flush=True,
+        )
+        return _invoke_railway_structured(
+            schema,
+            system_prompt,
+            user_prompt,
+            base_url=settings.railway_llm_base_url,
+            api_key=settings.railway_llm_api_key,
+            model_name=settings.railway_llm_model,
+            max_tokens=max_tokens or settings.llm_max_output_tokens,
+        )
 
     if last_exc is not None:
         raise last_exc

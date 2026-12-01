@@ -31,10 +31,13 @@ class Settings:
     supabase_service_role_key: str | None = None
     supabase_anon_key: str | None = None
     groq_api_keys: tuple[str, ...] = ()
+    railway_llm_base_url: str | None = None
+    railway_llm_api_key: str | None = None
+    railway_llm_model: str = "qwen2.5-3b-instruct"
 
     @property
     def llm_configured(self) -> bool:
-        return bool(self.groq_api_key or self.groq_api_keys)
+        return bool(self.groq_api_key or self.groq_api_keys or self.railway_llm_base_url)
 
 
 def _load_groq_api_keys() -> tuple[str, ...]:
@@ -95,6 +98,9 @@ def get_settings() -> Settings:
         supabase_url=os.getenv("SUPABASE_URL", "https://vettckrwudnnvoalvjno.supabase.co"),
         supabase_service_role_key=os.getenv("SUPABASE_SERVICE_ROLE_KEY") or None,
         supabase_anon_key=os.getenv("SUPABASE_ANON_KEY") or None,
+        railway_llm_base_url=(os.getenv("RAILWAY_LLM_BASE_URL") or "").strip() or None,
+        railway_llm_api_key=(os.getenv("RAILWAY_LLM_API_KEY") or "").strip() or None,
+        railway_llm_model=os.getenv("RAILWAY_LLM_MODEL", "qwen2.5-3b-instruct"),
     )
 
 
