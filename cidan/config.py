@@ -35,10 +35,13 @@ class Settings:
     railway_llm_base_url: str | None = None
     railway_llm_api_key: str | None = None
     railway_llm_model: str = "qwen2.5-3b-instruct"
+    nvidia_api_key: str | None = None
+    nvidia_base_url: str = "https://integrate.api.nvidia.com/v1"
+    nvidia_model: str = "nvidia/nemotron-3.5-lightning-30b-a3b"
 
     @property
     def llm_configured(self) -> bool:
-        return bool(self.groq_api_key or self.groq_api_keys or self.railway_llm_base_url)
+        return bool(self.nvidia_api_key or self.groq_api_key or self.groq_api_keys or self.railway_llm_base_url)
 
 
 def _load_groq_api_keys() -> tuple[str, ...]:
@@ -109,6 +112,9 @@ def get_settings() -> Settings:
         railway_llm_base_url=(os.getenv("RAILWAY_LLM_BASE_URL") or "").strip() or None,
         railway_llm_api_key=(os.getenv("RAILWAY_LLM_API_KEY") or "").strip() or None,
         railway_llm_model=os.getenv("RAILWAY_LLM_MODEL", "qwen2.5-3b-instruct"),
+        nvidia_api_key=(os.getenv("NVIDIA_API_KEY") or "").strip() or None,
+        nvidia_base_url=(os.getenv("NVIDIA_BASE_URL") or "https://integrate.api.nvidia.com/v1").strip(),
+        nvidia_model=(os.getenv("NVIDIA_MODEL") or "nvidia/nemotron-3.5-lightning-30b-a3b").strip(),
     )
 
 

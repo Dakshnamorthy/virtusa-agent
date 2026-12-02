@@ -85,7 +85,7 @@ def structured_llm(
     return model.with_structured_output(schema, method="json_schema")
 
 
-def _invoke_railway_structured(
+def _invoke_openai_structured(
     schema: type[T],
     system_prompt: str,
     user_prompt: str,
@@ -117,8 +117,20 @@ def _invoke_railway_structured(
             },
         },
     )
-    content = response.choices[0].message.content or ""
+    content = (response.choices[0].message.content or "").strip()
+    if content.startswith("```"):
+        lines = content.splitlines()
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        content = "\n".join(lines).strip()
+    if not content:
+        raise ValueError(f"Empty structured response from {model_name} for {schema.__name__}.")
     return schema.model_validate_json(content)
+
+
+_invoke_railway_structured = _invoke_openai_structured
 
 
 def invoke_structured(
@@ -128,6 +140,17 @@ def invoke_structured(
     max_tokens: int | None = None,
 ) -> T:
     settings = require_llm_settings(get_settings())
+    if settings.nvidia_api_key:
+        nvidia_tokens = max(max_tokens or settings.llm_max_output_tokens, 2048)
+        return _invoke_openai_structured(
+            schema,
+            system_prompt,
+            user_prompt,
+            base_url=settings.nvidia_base_url,
+            api_key=settings.nvidia_api_key,
+            model_name=settings.nvidia_model,
+            max_tokens=nvidia_tokens,
+        )
     keys = settings.groq_api_keys or (
         (settings.groq_api_key,) if settings.groq_api_key else ()
     )
