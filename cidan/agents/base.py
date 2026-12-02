@@ -139,7 +139,9 @@ def _invoke_openai_structured(
     if use_json_object:
         effective_system = (
             f"{system_prompt}\n\n"
-            "Respond ONLY with a single valid JSON object matching this JSON schema:\n"
+            "Respond ONLY with a single valid JSON data object containing the actual populated fields "
+            "(do NOT return '$defs', 'properties', 'title', or the JSON schema definition itself). "
+            "Schema to satisfy:\n"
             f"{json.dumps(schema_json)}"
         )
         response_format: dict[str, Any] = {"type": "json_object"}
@@ -223,7 +225,7 @@ def invoke_structured(
         (settings.nvidia_api_key,) if settings.nvidia_api_key else ()
     )
     if nvidia_keys:
-        nvidia_tokens = max(max_tokens or settings.llm_max_output_tokens, 4096)
+        nvidia_tokens = max(max_tokens or settings.llm_max_output_tokens, 8192)
         ordered_nvidia = _ordered_nvidia_keys(nvidia_keys)
         last_nvidia_exc: Exception | None = None
         for attempt_num, (key_idx, key) in enumerate(ordered_nvidia, start=1):
