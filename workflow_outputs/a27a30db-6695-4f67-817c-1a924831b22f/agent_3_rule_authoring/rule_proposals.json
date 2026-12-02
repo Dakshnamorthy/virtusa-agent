@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "a27a30db-6695-4f67-817c-1a924831b22f",
+  "authoring_run_id": null,
+  "timestamp": "2026-12-02T11:15:04.541180+00:00",
+  "total_proposals": 0,
+  "eligible_findings_evaluated": 0,
+  "draft_count": 0,
+  "sandbox_ready_count": 0,
+  "status_counts": {},
+  "action_counts": {},
+  "risk_counts": {},
+  "proposals": []
+}

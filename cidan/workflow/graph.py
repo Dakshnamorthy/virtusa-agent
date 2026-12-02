@@ -46,7 +46,7 @@ def build_graph() -> Any:
             ingest()
             docs = retrieve(
                 "loan approval requirements, obligations, scope, thresholds, actions",
-                ["circular", "amendment", "standalone_document"], k=6,
+                ["circular", "amendment", "standalone_document"], k=12,
             )
             print(f"[INGESTION] ✅ Ingestion completed: Retrieved {len(docs)} circular passages from vector store.", flush=True)
             return {
@@ -65,6 +65,41 @@ def build_graph() -> Any:
             print(f"[AGENT 1] 📄 Parsing regulatory circular passages ({doc_count} chunks)...", flush=True)
 
             results = circular_understanding.run(state["documents"])
+
+            # Align extracted obligations dynamically against baseline policy documents
+            try:
+                from cidan.agents.amendment_alignment import (
+                    align_obligation,
+                    detect_document_relationships,
+                    diff_values,
+                )
+                baseline_docs = retrieve(
+                    "policy clauses rules thresholds requirements",
+                    ["policy_handbook", "baseline_policy"],
+                    k=12,
+                )
+                relationships = (
+                    detect_document_relationships([*state["documents"], *baseline_docs])
+                    if baseline_docs
+                    else {"has_baseline": False, "mode": "standalone"}
+                )
+                for obl in results:
+                    cls_val, prev_req, base_cit = align_obligation(
+                        obl.clause_id,
+                        obl.text,
+                        relationships,
+                        baseline_docs,
+                        table_cell_text=obl.supporting_excerpt,
+                    )
+                    obl.change_classification = cls_val  # type: ignore[assignment]
+                    obl.previous_requirement = prev_req
+                    obl.amended_requirement = obl.text
+                    obl.baseline_citation = base_cit
+                    obl.changed_values = diff_values(prev_req, obl.text) if prev_req else []
+                    obl.baseline_available = bool(baseline_docs)
+            except Exception as align_exc:
+                logger.warning("Amendment alignment skipped/fallback: %s", align_exc)
+
             obligations = [item.model_dump(mode="json") for item in results]
 
             print(f"[AGENT 1] ✅ AGENT 1 COMPLETED: Extracted {len(obligations)} regulatory obligations successfully!", flush=True)
@@ -90,11 +125,15 @@ def build_graph() -> Any:
             use_nvidia = bool(get_settings().nvidia_api_key)
 
             def _map_one(obligation: Obligation):
-                query = (
-                    f"{obligation.text} {obligation.applicability} "
-                    f"{obligation.product_type} {obligation.required_action}"
-                )
-                policy_docs = retrieve(query, ["policy_handbook", "baseline_policy"], k=2)
+                from cidan.ingestion.retrieval import retrieve_policy_candidates
+
+                policy_docs = retrieve_policy_candidates(obligation, top_k=4)
+                if not policy_docs:
+                    query = (
+                        f"{obligation.text} {obligation.applicability} "
+                        f"{obligation.product_type} {obligation.required_action}"
+                    )
+                    policy_docs = retrieve(query, ["policy_handbook", "baseline_policy"], k=4)
                 return policy_mapping.run([obligation], policy_docs)
 
             findings = []

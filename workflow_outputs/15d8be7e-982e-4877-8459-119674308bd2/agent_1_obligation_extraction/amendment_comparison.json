@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.1.0",
+  "workflow_id": "15d8be7e-982e-4877-8459-119674308bd2",
+  "extraction_run_id": null,
+  "timestamp": "2026-12-02T15:03:43.903041+00:00",
+  "mode": "circular_extraction",
+  "summary": {
+    "modified": 0,
+    "new": 5,
+    "unchanged": 0,
+    "total": 5
+  },
+  "comparison_items": [
+    {
+      "obligation_id": "OBL-001",
+      "clause_id": "4",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Revised Cyber Resilience and Data Governance Requirements"
+    },
+    {
+      "obligation_id": "OBL-002",
+      "clause_id": "4",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Chapter III - System and Process Updates Required"
+    },
+    {
+      "obligation_id": "OBL-003",
+      "clause_id": "4",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Clause-wise amendments introduced in 2026 vis-\u00e0-vis existing SOP v3.2"
+    },
+    {
+      "obligation_id": "OBL-004",
+      "clause_id": "CR-001",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Permit storage and processing only within India; flag any offshore location."
+    },
+    {
+      "obligation_id": "OBL-005",
+      "clause_id": "CR-002",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Require AES-256 GCM encryption and keys in a FIPS 140-2 Level 3 HSM."
+    }
+  ]
+}

@@ -2,8 +2,6 @@ import logging
 import threading
 from typing import Any, TypeVar
 
-import groq
-from langchain_groq import ChatGroq
 from pydantic import BaseModel
 
 from cidan.config import get_settings, require_llm_settings
@@ -65,10 +63,16 @@ def _is_rotatable_error(exc: Exception) -> bool:
     if isinstance(exc, httpx.HTTPStatusError):
         if exc.response.status_code in (401, 402, 403, 429, 500, 502, 503, 504):
             return True
-    if isinstance(
-        exc,
-        (groq.RateLimitError, groq.AuthenticationError, groq.PermissionDeniedError),
-    ):
+    try:
+        import groq
+        rotatable_groq: tuple[type[BaseException], ...] = (
+            groq.RateLimitError,
+            groq.AuthenticationError,
+            groq.PermissionDeniedError,
+        )
+    except ImportError:
+        rotatable_groq = ()
+    if rotatable_groq and isinstance(exc, rotatable_groq):
         return True
     status_code = getattr(exc, "status_code", None)
     if status_code in (401, 402, 403, 429):
@@ -96,7 +100,10 @@ def structured_llm(
     max_retries: int | None = None,
     max_tokens: int | None = None,
     method: str | None = None,
+    temperature: float = 0,
 ) -> Any:
+    from langchain_groq import ChatGroq
+
     settings = require_llm_settings(get_settings())
     chosen_key = api_key or settings.groq_api_key
     retries = (
@@ -110,7 +117,7 @@ def structured_llm(
         timeout=settings.llm_timeout_seconds,
         max_tokens=max_tokens or settings.llm_max_output_tokens,
         max_retries=retries,
-        temperature=0,
+        temperature=temperature,
     )
     return model.with_structured_output(schema, method=method or "json_schema")
 
@@ -219,6 +226,7 @@ def invoke_structured(
     user_prompt: str,
     max_tokens: int | None = None,
     method: str | None = None,
+    temperature: float = 0,
 ) -> T:
     settings = require_llm_settings(get_settings())
     nvidia_keys = settings.nvidia_api_keys or (
@@ -290,6 +298,7 @@ def invoke_structured(
             max_retries=retries,
             max_tokens=max_tokens,
             method=method,
+            temperature=temperature,
         )
         try:
             return runnable.invoke([("system", system_prompt), ("human", user_prompt)])

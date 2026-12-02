@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "15d8be7e-982e-4877-8459-119674308bd2",
+  "mapping_run_id": null,
+  "timestamp": "2026-12-02T15:03:43.930998+00:00",
+  "total_obligations": 5,
+  "total_findings": 5,
+  "status_counts": {
+    "covered": 0,
+    "partially_covered": 2,
+    "not_found": 3,
+    "potential_conflict": 0,
+    "requires_human_review": 0
+  }
+}

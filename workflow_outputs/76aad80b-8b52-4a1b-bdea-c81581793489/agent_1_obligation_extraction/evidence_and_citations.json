@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.1.0",
+  "workflow_id": "76aad80b-8b52-4a1b-bdea-c81581793489",
+  "extraction_run_id": null,
+  "timestamp": "2026-12-02T14:38:36.233823+00:00",
+  "total_citations": 4,
+  "evidence": [
+    {
+      "document_id": "c5efdc99d1bcd26a8eab714f5181690b27348dc11989b2377cefb33dc6536cb8",
+      "filename": "circular_usecase-2 new.pdf",
+      "document_type": "amendment",
+      "page": 1,
+      "excerpt": "Clause 4\n\nA. Revised Digital Lending and Consumer Credit Requirements",
+      "chunk_id": "c5efdc99-p1-c5",
+      "obligation_id": "OBL-001",
+      "source_document": "circular_usecase-2 new.pdf",
+      "page_number": 1,
+      "exact_supporting_excerpt": "Clause 4\n\nA. Revised Digital Lending and Consumer Credit Requirements"
+    },
+    {
+      "document_id": "c5efdc99d1bcd26a8eab714f5181690b27348dc11989b2377cefb33dc6536cb8",
+      "filename": "circular_usecase-2 new.pdf",
+      "document_type": "amendment",
+      "page": 1,
+      "excerpt": "Clause 4\n\nChapter III - System and Process Updates Required",
+      "chunk_id": "c5efdc99-p1-c6",
+      "obligation_id": "OBL-002",
+      "source_document": "circular_usecase-2 new.pdf",
+      "page_number": 1,
+      "exact_supporting_excerpt": "Clause 4\n\nChapter III - System and Process Updates Required"
+    },
+    {
+      "document_id": "c5efdc99d1bcd26a8eab714f5181690b27348dc11989b2377cefb33dc6536cb8",
+      "filename": "circular_usecase-2 new.pdf",
+      "document_type": "amendment",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 1] Clause=2.1 Key Fact Statement | Existing POL-LEND-2024 position=Standard sanction letter issued at or after execution; no prior acknowledgement. | 2026 amended position=Issue a standardised Key Fact Statement (KFS) and obtain the borrower's acknowledgement before the digital loan agreement is executed. | Change=Modified",
+      "chunk_id": "c5efdc99-p4-c13",
+      "obligation_id": "OBL-003",
+      "source_document": "circular_usecase-2 new.pdf",
+      "page_number": 1,
+      "exact_supporting_excerpt": "[TABLE t1 ROW 1] Clause=2.1 Key Fact Statement | Existing POL-LEND-2024 position=Standard sanction letter issued at or after execution; no prior acknowledgement. | 2026 amended position=Issue a standardised Key Fact Statement (KFS) and obtain the borrower's acknowledgement before the digital loan agreement is executed. | Change=Modified"
+    },
+    {
+      "document_id": "c5efdc99d1bcd26a8eab714f5181690b27348dc11989b2377cefb33dc6536cb8",
+      "filename": "circular_usecase-2 new.pdf",
+      "document_type": "amendment",
+      "page": 6,
+      "excerpt": "Chapter IV - Transition and Compliance\n\n6.\nTechnology and Operations shall complete configuration and user testing by 31 March 2027\n(illustrative deadline). Compliance shall validate the rule mapping before production release.\nUntil approval, the new rule set must operate in test mode and must not automatically decline\ncustomer loan applications.",
+      "chunk_id": "c5efdc99-p6-c19",
+      "obligation_id": "OBL-004",
+      "source_document": "circular_usecase-2 new.pdf",
+      "page_number": 1,
+      "exact_supporting_excerpt": "Chapter IV - Transition and Compliance\n\n6.\nTechnology and Operations shall complete configuration and user testing by 31 March 2027\n(illustrative deadline). Compliance shall validate the rule mapping before production release.\nUntil approval, the new rule set must operate in test mode and must not automatically decline\ncustomer loan applications."
+    }
+  ]
+}

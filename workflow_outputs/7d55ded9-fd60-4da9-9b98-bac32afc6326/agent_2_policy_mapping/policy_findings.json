@@ -1,0 +1,451 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "7d55ded9-fd60-4da9-9b98-bac32afc6326",
+  "mapping_run_id": null,
+  "timestamp": "2026-12-02T13:53:47.983488+00:00",
+  "total_findings": 11,
+  "status_counts": {
+    "not_found": 4,
+    "partially_covered": 7
+  },
+  "findings": [
+    {
+      "obligation_id": "OBL-001",
+      "status": "not_found",
+      "matching_policy_provision": "usecase-4 policy.pdf (p. 2)",
+      "circular_citation": {
+        "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+        "filename": "circular_usecase-4 new.pdf",
+        "document_type": "amendment",
+        "page": 1,
+        "excerpt": "Clause 4\n\nA. Revised Green Deposit and ESG Financing Requirements",
+        "chunk_id": "69c2db31-p1-c5"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 2,
+          "excerpt": "[TABLE t1 ROW 4] Document=Subject | Treasury Deposit Products & Asset-Liability Guidelines=Retail fixed deposits, institutional liquidity management and allocation of green deposit proceeds",
+          "chunk_id": "9a71aaf6-p2-c32"
+        }
+      ],
+      "reasoning": "The retrieved policy passage describes treasury deposit products and green deposit proceeds allocation but contains no explicit reference to revised green deposit or ESG financi...",
+      "missing_or_inconsistent": "No provision found addressing revised green deposit and ESG financing requirements.",
+      "operational_impact": "Inability to verify compliance with revised green deposit and ESG financing obligations.",
+      "recommended_action": "Obtain the full green deposit and ESG financing policy document for comparison.",
+      "confidence": 0.7,
+      "evidence_confidence": 0.7,
+      "model_reported_confidence": 0.85,
+      "evidence_limitations": [
+        "Passage focuses on deposit product guidelines, not ESG financing requirements",
+        "No explicit mention of revised green deposit criteria or thresholds"
+      ]
+    },
+    {
+      "obligation_id": "OBL-002",
+      "status": "not_found",
+      "matching_policy_provision": "Clause 4.1",
+      "circular_citation": {
+        "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+        "filename": "circular_usecase-4 new.pdf",
+        "document_type": "amendment",
+        "page": 1,
+        "excerpt": "Clause 4\n\nChapter III - System and Process Updates Required",
+        "chunk_id": "69c2db31-p1-c6"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 5] Clause=3.2 | Control area=ESG assurance | Requirement in force (2024)=An internal ESG self-assessment is prepared annually and shared with ALCO. External assurance is not required. | Control type=Guideline",
+          "chunk_id": "9a71aaf6-p4-c39"
+        },
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 6] Clause=4.1 | Control area=Allocation reporting | Requirement in force (2024)=An internal annual allocation note is placed before ALCO. Publication on the Bank's portal is not required. | Control type=Guideline",
+          "chunk_id": "9a71aaf6-p4-c40"
+        }
+      ],
+      "reasoning": "The obligation references Chapter III system updates but the retrieved policy passages contain only ESG self-assessment and allocation reporting guidelines with no matching syst...",
+      "missing_or_inconsistent": "No provision found for system and process update requirements within the retrieved policy excerpts.",
+      "operational_impact": "Inability to verify if system update procedures align with Chapter III requirements.",
+      "recommended_action": "Locate additional policy documents containing Chapter III system update provisions.",
+      "confidence": 0.7,
+      "evidence_confidence": 0.7,
+      "model_reported_confidence": 0.95,
+      "evidence_limitations": [
+        "Policy excerpts are limited to ESG and allocation reporting clauses",
+        "No direct reference to system or process update mandates in retrieved text"
+      ]
+    },
+    {
+      "obligation_id": "OBL-003",
+      "status": "partially_covered",
+      "matching_policy_provision": "Clause 1.1",
+      "circular_citation": {
+        "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+        "filename": "circular_usecase-4 new.pdf",
+        "document_type": "amendment",
+        "page": 4,
+        "excerpt": "[TABLE t1 ROW 1] Clause=1.1 Ring-fencing | Existing 2024 guidelines position=Proceeds pooled with general funds; ring-fencing not required. | 2026 amended position=100% of proceeds raised via Green Deposits must be ring-fenced and allocated strictly to taxonomy-verified green projects. | Change=Modified",
+        "chunk_id": "69c2db31-p4-c13"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 1] Clause=1.1 | Control area=Green deposit proceeds | Requirement in force (2024)=Green deposits are accepted under the standard retail fixed deposit framework. Proceeds are pooled with general funds; ring-fencing is not required. | Control type=Guideline",
+          "chunk_id": "9a71aaf6-p4-c35"
+        }
+      ],
+      "reasoning": "The 2026 amendment explicitly mandates 100% ring-fencing and taxonomy-verified allocation, satisfying the obligation's core requirement.",
+      "missing_or_inconsistent": "The 2024 baseline policy states proceeds are pooled with general funds and ring-fencing is not required, creating a historical inconsiste...",
+      "operational_impact": "Legacy systems may retain pooled-fund structures, requiring reconfiguration to isolate and ring-fence green deposit proceeds.",
+      "recommended_action": "Update allocation workflows to enforce taxonomy-verified project targeting and full proceeds isolation per the 2026 amendment.",
+      "confidence": 0.55,
+      "evidence_confidence": 0.55,
+      "model_reported_confidence": 0.95,
+      "evidence_limitations": [
+        "2024 baseline reflects prior guidelines, not current mandatory standard",
+        "No explicit age-band or product-type detail in retrieved excerpts"
+      ]
+    },
+    {
+      "obligation_id": "OBL-004",
+      "status": "not_found",
+      "matching_policy_provision": "Clause 4.1",
+      "circular_citation": {
+        "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+        "filename": "circular_usecase-4 new.pdf",
+        "document_type": "amendment",
+        "page": 4,
+        "excerpt": "Chapter II - Changes Introduced in 2026\n\nA. Revised Green Deposit and ESG Financing Requirements\n\n4.\nThe clause-wise amendments introduced in 2026 vis-\u00e0-vis the existing 2024 guidelines\nposition are specified below:",
+        "chunk_id": "69c2db31-p4-c12"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 6] Clause=4.1 | Control area=Allocation reporting | Requirement in force (2024)=An internal annual allocation note is placed before ALCO. Publication on the Bank's portal is not required. | Control type=Guideline",
+          "chunk_id": "9a71aaf6-p4-c40"
+        },
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 5] Clause=3.2 | Control area=ESG assurance | Requirement in force (2024)=An internal ESG self-assessment is prepared annually and shared with ALCO. External assurance is not required. | Control type=Guideline",
+          "chunk_id": "9a71aaf6-p4-c39"
+        }
+      ],
+      "reasoning": "The retrieved policy passage covers Clause 4.1 on allocation reporting and Clause 3.2 on ESG assurance, but does not specify clause-wise amendments for 2026 versus 2024 guidelines.",
+      "missing_or_inconsistent": "Policy does not contain the 2026 amendment specifications referenced in the obligation.",
+      "operational_impact": "Inability to verify if 2026 amendments align with or diverge from 2024 guidelines.",
+      "recommended_action": "Locate the specific amendment section or document detailing 2026 clause-wise changes.",
+      "confidence": 0.7,
+      "evidence_confidence": 0.7,
+      "model_reported_confidence": 0.95,
+      "evidence_limitations": [
+        "Retrieved passage is from baseline 2024 policy, not the 2026 amendment document.",
+        "Obligation text references amendment specifications not present in retrieved excerpts."
+      ]
+    },
+    {
+      "obligation_id": "OBL-005",
+      "status": "partially_covered",
+      "matching_policy_provision": "Clause 3.2",
+      "circular_citation": {
+        "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+        "filename": "circular_usecase-4 new.pdf",
+        "document_type": "amendment",
+        "page": 5,
+        "excerpt": "Chapter III - System and Process Updates Required\n\n5. The following system and process updates shall be implemented:\n\na. Create a ring-fenced green deposit ledger and tag every allocation with its taxonomy\nverification reference, covering 100% of proceeds.\n\nb. Add a sector screen that blocks allocation of green deposit proceeds to fossil fuel or\ncarbon-intensive sectors.\n\nc. Schedule the quarterly independent ESG assurance report and its submission to the\nBoard.\n\nd. Prepare, audit and publish the Annual Green Finance Allocation Statement on the\nBank's portal within 90 days of fiscal year end.\n",
+        "chunk_id": "69c2db31-p5-c18"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 5] Clause=3.2 | Control area=ESG assurance | Requirement in force (2024)=An internal ESG self-assessment is prepared annually and shared with ALCO. External assurance is not required. | Control type=Guideline",
+          "chunk_id": "9a71aaf6-p4-c39"
+        },
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 6] Clause=4.1 | Control area=Allocation reporting | Requirement in force (2024)=An internal annual allocation note is placed before ALCO. Publication on the Bank's portal is not required. | Control type=Guideline",
+          "chunk_id": "9a71aaf6-p4-c40"
+        }
+      ],
+      "reasoning": "The obligation requires a quarterly independent ESG assurance report, but the retrieved policy only specifies an internal annual ESG self-assessment shared with ALCO, with no ex...",
+      "missing_or_inconsistent": "Policy mandates only internal annual ESG self-assessment; quarterly independent report and external assurance are absent.",
+      "operational_impact": "The system may lack the workflow and reporting cadence needed for quarterly external assurance submissions.",
+      "recommended_action": "Review policy to determine if quarterly external assurance can be added or if internal reporting frequency should be increased.",
+      "confidence": 0.8,
+      "evidence_confidence": 0.8,
+      "model_reported_confidence": 0.85,
+      "evidence_limitations": [
+        "Policy excerpt references internal self-assessment only, not quarterly independent reporting",
+        "No explicit prohibition against quarterly external assurance found in retrieved text"
+      ]
+    },
+    {
+      "obligation_id": "OBL-006",
+      "status": "partially_covered",
+      "matching_policy_provision": "usecase-4 policy.pdf (p. 5)",
+      "circular_citation": {
+        "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+        "filename": "circular_usecase-4 new.pdf",
+        "document_type": "amendment",
+        "page": 5,
+        "excerpt": "Chapter III - System and Process Updates Required\n\n5. The following system and process updates shall be implemented:\n\na. Create a ring-fenced green deposit ledger and tag every allocation with its taxonomy\nverification reference, covering 100% of proceeds.\n\nb. Add a sector screen that blocks allocation of green deposit proceeds to fossil fuel or\ncarbon-intensive sectors.\n\nc. Schedule the quarterly independent ESG assurance report and its submission to the\nBoard.\n\nd. Prepare, audit and publish the Annual Green Finance Allocation Statement on the\nBank's portal within 90 days of fiscal year end.\n",
+        "chunk_id": "69c2db31-p5-c18"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 5,
+          "excerpt": "Chapter 3: System and process requirements\n\na) Maintain the retail fixed deposit product catalogue, tenors and card rates in the core banking system.\n\nb) Record green deposit proceeds in the general treasury pool with a green deposit flag for reporting.\n\nc) Prepare the monthly ALCO liquidity report and track the LCR against the 100% minimum.\n\nd) Record ALCO's allocation decisions for green deposit proceeds, with the sector and the rationale for\n\neach decision.\n\ne) Prepare the internal annual ESG self-assessment and allocation note, and protect personal data held\n\nin deposit records.",
+          "chunk_id": "9a71aaf6-p5-c42"
+        },
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 3,
+          "excerpt": "Chapter 1: Purpose and scope of guidelines\n\nThese guidelines set out the treasury deposit product and asset-liability management requirements in\n\nforce at the Bank under TRS-ALM-GL-2024. They cover standard retail fixed deposits, general\n\ninstitutional liquidity management and the discretionary allocation of green deposit proceeds. They are\n\nintended to be read together with the Bank's Board-approved Asset-Liability Management Policy.\n\nProvisions not listed in Chapter 2 are shown as continuing unchanged for purposes of this test example.",
+          "chunk_id": "9a71aaf6-p3-c33"
+        }
+      ],
+      "reasoning": "The retrieved policy records green deposit proceeds in a general treasury pool with a flag, but does not mandate a separate ring-fenced ledger or taxonomy verification reference...",
+      "missing_or_inconsistent": "Policy lacks requirement for a dedicated ring-fenced green deposit ledger and taxonomy verification references per allocation.",
+      "operational_impact": "Inability to isolate green deposit flows for audit or taxonomy compliance, risking misallocation of proceeds.",
+      "recommended_action": "Update policy to explicitly require a ring-fenced ledger and taxonomy tagging for 100% of allocations.",
+      "confidence": 0.78,
+      "evidence_confidence": 0.8,
+      "model_reported_confidence": 0.78,
+      "evidence_limitations": [
+        "Policy excerpt truncated; full section may contain additional ledger requirements.",
+        "No direct comparison to taxonomy verification reference requirements."
+      ]
+    },
+    {
+      "obligation_id": "OBL-007",
+      "status": "partially_covered",
+      "matching_policy_provision": "Clause 2.3",
+      "circular_citation": {
+        "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+        "filename": "circular_usecase-4 new.pdf",
+        "document_type": "amendment",
+        "page": 5,
+        "excerpt": "Chapter III - System and Process Updates Required\n\n5. The following system and process updates shall be implemented:\n\na. Create a ring-fenced green deposit ledger and tag every allocation with its taxonomy\nverification reference, covering 100% of proceeds.\n\nb. Add a sector screen that blocks allocation of green deposit proceeds to fossil fuel or\ncarbon-intensive sectors.\n\nc. Schedule the quarterly independent ESG assurance report and its submission to the\nBoard.\n\nd. Prepare, audit and publish the Annual Green Finance Allocation Statement on the\nBank's portal within 90 days of fiscal year end.\n",
+        "chunk_id": "69c2db31-p5-c18"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 4] Clause=2.3 | Control area=Allocation of green deposit proceeds | Requirement in force (2024)=ALCO may allocate green deposit proceeds to any sector at its discretion. No sector exclusions or taxonomy verification are prescribed. | Control type=Discretionary",
+          "chunk_id": "9a71aaf6-p4-c38"
+        },
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 1] Clause=1.1 | Control area=Green deposit proceeds | Requirement in force (2024)=Green deposits are accepted under the standard retail fixed deposit framework. Proceeds are pooled with general funds; ring-fencing is not required. | Control type=Guideline",
+          "chunk_id": "9a71aaf6-p4-c35"
+        }
+      ],
+      "reasoning": "The policy explicitly permits ALCO to allocate green deposit proceeds to any sector without exclusions, directly contradicting the obligation's requirement to block fossil fuel...",
+      "missing_or_inconsistent": "Policy allows unrestricted sector allocation, while obligation requires blocking fossil fuel and carbon-intensive sectors.",
+      "operational_impact": "System screens designed per policy would not block fossil fuel allocations, requiring redesign to meet obligation.",
+      "recommended_action": "Update sector screen configuration to enforce exclusion of fossil fuel and carbon-intensive sectors.",
+      "confidence": 0.8,
+      "evidence_confidence": 0.8,
+      "model_reported_confidence": 0.95,
+      "evidence_limitations": [
+        "Policy excerpt focuses on allocation discretion, not sector exclusion logic",
+        "Obligation effective date and amount threshold are not specified in source material"
+      ]
+    },
+    {
+      "obligation_id": "OBL-008",
+      "status": "partially_covered",
+      "matching_policy_provision": "usecase-4 policy.pdf (p. 5)",
+      "circular_citation": {
+        "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+        "filename": "circular_usecase-4 new.pdf",
+        "document_type": "amendment",
+        "page": 5,
+        "excerpt": "Chapter III - System and Process Updates Required\n\n5. The following system and process updates shall be implemented:\n\na. Create a ring-fenced green deposit ledger and tag every allocation with its taxonomy\nverification reference, covering 100% of proceeds.\n\nb. Add a sector screen that blocks allocation of green deposit proceeds to fossil fuel or\ncarbon-intensive sectors.\n\nc. Schedule the quarterly independent ESG assurance report and its submission to the\nBoard.\n\nd. Prepare, audit and publish the Annual Green Finance Allocation Statement on the\nBank's portal within 90 days of fiscal year end.\n",
+        "chunk_id": "69c2db31-p5-c18"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 5,
+          "excerpt": "Chapter 3: System and process requirements\n\na) Maintain the retail fixed deposit product catalogue, tenors and card rates in the core banking system.\n\nb) Record green deposit proceeds in the general treasury pool with a green deposit flag for reporting.\n\nc) Prepare the monthly ALCO liquidity report and track the LCR against the 100% minimum.\n\nd) Record ALCO's allocation decisions for green deposit proceeds, with the sector and the rationale for\n\neach decision.\n\ne) Prepare the internal annual ESG self-assessment and allocation note, and protect personal data held\n\nin deposit records.",
+          "chunk_id": "9a71aaf6-p5-c42"
+        },
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 3,
+          "excerpt": "Chapter 1: Purpose and scope of guidelines\n\nThese guidelines set out the treasury deposit product and asset-liability management requirements in\n\nforce at the Bank under TRS-ALM-GL-2024. They cover standard retail fixed deposits, general\n\ninstitutional liquidity management and the discretionary allocation of green deposit proceeds. They are\n\nintended to be read together with the Bank's Board-approved Asset-Liability Management Policy.\n\nProvisions not listed in Chapter 2 are shown as continuing unchanged for purposes of this test example.",
+          "chunk_id": "9a71aaf6-p3-c33"
+        }
+      ],
+      "reasoning": "The policy addresses ESG reporting structure but omits the specific quarterly cadence and Board submission workflow.",
+      "missing_or_inconsistent": "The policy does not specify the quarterly frequency or the exact Board submission process for the ESG assurance report.",
+      "operational_impact": "The bank may lack a defined internal timeline for report preparation and a formal submission mechanism to the Board.",
+      "recommended_action": "Map the quarterly reporting cycle and Board handoff requirements to the existing policy framework.",
+      "confidence": 0.65,
+      "evidence_confidence": 0.8,
+      "model_reported_confidence": 0.65,
+      "evidence_limitations": [
+        "Policy excerpt ends mid-sentence before detailing the reporting cadence.",
+        "No explicit mention of 'quarterly' or 'Board submission' in retrieved passages."
+      ]
+    },
+    {
+      "obligation_id": "OBL-009",
+      "status": "partially_covered",
+      "matching_policy_provision": "Clause 4.1",
+      "circular_citation": {
+        "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+        "filename": "circular_usecase-4 new.pdf",
+        "document_type": "amendment",
+        "page": 5,
+        "excerpt": "Chapter III - System and Process Updates Required\n\n5. The following system and process updates shall be implemented:\n\na. Create a ring-fenced green deposit ledger and tag every allocation with its taxonomy\nverification reference, covering 100% of proceeds.\n\nb. Add a sector screen that blocks allocation of green deposit proceeds to fossil fuel or\ncarbon-intensive sectors.\n\nc. Schedule the quarterly independent ESG assurance report and its submission to the\nBoard.\n\nd. Prepare, audit and publish the Annual Green Finance Allocation Statement on the\nBank's portal within 90 days of fiscal year end.\n",
+        "chunk_id": "69c2db31-p5-c18"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 6] Clause=4.1 | Control area=Allocation reporting | Requirement in force (2024)=An internal annual allocation note is placed before ALCO. Publication on the Bank's portal is not required. | Control type=Guideline",
+          "chunk_id": "9a71aaf6-p4-c40"
+        },
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 5,
+          "excerpt": "Chapter 3: System and process requirements\n\na) Maintain the retail fixed deposit product catalogue, tenors and card rates in the core banking system.\n\nb) Record green deposit proceeds in the general treasury pool with a green deposit flag for reporting.\n\nc) Prepare the monthly ALCO liquidity report and track the LCR against the 100% minimum.\n\nd) Record ALCO's allocation decisions for green deposit proceeds, with the sector and the rationale for\n\neach decision.\n\ne) Prepare the internal annual ESG self-assessment and allocation note, and protect personal data held\n\nin deposit records.",
+          "chunk_id": "9a71aaf6-p5-c42"
+        }
+      ],
+      "reasoning": "The policy addresses allocation reporting and green deposit recording but does not specify the 90-day publication deadline or the requirement to publish on the portal.",
+      "missing_or_inconsistent": "No provision mandates publication within 90 days of fiscal year end or on the Bank's portal.",
+      "operational_impact": "The Bank may miss the statutory deadline for publishing the Annual Green Finance Allocation Statement, risking non-compliance.",
+      "recommended_action": "Verify if an internal annual allocation note satisfies the obligation or if portal publication is additionally required.",
+      "confidence": 0.65,
+      "evidence_confidence": 0.8,
+      "model_reported_confidence": 0.65,
+      "evidence_limitations": [
+        "Policy excerpt focuses on internal processes, not publication timelines",
+        "No explicit mention of 90-day deadline or portal requirement"
+      ]
+    },
+    {
+      "obligation_id": "OBL-010",
+      "status": "partially_covered",
+      "matching_policy_provision": "Clause 5.4",
+      "circular_citation": {
+        "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+        "filename": "circular_usecase-4 new.pdf",
+        "document_type": "amendment",
+        "page": 5,
+        "excerpt": "Chapter III - System and Process Updates Required\n\n5. The following system and process updates shall be implemented:\n\na. Create a ring-fenced green deposit ledger and tag every allocation with its taxonomy\nverification reference, covering 100% of proceeds.\n\nb. Add a sector screen that blocks allocation of green deposit proceeds to fossil fuel or\ncarbon-intensive sectors.\n\nc. Schedule the quarterly independent ESG assurance report and its submission to the\nBoard.\n\nd. Prepare, audit and publish the Annual Green Finance Allocation Statement on the\nBank's portal within 90 days of fiscal year end.\n",
+        "chunk_id": "69c2db31-p5-c18"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 7] Clause=5.4 | Control area=Unallocated green deposit funds | Requirement in force (2024)=Unallocated funds are held in the general treasury pool and may be invested in any approved instrument, including corporate bonds and certificates of deposit. | Control type=Discretionary",
+          "chunk_id": "9a71aaf6-p4-c41"
+        },
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 8,
+          "excerpt": "[TABLE t1 ROW 7] Rule ID=TRS-007 | Condition=Green deposit funds remain unallocated | Action=Hold in general treasury pool; invest in any approved instrument. | Version=2024",
+          "chunk_id": "9a71aaf6-p8-c52"
+        }
+      ],
+      "reasoning": "The policy permits holding unallocated green deposit funds in the general treasury pool and investing in approved instruments, but does not explicitly require sweeping into desi...",
+      "missing_or_inconsistent": "Policy allows discretionary investment in corporate bonds and certificates of deposit, omitting mandatory sweep into designated G-Secs or...",
+      "operational_impact": "Funds may remain in the general treasury pool instead of being swept into specified green securities, potentially affecting compliance re...",
+      "recommended_action": "Review policy to determine if sweep requirement can be derived from existing investment constraints or if new controls are needed.",
+      "confidence": 0.65,
+      "evidence_confidence": 0.8,
+      "model_reported_confidence": 0.65,
+      "evidence_limitations": [
+        "Policy excerpt focuses on investment permissions rather than sweep mandates",
+        "No explicit reference to audit trail or role-based access requirements in retrieved passages"
+      ]
+    },
+    {
+      "obligation_id": "OBL-011",
+      "status": "not_found",
+      "matching_policy_provision": "usecase-4 policy.pdf (p. 8)",
+      "circular_citation": {
+        "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+        "filename": "circular_usecase-4 new.pdf",
+        "document_type": "amendment",
+        "page": 8,
+        "excerpt": "[TABLE t1 ROW 3] Rule ID=GD-003 | Condition=Quarter end | Action=Obtain independent third-party ESG assurance report; submit to Board. Replaces TRS-005. | Version=2026 amended",
+        "chunk_id": "69c2db31-p8-c24"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 8,
+          "excerpt": "[TABLE t1 ROW 5] Rule ID=TRS-005 | Condition=Annual ESG reporting cycle | Action=Internal self-assessment to ALCO; no external assurance. | Version=2024",
+          "chunk_id": "9a71aaf6-p8-c50"
+        }
+      ],
+      "reasoning": "The retrieved policy passage explicitly states external assurance is not required, which contradicts the obligation to obtain an independent third-party ESG assurance report.",
+      "missing_or_inconsistent": "Policy requires internal self-assessment only; no provision for independent third-party assurance.",
+      "operational_impact": "Board may lack required ESG assurance data for oversight, potentially affecting compliance reporting quality.",
+      "recommended_action": "Review policy for ESG assurance requirements and update if third-party reporting is mandated.",
+      "confidence": 0.7,
+      "evidence_confidence": 0.7,
+      "model_reported_confidence": 0.95,
+      "evidence_limitations": [
+        "Policy excerpt focuses on internal self-assessment and does not address third-party assurance sce...",
+        "Obligation effective date and product type are not specified, limiting applicability assessment"
+      ]
+    }
+  ]
+}

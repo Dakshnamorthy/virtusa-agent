@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "4d011a24-c5f4-4f48-b3f8-f519cad18db8",
+  "mapping_run_id": null,
+  "timestamp": "2026-12-02T14:54:01.102474+00:00",
+  "total_citations": 3,
+  "evidence": [
+    {
+      "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+      "filename": "usecase-4 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 1] Clause=1.1 | Control area=Green deposit proceeds | Requirement in force (2024)=Green deposits are accepted under the standard retail fixed deposit framework. Proceeds are pooled with general funds; ring-fencing is not required. | Control type=Guideline",
+      "chunk_id": "9a71aaf6-p4-c35"
+    },
+    {
+      "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+      "filename": "usecase-4 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 6] Clause=4.1 | Control area=Allocation reporting | Requirement in force (2024)=An internal annual allocation note is placed before ALCO. Publication on the Bank's portal is not required. | Control type=Guideline",
+      "chunk_id": "9a71aaf6-p4-c40"
+    },
+    {
+      "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+      "filename": "usecase-4 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 2,
+      "excerpt": "[TABLE t1 ROW 2] Document=Date | Treasury Deposit Products & Asset-Liability Guidelines=1 April 2024",
+      "chunk_id": "9a71aaf6-p2-c30"
+    }
+  ]
+}

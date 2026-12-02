@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "15d8be7e-982e-4877-8459-119674308bd2",
+  "authoring_run_id": null,
+  "timestamp": "2026-12-02T15:03:43.943533+00:00",
+  "total_proposals": 2,
+  "eligible_findings_evaluated": 2,
+  "draft_count": 2,
+  "sandbox_ready_count": 0,
+  "status_counts": {
+    "draft": 2
+  },
+  "action_counts": {
+    "require_exception_reason": 2
+  },
+  "risk_counts": {
+    "undetermined": 2
+  },
+  "proposals": [
+    {
+      "rule_id": "RULE-OBL-002",
+      "version": 1,
+      "change_id": "CHG-OBL-002",
+      "business_purpose": "Implement system and process updates",
+      "source_obligation_ids": [
+        "OBL-002"
+      ],
+      "source_policy_references": [
+        "Clause Annexure A"
+      ],
+      "description": "Chapter III - System and Process Updates Required",
+      "trigger_conditions": [
+        {
+          "field": "is_emergency",
+          "operator": "eq",
+          "value": false
+        }
+      ],
+      "required_inputs": [
+        "transaction_id",
+        "is_emergency",
+        "exception_reason"
+      ],
+      "decision_outcomes": [
+        "require_exception_reason",
+        "compliant"
+      ],
+      "exceptions": [],
+      "effective_date": "not_specified",
+      "validation_criteria": [
+        "Verify OBL-002 triggers require_exception_reason when condition is met."
+      ],
+      "rollback_considerations": "Revert rule version to previous approved baseline.",
+      "supporting_citations": [
+        {
+          "document_id": "41811fb5bb93e9884714cd8a136f1825d514328b54507391e65ae5e80bc27141",
+          "filename": "circular_usecase-1 new.pdf",
+          "document_type": "amendment",
+          "page": 1,
+          "excerpt": "Clause 4\n\nChapter III - System and Process Updates Required",
+          "chunk_id": "41811fb5-p1-c6"
+        }
+      ],
+      "action": "require_exception_reason",
+      "status": "draft",
+      "existing_policy_provision": "Clause Annexure A",
+      "proposed_rule": "Chapter III - System and Process Updates Required",
+      "reason_for_change": "The policy excerpt for Chapter 3 is truncated and does not detail the specific system and process updates required.",
+      "operational_impact": "Incomplete knowledge of required updates may lead to insufficient system modifications or process gaps.",
+      "confidence": 0.45,
+      "obligation_id": "OBL-002",
+      "sandbox_readiness": false
+    },
+    {
+      "rule_id": "RULE-OBL-003",
+      "version": 1,
+      "change_id": "CHG-OBL-003",
+      "business_purpose": "Review 2026 amendments",
+      "source_obligation_ids": [
+        "OBL-003"
+      ],
+      "source_policy_references": [
+        "Clause 5.2"
+      ],
+      "description": "Clause-wise amendments introduced in 2026 vis-\u00e0-vis existing SOP v3.2",
+      "trigger_conditions": [
+        {
+          "field": "is_emergency",
+          "operator": "eq",
+          "value": false
+        }
+      ],
+      "required_inputs": [
+        "transaction_id",
+        "is_emergency",
+        "exception_reason"
+      ],
+      "decision_outcomes": [
+        "require_exception_reason",
+        "compliant"
+      ],
+      "exceptions": [],
+      "effective_date": "not_specified",
+      "validation_criteria": [
+        "Verify OBL-003 triggers require_exception_reason when condition is met."
+      ],
+      "rollback_considerations": "Revert rule version to previous approved baseline.",
+      "supporting_citations": [
+        {
+          "document_id": "41811fb5bb93e9884714cd8a136f1825d514328b54507391e65ae5e80bc27141",
+          "filename": "circular_usecase-1 new.pdf",
+          "document_type": "amendment",
+          "page": 4,
+          "excerpt": "Chapter II - Changes Introduced in 2026\n\nA. Revised Cyber Resilience and Data Governance Requirements\n\n4.\nThe clause-wise amendments introduced in 2026 vis-\u00e0-vis the existing SOP v3.2 position are\nspecified below:",
+          "chunk_id": "41811fb5-p4-c12"
+        }
+      ],
+      "action": "require_exception_reason",
+      "status": "draft",
+      "existing_policy_provision": "Clause 5.2",
+      "proposed_rule": "Clause-wise amendments introduced in 2026 vis-\u00e0-vis existing SOP v3.2",
+      "reason_for_change": "No information provided about 2026 amendments or their impact on existing SOP v3.2 provisions.",
+      "operational_impact": "Inability to determine if 2026 changes require updates to audit log retention workflows or compliance monitoring.",
+      "confidence": 0.45,
+      "obligation_id": "OBL-003",
+      "sandbox_readiness": false
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.1.0",
+  "workflow_id": "4d011a24-c5f4-4f48-b3f8-f519cad18db8",
+  "extraction_run_id": null,
+  "timestamp": "2026-12-02T14:54:01.060545+00:00",
+  "total_citations": 4,
+  "evidence": [
+    {
+      "document_id": "34b4001eae8ea277448b5bf1212fd1eb57366b0f8e7cb3842f42005d714588ec",
+      "filename": "rbi_circulatory.pdf",
+      "document_type": "amendment",
+      "page": 1,
+      "excerpt": "Clause 4\n\nChapter III - System and Process Updates Required",
+      "chunk_id": "34b4001e-p1-c30",
+      "obligation_id": "OBL-001",
+      "source_document": "rbi_circulatory.pdf",
+      "page_number": 1,
+      "exact_supporting_excerpt": "Clause 4\n\nChapter III - System and Process Updates Required"
+    },
+    {
+      "document_id": "34b4001eae8ea277448b5bf1212fd1eb57366b0f8e7cb3842f42005d714588ec",
+      "filename": "rbi_circulatory.pdf",
+      "document_type": "amendment",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 1] Clause=2.1 Eligibility | 2025 position=Customers aged 60+ receive priority-service safeguards. | 2026 amended position=Eligibility remains 60+, with age bands 60-69, 70-79 and 80+ identified for differentiated assistance. | Change=Modified",
+      "chunk_id": "34b4001e-p4-c37",
+      "obligation_id": "OBL-002",
+      "source_document": "rbi_circulatory.pdf",
+      "page_number": 1,
+      "exact_supporting_excerpt": "[TABLE t1 ROW 1] Clause=2.1 Eligibility | 2025 position=Customers aged 60+ receive priority-service safeguards. | 2026 amended position=Eligibility remains 60+, with age bands 60-69, 70-79 and 80+ identified for differentiated assistance. | Change=Modified"
+    },
+    {
+      "document_id": "a778cfde87d7a5ccc7072a0f11c3e1ccbed41b20cac8757903624572d6ac0a4a",
+      "filename": "policy_handbook_rbi_policy.pdf",
+      "document_type": "amendment",
+      "page": 8,
+      "excerpt": "[TABLE t1 ROW 5] Rule ID=SC-005 | Condition=Senior-citizen complaint received | Action=Acknowledge within 1 working day; target resolution within 7 working days. | Version=2026 \u2014 amended",
+      "chunk_id": "a778cfde-p8-c23",
+      "obligation_id": "OBL-003",
+      "source_document": "rbi_policy.pdf",
+      "page_number": 1,
+      "exact_supporting_excerpt": "[TABLE t1 ROW 5] Rule ID=SC-005 | Condition=Senior-citizen complaint received | Action=Acknowledge within 1 working day; target resolution within 7 working days. | Version=2026 \u2014 amended"
+    },
+    {
+      "document_id": "34b4001eae8ea277448b5bf1212fd1eb57366b0f8e7cb3842f42005d714588ec",
+      "filename": "rbi_circulatory.pdf",
+      "document_type": "amendment",
+      "page": 8,
+      "excerpt": "[TABLE t1 ROW 5] Rule ID=SC-005 | Condition=Senior-citizen complaint received | Action=Acknowledge within 1 working day; target resolution within 7 working days. | Version=2026 amended",
+      "chunk_id": "34b4001e-p8-c51",
+      "obligation_id": "OBL-004",
+      "source_document": "rbi_circulatory.pdf",
+      "page_number": 1,
+      "exact_supporting_excerpt": "[TABLE t1 ROW 5] Rule ID=SC-005 | Condition=Senior-citizen complaint received | Action=Acknowledge within 1 working day; target resolution within 7 working days. | Version=2026 amended"
+    }
+  ]
+}

@@ -123,7 +123,7 @@ def run(documents: list, llm_call=invoke_structured) -> list[Obligation]:
                 threshold_values = {
                     float(value.replace(",", ""))
                     for value in re.findall(
-                        r"\b(?:above|over|exceed(?:s|ing)?|greater than|more than)"
+                        r"\b(?:above|over|exceed(?:s|ing)?|greater than|more than|minimum|at least|up to|limit(?:ed)?\s+(?:of|to)|below|under|not\s+exceed(?:ing)?)"
                         r"\s*[^0-9]{0,20}(\d[\d,]*(?:\.\d+)?)",
                         source_doc.page_content,
                         flags=re.IGNORECASE,

@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.1.0",
+  "workflow_id": "bf0806ec-f969-473e-bcb0-7ffb4354b8fa",
+  "extraction_run_id": null,
+  "timestamp": "2026-12-02T10:52:54.513003+00:00",
+  "mode": "circular_extraction",
+  "summary": {
+    "modified": 0,
+    "new": 11,
+    "unchanged": 0,
+    "total": 11
+  },
+  "comparisons": []
+}

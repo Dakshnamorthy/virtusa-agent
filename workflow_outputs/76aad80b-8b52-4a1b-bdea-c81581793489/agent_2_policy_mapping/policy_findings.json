@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "76aad80b-8b52-4a1b-bdea-c81581793489",
+  "mapping_run_id": null,
+  "timestamp": "2026-12-02T14:38:36.280498+00:00",
+  "total_findings": 4,
+  "status_counts": {
+    "not_found": 3,
+    "partially_covered": 1
+  },
+  "findings": [
+    {
+      "obligation_id": "OBL-001",
+      "status": "not_found",
+      "matching_policy_provision": "usecase-2 policy.pdf (p. 2)",
+      "circular_citation": {
+        "document_id": "c5efdc99d1bcd26a8eab714f5181690b27348dc11989b2377cefb33dc6536cb8",
+        "filename": "circular_usecase-2 new.pdf",
+        "document_type": "amendment",
+        "page": 1,
+        "excerpt": "Clause 4\n\nA. Revised Digital Lending and Consumer Credit Requirements",
+        "chunk_id": "c5efdc99-p1-c5"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9396d4e98ca14eaca6c8e8fcb307cbdc5540e7791daa51716c7db3e7ba18e06e",
+          "filename": "usecase-2 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 2,
+          "excerpt": "[TABLE t1 ROW 4] Document=Subject | Internal Credit Underwriting & Retail Lending Policy=Borrower evaluation, discretionary approval limits, debt-to-income assessment and prepayment penalties",
+          "chunk_id": "9396d4e9-p2-c32"
+        }
+      ],
+      "reasoning": "The retrieved policy passage describes internal credit underwriting and retail lending policy but contains no provisions related to revised digital lending and consumer credit r...",
+      "missing_or_inconsistent": "No matching provision found for revised digital lending and consumer credit requirements in the retrieved policy text.",
+      "operational_impact": "Inability to verify compliance with revised digital lending and consumer credit requirements using the current policy repository.",
+      "recommended_action": "Search additional policy documents or request the full amendment text for clause 4 provisions.",
+      "confidence": 0.7,
+      "evidence_confidence": 0.7,
+      "model_reported_confidence": 0.95,
+      "evidence_limitations": [
+        "Policy excerpt is limited to a single table row and may not represent full policy content",
+        "Obligation effective date, amount threshold, and required action are unspecified in the obligatio..."
+      ]
+    },
+    {
+      "obligation_id": "OBL-002",
+      "status": "not_found",
+      "matching_policy_provision": "Clause Annexure A",
+      "circular_citation": {
+        "document_id": "c5efdc99d1bcd26a8eab714f5181690b27348dc11989b2377cefb33dc6536cb8",
+        "filename": "circular_usecase-2 new.pdf",
+        "document_type": "amendment",
+        "page": 1,
+        "excerpt": "Clause 4\n\nChapter III - System and Process Updates Required",
+        "chunk_id": "c5efdc99-p1-c6"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9396d4e98ca14eaca6c8e8fcb307cbdc5540e7791daa51716c7db3e7ba18e06e",
+          "filename": "usecase-2 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 1,
+          "excerpt": "Reserve Bank of India\n\nINTERNAL POLICY DOCUMENT \u2014 POL-LEND-2024\n\nCredit Underwriting and Retail Lending Policy\n\nInternal Credit Underwriting & Retail\nLending Policy (POL-LEND-2024)\n\nTable of Contents\n\nChapter 1: Purpose and scope of policy\n\nChapter 2: Lending requirements in force (2024)\n\nChapter 3: System and process requirements\n\nChapter 4: Review and compliance\n\nChapter 5: Supersession\n\nAnnexure A - Baseline Rule Extraction\n\nAnnexure B - Important Distinction\n\nCustomer Service Department, Reserve Bank of India, Central Office, Mumbai - 400 001",
+          "chunk_id": "9396d4e9-p1-c27"
+        },
+        {
+          "document_id": "9396d4e98ca14eaca6c8e8fcb307cbdc5540e7791daa51716c7db3e7ba18e06e",
+          "filename": "usecase-2 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 3,
+          "excerpt": "Chapter 1: Purpose and scope of policy\n\nThis policy sets out the credit underwriting and retail lending requirements in force at the Bank under\n\nPOL-LEND-2024. It covers general borrower evaluation, discretionary loan approval limits up to\n\n\u20b95,00,000, manual debt-to-income (DTI) assessment and prepayment penalty schedules. It is intended\n\nto be read together with the Bank's Board-approved Credit Policy. Provisions not listed in Chapter 2 are\n\nshown as continuing unchanged for purposes of this test example.",
+          "chunk_id": "9396d4e9-p3-c33"
+        }
+      ],
+      "reasoning": "The obligation references Chapter III system updates, but the retrieved policy passages only describe Chapter 3's existence and general purpose without specifying update require...",
+      "missing_or_inconsistent": "No provision found mandating system or process update requirements for Chapter III.",
+      "operational_impact": "Unable to verify compliance with system update obligations; may require ad-hoc process documentation.",
+      "recommended_action": "Locate additional policy sections explicitly covering system update procedures or process change governance.",
+      "confidence": 0.7,
+      "evidence_confidence": 0.7,
+      "model_reported_confidence": 0.75,
+      "evidence_limitations": [
+        "Policy excerpt ends before Chapter 3 content is visible",
+        "Obligation source document not fully retrieved"
+      ]
+    },
+    {
+      "obligation_id": "OBL-003",
+      "status": "partially_covered",
+      "matching_policy_provision": "Clause 2.1",
+      "circular_citation": {
+        "document_id": "c5efdc99d1bcd26a8eab714f5181690b27348dc11989b2377cefb33dc6536cb8",
+        "filename": "circular_usecase-2 new.pdf",
+        "document_type": "amendment",
+        "page": 4,
+        "excerpt": "[TABLE t1 ROW 1] Clause=2.1 Key Fact Statement | Existing POL-LEND-2024 position=Standard sanction letter issued at or after execution; no prior acknowledgement. | 2026 amended position=Issue a standardised Key Fact Statement (KFS) and obtain the borrower's acknowledgement before the digital loan agreement is executed. | Change=Modified",
+        "chunk_id": "c5efdc99-p4-c13"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9396d4e98ca14eaca6c8e8fcb307cbdc5540e7791daa51716c7db3e7ba18e06e",
+          "filename": "usecase-2 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 2] Clause=2.1 | Control area=Loan documentation | Requirement in force (2024)=A standard sanction letter is issued at or after execution of the loan agreement. Written acknowledgement of key terms by the borrower is not required before execution. | Control type=Guideline",
+          "chunk_id": "9396d4e9-p4-c36"
+        }
+      ],
+      "reasoning": "The 2026 amended policy requires issuing a KFS and obtaining borrower acknowledgement before execution, but the retrieved 2024 baseline policy only mandates a sanction letter is...",
+      "missing_or_inconsistent": "The 2024 baseline policy does not require borrower acknowledgement of key terms before loan execution, conflicting with the 2026 KFS requ...",
+      "operational_impact": "Loans may be executed without the required KFS and borrower acknowledgement, risking regulatory non-compliance and borrower disputes.",
+      "recommended_action": "Update loan documentation workflows to issue and obtain KFS acknowledgement before digital agreement execution.",
+      "confidence": 0.55,
+      "evidence_confidence": 0.55,
+      "model_reported_confidence": 0.85,
+      "evidence_limitations": [
+        "2024 baseline policy excerpt references a table format that may not capture all nuanced requirements",
+        "Retrieved passages cover loan documentation control area but may not encompass full digital loan..."
+      ]
+    },
+    {
+      "obligation_id": "OBL-004",
+      "status": "not_found",
+      "matching_policy_provision": "usecase-2 policy.pdf (p. 2)",
+      "circular_citation": {
+        "document_id": "c5efdc99d1bcd26a8eab714f5181690b27348dc11989b2377cefb33dc6536cb8",
+        "filename": "circular_usecase-2 new.pdf",
+        "document_type": "amendment",
+        "page": 6,
+        "excerpt": "Chapter IV - Transition and Compliance\n\n6.\nTechnology and Operations shall complete configuration and user testing by 31 March 2027\n(illustrative deadline). Compliance shall validate the rule mapping before production release.\nUntil approval, the new rule set must operate in test mode and must not automatically decline\ncustomer loan applications.",
+        "chunk_id": "c5efdc99-p6-c19"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9396d4e98ca14eaca6c8e8fcb307cbdc5540e7791daa51716c7db3e7ba18e06e",
+          "filename": "usecase-2 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 2,
+          "excerpt": "IMPORTANT \u2014 ILLUSTRATIVE TEST DOCUMENT\n\nThis policy is a simulated internal lending policy created as the baseline for a compliance-engine test\n\npair. It does not describe any real bank's lending rules and must not be represented as an actual bank\n\npolicy.\n\nTo: The Chief Credit Officer, Head of Retail Lending, Branch Operations Heads, Credit Underwriting\n\nTeams and Internal Audit\n\nSubject: Retail lending and underwriting requirements in force under POL-LEND-2024",
+          "chunk_id": "9396d4e9-p2-c28"
+        },
+        {
+          "document_id": "9396d4e98ca14eaca6c8e8fcb307cbdc5540e7791daa51716c7db3e7ba18e06e",
+          "filename": "usecase-2 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 5,
+          "excerpt": "Chapter 3: System and process requirements\n\na) Maintain the borrower evaluation checklist and bureau score cut-offs in the loan origination system.\n\nb) Issue the standard sanction letter on execution of the loan agreement.\n\nc) Configure discretionary approval limits by officer grade, up to \u20b95,00,000 at branch level.\n\nd) Record the manual DTI assessment and any caution remark against each loan file.\n\ne) Apply the prepayment penalty schedule at foreclosure and protect personal data held in loan files.",
+          "chunk_id": "9396d4e9-p5-c42"
+        }
+      ],
+      "reasoning": "The retrieved policy passage from usecase-2 policy.pdf contains no provision addressing configuration deadlines, test mode operation, or loan application decline restrictions.",
+      "missing_or_inconsistent": "Policy does not specify configuration deadlines, test mode requirements, or restrictions on automatic loan decline.",
+      "operational_impact": "Technology and Operations cannot verify compliance with the 31 March 2027 deadline or test mode obligations from this policy.",
+      "recommended_action": "Obtain the amendment document or supplemental policy covering rule mapping validation and test mode operations.",
+      "confidence": 0.7,
+      "evidence_confidence": 0.7,
+      "model_reported_confidence": 0.95,
+      "evidence_limitations": [
+        "Policy is a simulated baseline document not intended for real regulatory compliance",
+        "No excerpt references configuration timelines, test mode, or loan decline restrictions"
+      ]
+    }
+  ]
+}

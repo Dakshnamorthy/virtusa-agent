@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.1.0",
+  "workflow_id": "bf0806ec-f969-473e-bcb0-7ffb4354b8fa",
+  "extraction_run_id": null,
+  "agent": "Agent 1 - Obligation Extraction",
+  "timestamp": "2026-12-02T10:52:54.524335+00:00",
+  "source": "remote_render_api",
+  "endpoint": "https://virtusa-agent.onrender.com",
+  "stage": "awaiting_human_review",
+  "documents_processed": 2,
+  "document_names": [
+    "circular_usecase-4 new.pdf"
+  ],
+  "total_pages": 1,
+  "obligations_extracted": 11,
+  "coverage_percentage": 100.0
+}

@@ -1,6 +1,9 @@
+
+from collections import deque
 import hmac
 import logging
 import tempfile
+import threading
 import uuid
 from pathlib import Path
 from typing import Any, Literal, Optional
@@ -11,7 +14,13 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
 
 from cidan.config import ConfigurationError, get_settings
-from cidan.ingestion.pdf_loader import classify_document, find_pdfs, ingestion_status, load_pdf
+from cidan.ingestion.pdf_loader import (
+    SUPPORTED_SOURCE_EXTENSIONS,
+    classify_document,
+    find_pdfs,
+    ingestion_status,
+    load_pdf,
+)
 from cidan.sandbox import service as sandbox_service
 from cidan.sandbox.schemas import SandboxRule
 from cidan.services.approval_service import approve_rule, export_preview
@@ -97,6 +106,48 @@ logging.basicConfig(
 )
 logger = logging.getLogger("cidan")
 logger.setLevel(logging.INFO)
+
+_LIVE_LOG_LOCK = threading.Lock()
+_LIVE_LOG_BUFFER: deque[str] = deque(maxlen=300)
+
+
+class _RingBufferLogHandler(logging.Handler):
+    def emit(self, record: logging.LogRecord) -> None:
+        try:
+            msg = self.format(record)
+            with _LIVE_LOG_LOCK:
+                _LIVE_LOG_BUFFER.append(msg)
+        except Exception:
+            pass
+
+
+_ring_handler = _RingBufferLogHandler()
+_ring_handler.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s"))
+logger.addHandler(_ring_handler)
+
+
+class _StdoutTee:
+    def __init__(self, wrapped: Any) -> None:
+        self._wrapped = wrapped
+
+    def write(self, data: str) -> int:
+        written = self._wrapped.write(data)
+        if data and data.strip():
+            with _LIVE_LOG_LOCK:
+                for line in data.splitlines():
+                    if line.strip():
+                        _LIVE_LOG_BUFFER.append(line.rstrip())
+        return written
+
+    def flush(self) -> None:
+        self._wrapped.flush()
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._wrapped, name)
+
+
+if not isinstance(sys.stdout, _StdoutTee):
+    sys.stdout = _StdoutTee(sys.stdout)  # type: ignore[assignment]
 bearer_scheme = HTTPBearer(auto_error=False)
 app = FastAPI(
     title="CIDAN - Regulatory Circular to Live Rule Engine",
@@ -210,35 +261,43 @@ def documents(_: None = Depends(require_access_token)) -> dict[str, Any]:
 
 @app.post("/documents/upload", status_code=201)
 async def upload_documents(
-    handbook: UploadFile = File(..., description="Text-readable PDF handbook/policy"),
-    circular: UploadFile = File(..., description="Text-readable PDF circular/regulation"),
+    handbook: list[UploadFile] = File(..., description="Up to 5 policy documents (PDF, TXT, JPG, PNG)"),
+    circular: list[UploadFile] = File(..., description="Up to 5 circular/amendment documents (PDF, TXT, JPG, PNG)"),
     _: None = Depends(require_access_token),
 ) -> dict[str, Any]:
+    if not handbook or not circular:
+        raise HTTPException(status_code=400, detail="Upload at least one existing policy file and one new circular file.")
+    if len(handbook) > 5 or len(circular) > 5:
+        raise HTTPException(status_code=400, detail="Maximum 5 existing policy files and 5 new circular files are allowed.")
+
     print("\n" + "=" * 80, flush=True)
     print(f"[CIDAN VIRTUSA AGENT] 📥 REQUEST RECEIVED: POST /documents/upload", flush=True)
-    print(f"[CIDAN VIRTUSA AGENT] 📄 Circular File: '{circular.filename}'", flush=True)
-    print(f"[CIDAN VIRTUSA AGENT] 📘 Handbook File: '{handbook.filename}'", flush=True)
+    print(f"[CIDAN VIRTUSA AGENT] 📄 Circular Files ({len(circular)}): {[c.filename for c in circular]}", flush=True)
+    print(f"[CIDAN VIRTUSA AGENT] 📘 Handbook Files ({len(handbook)}): {[h.filename for h in handbook]}", flush=True)
     print("=" * 80 + "\n", flush=True)
 
     settings = get_settings()
-    uploads = [
-        (handbook, "policy_handbook"),
-        (circular, "circular"),
+    uploads = [(item, "policy_handbook") for item in handbook] + [
+        (item, "circular") for item in circular
     ]
-    validated: list[tuple[UploadFile, str, bytes]] = []
+    validated: list[tuple[str, str, bytes]] = []
+    seen_names: set[str] = set()
     for upload, expected_type in uploads:
         filename = Path((upload.filename or "").replace("\\", "/")).name
-        if not filename or Path(filename).suffix.casefold() != ".pdf":
-            raise HTTPException(status_code=400, detail="Upload exactly two PDF files.")
+        if not filename or Path(filename).suffix.casefold() not in SUPPORTED_SOURCE_EXTENSIONS:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Unsupported file type '{filename}'. Allowed: PDF, TXT, JPG, PNG.",
+            )
         if classify_document(Path(filename)) != expected_type:
             filename = f"{expected_type}_{filename}"
+        if filename.casefold() in seen_names:
+            raise HTTPException(status_code=400, detail=f"Use distinct filenames for uploaded files (duplicate: {filename}).")
+        seen_names.add(filename.casefold())
         content = await upload.read(settings.max_pdf_bytes + 1)
         if len(content) > settings.max_pdf_bytes:
             raise HTTPException(status_code=413, detail=f"{filename} exceeds the 25 MB limit.")
-        validated.append((upload, filename, content))
-
-    if validated[0][1].casefold() == validated[1][1].casefold():
-        raise HTTPException(status_code=400, detail="Use distinct filenames for the two PDFs.")
+        validated.append((expected_type, filename, content))
 
     source_directory = settings.source_pdf_directory
     source_directory.mkdir(parents=True, exist_ok=True)
@@ -246,32 +305,33 @@ async def upload_documents(
     try:
         with tempfile.TemporaryDirectory(prefix=".cidan-upload-", dir=source_directory) as staging:
             staging_directory = Path(staging)
-            for index, (_, filename, content) in enumerate(validated):
+            for expected_type, filename, content in validated:
                 staged_path = staging_directory / filename
                 staged_path.write_bytes(content)
-                print(f"[CIDAN VIRTUSA AGENT] 🔍 Validating PDF text extractability: '{filename}' ({len(content)} bytes)...", flush=True)
+                print(f"[CIDAN VIRTUSA AGENT] 🔍 Validating document text extractability: '{filename}' ({len(content)} bytes)...", flush=True)
                 docs = load_pdf(staged_path, settings.max_pdf_bytes)
                 print(f"[CIDAN VIRTUSA AGENT] ✓ Validated '{filename}': {len(docs)} readable pages extracted.", flush=True)
                 staged_files.append((staged_path, filename))
 
-            for old_pdf in source_directory.glob("*.pdf"):
-                old_pdf.unlink()
+            for old_file in source_directory.iterdir():
+                if old_file.is_file() and old_file.suffix.casefold() in SUPPORTED_SOURCE_EXTENSIONS:
+                    old_file.unlink()
             for staged_path, filename in staged_files:
                 staged_path.replace(source_directory / filename)
     except (OSError, ValueError) as exc:
-        logger.exception("Source PDF upload failed")
+        logger.exception("Source document upload failed")
         print(f"[CIDAN VIRTUSA AGENT] ❌ Upload validation failed: {exc}", flush=True)
         raise HTTPException(
             status_code=400,
-            detail=f"Could not store or validate uploaded PDFs: {exc}",
+            detail=f"Could not store or validate uploaded documents: {exc}",
         ) from exc
 
-    print(f"[CIDAN VIRTUSA AGENT] ✅ Both source PDFs validated & stored in {source_directory}. Ready for /ingest.", flush=True)
+    print(f"[CIDAN VIRTUSA AGENT] ✅ {len(validated)} source documents validated & stored in {source_directory}. Ready for /ingest.", flush=True)
     return {
-        "message": "Both source PDFs were stored. Run POST /ingest before analysis.",
+        "message": f"{len(validated)} source documents stored. Run POST /ingest before analysis.",
         "documents": [
             {"filename": filename, "document_type": expected_type}
-            for (_, filename, _), expected_type in zip(validated, ("policy_handbook", "circular"))
+            for expected_type, filename, _ in validated
         ],
         "source_directory": str(source_directory),
     }
@@ -1794,5 +1854,15 @@ def get_sandbox_suite_history(
         return sandbox_service.get_history(suite_id)
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.get("/logs", summary="Retrieve Live Agent & Pipeline Execution Logs")
+def get_live_logs(
+    limit: int = 150,
+    _: None = Depends(require_access_token),
+) -> dict[str, Any]:
+    with _LIVE_LOG_LOCK:
+        lines = list(_LIVE_LOG_BUFFER)[-max(1, min(limit, 300)):]
+    return {"count": len(lines), "logs": lines}
 
 

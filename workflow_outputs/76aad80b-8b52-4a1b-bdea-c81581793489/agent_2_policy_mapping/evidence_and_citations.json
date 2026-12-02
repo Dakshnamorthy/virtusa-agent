@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "76aad80b-8b52-4a1b-bdea-c81581793489",
+  "mapping_run_id": null,
+  "timestamp": "2026-12-02T14:38:36.291504+00:00",
+  "total_citations": 6,
+  "evidence": [
+    {
+      "document_id": "9396d4e98ca14eaca6c8e8fcb307cbdc5540e7791daa51716c7db3e7ba18e06e",
+      "filename": "usecase-2 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 2,
+      "excerpt": "[TABLE t1 ROW 4] Document=Subject | Internal Credit Underwriting & Retail Lending Policy=Borrower evaluation, discretionary approval limits, debt-to-income assessment and prepayment penalties",
+      "chunk_id": "9396d4e9-p2-c32"
+    },
+    {
+      "document_id": "9396d4e98ca14eaca6c8e8fcb307cbdc5540e7791daa51716c7db3e7ba18e06e",
+      "filename": "usecase-2 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 1,
+      "excerpt": "Reserve Bank of India\n\nINTERNAL POLICY DOCUMENT \u2014 POL-LEND-2024\n\nCredit Underwriting and Retail Lending Policy\n\nInternal Credit Underwriting & Retail\nLending Policy (POL-LEND-2024)\n\nTable of Contents\n\nChapter 1: Purpose and scope of policy\n\nChapter 2: Lending requirements in force (2024)\n\nChapter 3: System and process requirements\n\nChapter 4: Review and compliance\n\nChapter 5: Supersession\n\nAnnexure A - Baseline Rule Extraction\n\nAnnexure B - Important Distinction\n\nCustomer Service Department, Reserve Bank of India, Central Office, Mumbai - 400 001",
+      "chunk_id": "9396d4e9-p1-c27"
+    },
+    {
+      "document_id": "9396d4e98ca14eaca6c8e8fcb307cbdc5540e7791daa51716c7db3e7ba18e06e",
+      "filename": "usecase-2 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 3,
+      "excerpt": "Chapter 1: Purpose and scope of policy\n\nThis policy sets out the credit underwriting and retail lending requirements in force at the Bank under\n\nPOL-LEND-2024. It covers general borrower evaluation, discretionary loan approval limits up to\n\n\u20b95,00,000, manual debt-to-income (DTI) assessment and prepayment penalty schedules. It is intended\n\nto be read together with the Bank's Board-approved Credit Policy. Provisions not listed in Chapter 2 are\n\nshown as continuing unchanged for purposes of this test example.",
+      "chunk_id": "9396d4e9-p3-c33"
+    },
+    {
+      "document_id": "9396d4e98ca14eaca6c8e8fcb307cbdc5540e7791daa51716c7db3e7ba18e06e",
+      "filename": "usecase-2 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 2] Clause=2.1 | Control area=Loan documentation | Requirement in force (2024)=A standard sanction letter is issued at or after execution of the loan agreement. Written acknowledgement of key terms by the borrower is not required before execution. | Control type=Guideline",
+      "chunk_id": "9396d4e9-p4-c36"
+    },
+    {
+      "document_id": "9396d4e98ca14eaca6c8e8fcb307cbdc5540e7791daa51716c7db3e7ba18e06e",
+      "filename": "usecase-2 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 2,
+      "excerpt": "IMPORTANT \u2014 ILLUSTRATIVE TEST DOCUMENT\n\nThis policy is a simulated internal lending policy created as the baseline for a compliance-engine test\n\npair. It does not describe any real bank's lending rules and must not be represented as an actual bank\n\npolicy.\n\nTo: The Chief Credit Officer, Head of Retail Lending, Branch Operations Heads, Credit Underwriting\n\nTeams and Internal Audit\n\nSubject: Retail lending and underwriting requirements in force under POL-LEND-2024",
+      "chunk_id": "9396d4e9-p2-c28"
+    },
+    {
+      "document_id": "9396d4e98ca14eaca6c8e8fcb307cbdc5540e7791daa51716c7db3e7ba18e06e",
+      "filename": "usecase-2 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 5,
+      "excerpt": "Chapter 3: System and process requirements\n\na) Maintain the borrower evaluation checklist and bureau score cut-offs in the loan origination system.\n\nb) Issue the standard sanction letter on execution of the loan agreement.\n\nc) Configure discretionary approval limits by officer grade, up to \u20b95,00,000 at branch level.\n\nd) Record the manual DTI assessment and any caution remark against each loan file.\n\ne) Apply the prepayment penalty schedule at foreclosure and protect personal data held in loan files.",
+      "chunk_id": "9396d4e9-p5-c42"
+    }
+  ]
+}

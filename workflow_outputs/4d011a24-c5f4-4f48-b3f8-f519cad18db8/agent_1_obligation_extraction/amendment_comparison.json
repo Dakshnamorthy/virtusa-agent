@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1.0",
+  "workflow_id": "4d011a24-c5f4-4f48-b3f8-f519cad18db8",
+  "extraction_run_id": null,
+  "timestamp": "2026-12-02T14:54:01.081601+00:00",
+  "mode": "circular_extraction",
+  "summary": {
+    "modified": 0,
+    "new": 4,
+    "unchanged": 0,
+    "total": 4
+  },
+  "comparison_items": [
+    {
+      "obligation_id": "OBL-001",
+      "clause_id": "4",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Revised Age-Based Service Eligibility and Additional Safeguards"
+    },
+    {
+      "obligation_id": "OBL-002",
+      "clause_id": "2.1",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Eligibility remains 60+, with age bands 60-69, 70-79 and 80+ identified for differentiated assistance."
+    },
+    {
+      "obligation_id": "OBL-003",
+      "clause_id": "SC-005",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Acknowledge within 1 working day; target resolution within 7 working days."
+    },
+    {
+      "obligation_id": "OBL-004",
+      "clause_id": "SC-005",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Acknowledge within 1 working day; target resolution within 7 working days."
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "c2932fbb-28cb-493e-957c-13b682bd3100",
+  "authoring_run_id": null,
+  "timestamp": "2026-12-02T15:06:06.096061+00:00",
+  "total_proposals": 6,
+  "eligible_findings_evaluated": 6,
+  "draft_count": 6,
+  "sandbox_ready_count": 0,
+  "status_counts": {
+    "draft": 6
+  },
+  "action_counts": {
+    "require_exception_reason": 6
+  },
+  "risk_counts": {
+    "undetermined": 6
+  },
+  "proposals": [
+    {
+      "rule_id": "RULE-OBL-003",
+      "version": 1,
+      "change_id": "CHG-OBL-003",
+      "business_purpose": "ring-fence and allocate proceeds",
+      "source_obligation_ids": [
+        "OBL-003"
+      ],
+      "source_policy_references": [
+        "Clause 1.1"
+      ],
+      "description": "100% of proceeds raised via Green Deposits must be ring-fenced and allocated strictly to taxonomy-verified green projects.",
+      "trigger_conditions": [
+        {
+          "field": "is_emergency",
+          "operator": "eq",
+          "value": false
+        }
+      ],
+      "required_inputs": [
+        "transaction_id",
+        "is_emergency",
+        "exception_reason"
+      ],
+      "decision_outcomes": [
+        "require_exception_reason",
+        "compliant"
+      ],
+      "exceptions": [],
+      "effective_date": "not_specified",
+      "validation_criteria": [
+        "Verify OBL-003 triggers require_exception_reason when condition is met."
+      ],
+      "rollback_considerations": "Revert rule version to previous approved baseline.",
+      "supporting_citations": [
+        {
+          "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+          "filename": "circular_usecase-4 new.pdf",
+          "document_type": "amendment",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 1] Clause=1.1 Ring-fencing | Existing 2024 guidelines position=Proceeds pooled with general funds; ring-fencing not required. | 2026 amended position=100% of proceeds raised via Green Deposits must be ring-fenced and allocated strictly to taxonomy-verified green projects. | Change=Modified",
+          "chunk_id": "69c2db31-p4-c13"
+        }
+      ],
+      "action": "require_exception_reason",
+      "status": "draft",
+      "existing_policy_provision": "Clause 1.1",
+      "proposed_rule": "100% of proceeds raised via Green Deposits must be ring-fenced and allocated strictly to taxonomy-verified green projects.",
+      "reason_for_change": "The 2024 baseline policy states proceeds are pooled with general funds and ring-fencing is not required, creating a historical gap.",
+      "operational_impact": "Legacy systems or processes aligned with the 2024 pooled-funds model may need redesign to enforce strict ring-fencing.",
+      "confidence": 0.55,
+      "obligation_id": "OBL-003",
+      "sandbox_readiness": false
+    },
+    {
+      "rule_id": "RULE-OBL-004",
+      "version": 1,
+      "change_id": "CHG-OBL-004",
+      "business_purpose": "Implement system and process updates",
+      "source_obligation_ids": [
+        "OBL-004"
+      ],
+      "source_policy_references": [
+        "usecase-4 policy.pdf (p. 5)"
+      ],
+      "description": "Implement system and process updates for green deposit compliance",
+      "trigger_conditions": [
+        {
+          "field": "is_emergency",
+          "operator": "eq",
+          "value": false
+        }
+      ],
+      "required_inputs": [
+        "transaction_id",
+        "is_emergency",
+        "exception_reason"
+      ],
+      "decision_outcomes": [
+        "require_exception_reason",
+        "compliant"
+      ],
+      "exceptions": [],
+      "effective_date": "not_specified",
+      "validation_criteria": [
+        "Verify OBL-004 triggers require_exception_reason when condition is met."
+      ],
+      "rollback_considerations": "Revert rule version to previous approved baseline.",
+      "supporting_citations": [
+        {
+          "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+          "filename": "circular_usecase-4 new.pdf",
+          "document_type": "amendment",
+          "page": 5,
+          "excerpt": "Chapter III - System and Process Updates Required\n\n5. The following system and process updates shall be implemented:\n\na. Create a ring-fenced green deposit ledger and tag every allocation with its taxonomy\nverification reference, covering 100% of proceeds.\n\nb. Add a sector screen that blocks allocation of green deposit proceeds to fossil fuel or\ncarbon-intensive sectors.\n\nc. Schedule the quarterly independent ESG assurance report and its submission to the\nBoard.\n\nd. Prepare, audit and publish the Annual Green Finance Allocation Statement on the\nBank's portal within 90 days of fiscal year end.\n",
+          "chunk_id": "69c2db31-p5-c18"
+        }
+      ],
+      "action": "require_exception_reason",
+      "status": "draft",
+      "existing_policy_provision": "usecase-4 policy.pdf (p. 5)",
+      "proposed_rule": "Implement system and process updates for green deposit compliance",
+      "reason_for_change": "Policy lacks explicit ring-fenced ledger mandate and fossil fuel sector blocking requirements.",
+      "operational_impact": "System may misallocate proceeds to restricted sectors without explicit screening controls.",
+      "confidence": 0.65,
+      "obligation_id": "OBL-004",
+      "sandbox_readiness": false
+    },
+    {
+      "rule_id": "RULE-OBL-005",
+      "version": 1,
+      "change_id": "CHG-OBL-005",
+      "business_purpose": "Add a sector screen that blocks allocation of green deposit proceeds to fossil fuel or carbon-intensive sectors",
+      "source_obligation_ids": [
+        "OBL-005"
+      ],
+      "source_policy_references": [
+        "Clause 2.3"
+      ],
+      "description": "Block allocation to restricted sectors",
+      "trigger_conditions": [
+        {
+          "field": "is_emergency",
+          "operator": "eq",
+          "value": false
+        }
+      ],
+      "required_inputs": [
+        "transaction_id",
+        "is_emergency",
+        "exception_reason"
+      ],
+      "decision_outcomes": [
+        "require_exception_reason",
+        "compliant"
+      ],
+      "exceptions": [],
+      "effective_date": "not_specified",
+      "validation_criteria": [
+        "Verify OBL-005 triggers require_exception_reason when condition is met."
+      ],
+      "rollback_considerations": "Revert rule version to previous approved baseline.",
+      "supporting_citations": [
+        {
+          "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+          "filename": "circular_usecase-4 new.pdf",
+          "document_type": "amendment",
+          "page": 5,
+          "excerpt": "Chapter III - System and Process Updates Required\n\n5. The following system and process updates shall be implemented:\n\na. Create a ring-fenced green deposit ledger and tag every allocation with its taxonomy\nverification reference, covering 100% of proceeds.\n\nb. Add a sector screen that blocks allocation of green deposit proceeds to fossil fuel or\ncarbon-intensive sectors.\n\nc. Schedule the quarterly independent ESG assurance report and its submission to the\nBoard.\n\nd. Prepare, audit and publish the Annual Green Finance Allocation Statement on the\nBank's portal within 90 days of fiscal year end.\n",
+          "chunk_id": "69c2db31-p5-c18"
+        }
+      ],
+      "action": "require_exception_reason",
+      "status": "draft",
+      "existing_policy_provision": "Clause 2.3",
+      "proposed_rule": "Block allocation to restricted sectors",
+      "reason_for_change": "Baseline policy permits allocation to any sector without exclusions, while the amendment requires blocking fossil fuel and carbon-intensi...",
+      "operational_impact": "The bank must implement new sector screening controls that conflict with current discretionary allocation authority, potentially requirin...",
+      "confidence": 0.55,
+      "obligation_id": "OBL-005",
+      "sandbox_readiness": false
+    },
+    {
+      "rule_id": "RULE-OBL-006",
+      "version": 1,
+      "change_id": "CHG-OBL-006",
+      "business_purpose": "Schedule the quarterly independent ESG assurance report and its submission to the Board",
+      "source_obligation_ids": [
+        "OBL-006"
+      ],
+      "source_policy_references": [
+        "usecase-4 policy.pdf (p. 5)"
+      ],
+      "description": "Schedule quarterly ESG assurance report submission",
+      "trigger_conditions": [
+        {
+          "field": "is_emergency",
+          "operator": "eq",
+          "value": false
+        }
+      ],
+      "required_inputs": [
+        "transaction_id",
+        "is_emergency",
+        "exception_reason"
+      ],
+      "decision_outcomes": [
+        "require_exception_reason",
+        "compliant"
+      ],
+      "exceptions": [],
+      "effective_date": "not_specified",
+      "validation_criteria": [
+        "Verify OBL-006 triggers require_exception_reason when condition is met."
+      ],
+      "rollback_considerations": "Revert rule version to previous approved baseline.",
+      "supporting_citations": [
+        {
+          "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+          "filename": "circular_usecase-4 new.pdf",
+          "document_type": "amendment",
+          "page": 5,
+          "excerpt": "Chapter III - System and Process Updates Required\n\n5. The following system and process updates shall be implemented:\n\na. Create a ring-fenced green deposit ledger and tag every allocation with its taxonomy\nverification reference, covering 100% of proceeds.\n\nb. Add a sector screen that blocks allocation of green deposit proceeds to fossil fuel or\ncarbon-intensive sectors.\n\nc. Schedule the quarterly independent ESG assurance report and its submission to the\nBoard.\n\nd. Prepare, audit and publish the Annual Green Finance Allocation Statement on the\nBank's portal within 90 days of fiscal year end.\n",
+          "chunk_id": "69c2db31-p5-c18"
+        }
+      ],
+      "action": "require_exception_reason",
+      "status": "draft",
+      "existing_policy_provision": "usecase-4 policy.pdf (p. 5)",
+      "proposed_rule": "Schedule quarterly ESG assurance report submission",
+      "reason_for_change": "Policy lacks provisions for quarterly independent ESG assurance report and Board submission required by the Green Deposit framework.",
+      "operational_impact": "The bank cannot demonstrate compliance with the quarterly ESG assurance submission requirement, risking framework non-compliance.",
+      "confidence": 0.8,
+      "obligation_id": "OBL-006",
+      "sandbox_readiness": false
+    },
+    {
+      "rule_id": "RULE-OBL-007",
+      "version": 1,
+      "change_id": "CHG-OBL-007",
+      "business_purpose": "Prepare, audit and publish the Annual Green Finance Allocation Statement on the Bank's portal within 90 days of fiscal year end",
+      "source_obligation_ids": [
+        "OBL-007"
+      ],
+      "source_policy_references": [
+        "Clause 4.1"
+      ],
+      "description": "Publish Annual Green Finance Allocation Statement",
+      "trigger_conditions": [
+        {
+          "field": "is_emergency",
+          "operator": "eq",
+          "value": false
+        }
+      ],
+      "required_inputs": [
+        "transaction_id",
+        "is_emergency",
+        "exception_reason"
+      ],
+      "decision_outcomes": [
+        "require_exception_reason",
+        "compliant"
+      ],
+      "exceptions": [],
+      "effective_date": "not_specified",
+      "validation_criteria": [
+        "Verify OBL-007 triggers require_exception_reason when condition is met."
+      ],
+      "rollback_considerations": "Revert rule version to previous approved baseline.",
+      "supporting_citations": [
+        {
+          "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+          "filename": "circular_usecase-4 new.pdf",
+          "document_type": "amendment",
+          "page": 5,
+          "excerpt": "Chapter III - System and Process Updates Required\n\n5. The following system and process updates shall be implemented:\n\na. Create a ring-fenced green deposit ledger and tag every allocation with its taxonomy\nverification reference, covering 100% of proceeds.\n\nb. Add a sector screen that blocks allocation of green deposit proceeds to fossil fuel or\ncarbon-intensive sectors.\n\nc. Schedule the quarterly independent ESG assurance report and its submission to the\nBoard.\n\nd. Prepare, audit and publish the Annual Green Finance Allocation Statement on the\nBank's portal within 90 days of fiscal year end.\n",
+          "chunk_id": "69c2db31-p5-c18"
+        }
+      ],
+      "action": "require_exception_reason",
+      "status": "draft",
+      "existing_policy_provision": "Clause 4.1",
+      "proposed_rule": "Publish Annual Green Finance Allocation Statement",
+      "reason_for_change": "Policy prohibits portal publication, while the obligation mandates publication within 90 days of fiscal year end.",
+      "operational_impact": "The bank cannot publish the required Annual Green Finance Allocation Statement on its portal, risking non-compliance with stakeholder rep...",
+      "confidence": 0.8,
+      "obligation_id": "OBL-007",
+      "sandbox_readiness": false
+    },
+    {
+      "rule_id": "RULE-OBL-008",
+      "version": 1,
+      "change_id": "CHG-OBL-008",
+      "business_purpose": "Sweep unallocated green deposit funds into designated G-Secs or liquid treasury bills; generate an audit trail and apply role-based access",
+      "source_obligation_ids": [
+        "OBL-008"
+      ],
+      "source_policy_references": [
+        "Clause 5.4"
+      ],
+      "description": "Sweep unallocated funds into designated instruments",
+      "trigger_conditions": [
+        {
+          "field": "is_emergency",
+          "operator": "eq",
+          "value": false
+        }
+      ],
+      "required_inputs": [
+        "transaction_id",
+        "is_emergency",
+        "exception_reason"
+      ],
+      "decision_outcomes": [
+        "require_exception_reason",
+        "compliant"
+      ],
+      "exceptions": [],
+      "effective_date": "not_specified",
+      "validation_criteria": [
+        "Verify OBL-008 triggers require_exception_reason when condition is met."
+      ],
+      "rollback_considerations": "Revert rule version to previous approved baseline.",
+      "supporting_citations": [
+        {
+          "document_id": "69c2db31970763aa35e4b68a844c64eb6dee01352272ca56b10b38f0e764f349",
+          "filename": "circular_usecase-4 new.pdf",
+          "document_type": "amendment",
+          "page": 5,
+          "excerpt": "Chapter III - System and Process Updates Required\n\n5. The following system and process updates shall be implemented:\n\na. Create a ring-fenced green deposit ledger and tag every allocation with its taxonomy\nverification reference, covering 100% of proceeds.\n\nb. Add a sector screen that blocks allocation of green deposit proceeds to fossil fuel or\ncarbon-intensive sectors.\n\nc. Schedule the quarterly independent ESG assurance report and its submission to the\nBoard.\n\nd. Prepare, audit and publish the Annual Green Finance Allocation Statement on the\nBank's portal within 90 days of fiscal year end.\n",
+          "chunk_id": "69c2db31-p5-c18"
+        }
+      ],
+      "action": "require_exception_reason",
+      "status": "draft",
+      "existing_policy_provision": "Clause 5.4",
+      "proposed_rule": "Sweep unallocated funds into designated instruments",
+      "reason_for_change": "Policy allows investment in corporate bonds and certificates of deposit, while obligation requires designation to G-Secs or liquid treasu...",
+      "operational_impact": "Funds may be allocated to instruments not aligned with the obligation's designated instrument requirement, risking non-compliance.",
+      "confidence": 0.8,
+      "obligation_id": "OBL-008",
+      "sandbox_readiness": false
+    }
+  ]
+}

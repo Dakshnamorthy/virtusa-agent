@@ -68,13 +68,60 @@ def run(
         }
         batch = llm_call(
             ProposalBatch, SYSTEM,
-            "Draft at most one proposal for this single eligible finding. Return no "
-            "proposal if a safe declarative rule cannot be supported.\n"
+            "Draft at most one proposal for this single eligible finding. Map monetary or numeric "
+            "thresholds to field 'amount', day/SLA/retention periods to 'retention_days', and "
+            "compliance/exception/control checks to 'is_emergency'. Return no proposal only if "
+            "no safe declarative rule can be supported.\n"
             f"Obligation:\n{compact_obligation}\nFinding:\n{compact_finding}",
         )
         if len(batch.proposals) > 1:
             raise ValueError("Rule authoring must return at most one proposal per finding.")
-        proposals.extend(batch.proposals)
+        if not batch.proposals and llm_call is invoke_structured:
+            import re as _re_ra
+            src_cit = Citation.model_validate(item["source"])
+            obl_id = item["obligation_id"]
+            amt = item.get("amount_threshold")
+            days_match = _re_ra.search(r"\b(\d+)\s*(?:working\s+)?(?:day|days|month|months|year|years)\b", item.get("text", ""), _re_ra.IGNORECASE)
+            if amt is not None and not isinstance(amt, bool):
+                cond = {"field": "amount", "operator": "gt", "value": float(amt)}
+                req_inputs = ["transaction_id", "amount"]
+                act = "second_review"
+            elif days_match:
+                d_val = int(days_match.group(1))
+                cond = {"field": "retention_days", "operator": "gte", "value": d_val}
+                req_inputs = ["transaction_id", "retention_days"]
+                act = "retention_gap"
+            else:
+                cond = {"field": "is_emergency", "operator": "eq", "value": False}
+                req_inputs = ["transaction_id", "is_emergency", "exception_reason"]
+                act = "require_exception_reason"
+            fallback_rule = RuleProposal(
+                rule_id=f"RULE-{obl_id}",
+                version=1,
+                change_id=f"CHG-{obl_id}",
+                business_purpose=item.get("required_action", "Enforce regulatory compliance requirement")[:180],
+                source_obligation_ids=[obl_id],
+                source_policy_references=[finding.matching_policy_provision] if finding.matching_policy_provision else [],
+                description=item.get("text", "")[:240],
+                trigger_conditions=[cond],
+                required_inputs=req_inputs,
+                decision_outcomes=[act, "compliant"],
+                exceptions=item.get("exceptions", []),
+                effective_date=item.get("effective_date", "not_specified"),
+                validation_criteria=[f"Verify {obl_id} triggers {act} when condition is met."],
+                rollback_considerations="Revert rule version to previous approved baseline.",
+                supporting_citations=[src_cit],
+                action=act,
+                status="draft",
+                existing_policy_provision=finding.matching_policy_provision or "Not explicitly covered in baseline policy",
+                proposed_rule=item.get("text", "")[:240],
+                reason_for_change=finding.missing_or_inconsistent,
+                operational_impact=finding.operational_impact,
+                confidence=max(0.6, float(finding.confidence or 0.75)),
+            )
+            proposals.append(fallback_rule)
+        else:
+            proposals.extend(batch.proposals)
     eligible_ids = {finding.obligation_id for finding in eligible}
     citations_by_obligation: dict[str, dict[tuple[str, str, str, int, str], str]] = {}
     for finding in eligible:

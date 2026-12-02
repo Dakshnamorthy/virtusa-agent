@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.1.0",
+  "workflow_id": "c2932fbb-28cb-493e-957c-13b682bd3100",
+  "extraction_run_id": null,
+  "timestamp": "2026-12-02T15:06:06.054817+00:00",
+  "mode": "circular_extraction",
+  "summary": {
+    "modified": 0,
+    "new": 9,
+    "unchanged": 0,
+    "total": 9
+  },
+  "comparison_items": [
+    {
+      "obligation_id": "OBL-001",
+      "clause_id": "4",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Revised Green Deposit and ESG Financing Requirements"
+    },
+    {
+      "obligation_id": "OBL-002",
+      "clause_id": "4",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "System and Process Updates Required"
+    },
+    {
+      "obligation_id": "OBL-003",
+      "clause_id": "1.1",
+      "classification": "NEW",
+      "baseline_requirement": "Proceeds pooled with general funds; ring-fencing not required.",
+      "amended_requirement": "100% of proceeds raised via Green Deposits must be ring-fenced and allocated strictly to taxonomy-verified green projects."
+    },
+    {
+      "obligation_id": "OBL-004",
+      "clause_id": "5",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Implement system and process updates for green deposit compliance"
+    },
+    {
+      "obligation_id": "OBL-005",
+      "clause_id": "5",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Block allocation to restricted sectors"
+    },
+    {
+      "obligation_id": "OBL-006",
+      "clause_id": "5",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Schedule quarterly ESG assurance report submission"
+    },
+    {
+      "obligation_id": "OBL-007",
+      "clause_id": "5",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Publish Annual Green Finance Allocation Statement"
+    },
+    {
+      "obligation_id": "OBL-008",
+      "clause_id": "5",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Sweep unallocated funds into designated instruments"
+    },
+    {
+      "obligation_id": "OBL-009",
+      "clause_id": "GD-003",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Obtain and submit independent third-party ESG assurance report"
+    }
+  ]
+}

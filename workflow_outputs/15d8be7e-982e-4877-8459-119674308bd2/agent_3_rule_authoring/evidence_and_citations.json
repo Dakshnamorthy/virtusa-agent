@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "15d8be7e-982e-4877-8459-119674308bd2",
+  "authoring_run_id": null,
+  "timestamp": "2026-12-02T15:03:43.951144+00:00",
+  "total_citations": 2,
+  "evidence": [
+    {
+      "document_id": "41811fb5bb93e9884714cd8a136f1825d514328b54507391e65ae5e80bc27141",
+      "filename": "circular_usecase-1 new.pdf",
+      "document_type": "amendment",
+      "page": 1,
+      "excerpt": "Clause 4\n\nChapter III - System and Process Updates Required",
+      "chunk_id": "41811fb5-p1-c6"
+    },
+    {
+      "document_id": "41811fb5bb93e9884714cd8a136f1825d514328b54507391e65ae5e80bc27141",
+      "filename": "circular_usecase-1 new.pdf",
+      "document_type": "amendment",
+      "page": 4,
+      "excerpt": "Chapter II - Changes Introduced in 2026\n\nA. Revised Cyber Resilience and Data Governance Requirements\n\n4.\nThe clause-wise amendments introduced in 2026 vis-\u00e0-vis the existing SOP v3.2 position are\nspecified below:",
+      "chunk_id": "41811fb5-p4-c12"
+    }
+  ]
+}

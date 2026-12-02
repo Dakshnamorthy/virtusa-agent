@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "15d8be7e-982e-4877-8459-119674308bd2",
+  "mapping_run_id": null,
+  "timestamp": "2026-12-02T15:03:43.925098+00:00",
+  "total_citations": 9,
+  "evidence": [
+    {
+      "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+      "filename": "usecase-1 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 2] Clause=2.1 | Control area=Cloud storage - encryption and key management | Requirement in force (v3.2)=Confidential data should be encrypted at rest with a minimum 128-bit key (AES-128 or stronger); cipher mode not prescribed. Keys may sit in the CSP's software key store; an HSM is optional. | Control type=Guideline",
+      "chunk_id": "05d2f65f-p4-c36"
+    },
+    {
+      "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+      "filename": "usecase-1 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 6] Clause=5.2 | Control area=Audit log retention | Requirement in force (v3.2)=Audit logs retained for a minimum of 3 years on the central log platform; archived to standard storage after 12 months. Immutability not required. | Control type=Standard",
+      "chunk_id": "05d2f65f-p4-c40"
+    },
+    {
+      "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+      "filename": "usecase-1 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 1,
+      "excerpt": "Reserve Bank of India\n\nINTERNAL POLICY DOCUMENT \u2014 v3.2 \u2014 2024\n\nInformation Security Standard Operating Procedure\n\nInternal Bank Information Security Standard\nOperating Procedure (v3.2 - 2024)\n\nTable of Contents\n\nChapter 1: Purpose and scope of SOP\n\nChapter 2: Control requirements in force (v3.2)\n\nChapter 3: System and process requirements\n\nChapter 4: Review and compliance\n\nChapter 5: Supersession\n\nAnnexure A - Baseline Rule Extraction\n\nAnnexure B - Important Distinction\n\nCustomer Service Department, Reserve Bank of India, Central Office, Mumbai - 400 001",
+      "chunk_id": "05d2f65f-p1-c27"
+    },
+    {
+      "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+      "filename": "usecase-1 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 5,
+      "excerpt": "Chapter 3: System and process requirements\n\na) Maintain the approved CSP list and cloud storage configuration standards in the asset inventory.\n\nb) Enable encryption at rest for Confidential data using the CSP-native key management service.\n\nc) Schedule the annual penetration test and track remediation of findings to closure.\n\nd) Operate the SOC incident register and regulator reporting workflow against the 72-hour timeline.\n\ne) Apply discretionary access with data-owner approval, retain audit logs for 3 years, and protect\n\npersonal data.",
+      "chunk_id": "05d2f65f-p5-c41"
+    },
+    {
+      "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+      "filename": "usecase-1 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 4,
+      "excerpt": "Chapter 2: Control requirements in force (v3.2)",
+      "chunk_id": "05d2f65f-p4-c34"
+    },
+    {
+      "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+      "filename": "usecase-1 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 6] Clause=5.2 | Control area=Audit log retention | Requirement in force (v3.2)=Audit logs retained for a minimum of 3 years on the central log platform; archived to standard storage after 12 months. Immutability not required. | Control type=Standard",
+      "chunk_id": "05d2f65f-p4-c40"
+    },
+    {
+      "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+      "filename": "usecase-1 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 8,
+      "excerpt": "[TABLE t1 ROW 1] Rule ID=SOP-001 | Condition=Customer PII or transaction ledger stored in cloud | Action=Permit storage in any approved CSP region, including outside India; no cross-border approval needed. | Version=2024",
+      "chunk_id": "05d2f65f-p8-c45"
+    },
+    {
+      "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+      "filename": "usecase-1 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 6] Clause=5.2 | Control area=Audit log retention | Requirement in force (v3.2)=Audit logs retained for a minimum of 3 years on the central log platform; archived to standard storage after 12 months. Immutability not required. | Control type=Standard",
+      "chunk_id": "05d2f65f-p4-c40"
+    },
+    {
+      "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+      "filename": "usecase-1 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 8,
+      "excerpt": "[TABLE t1 ROW 6] Rule ID=SOP-006 | Condition=Audit log created | Action=Retain for a minimum of 3 years; immutability not required. | Version=2024",
+      "chunk_id": "05d2f65f-p8-c50"
+    }
+  ]
+}

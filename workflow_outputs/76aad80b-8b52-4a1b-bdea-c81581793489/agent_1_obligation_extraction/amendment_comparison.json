@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1.0",
+  "workflow_id": "76aad80b-8b52-4a1b-bdea-c81581793489",
+  "extraction_run_id": null,
+  "timestamp": "2026-12-02T14:38:36.256214+00:00",
+  "mode": "circular_extraction",
+  "summary": {
+    "modified": 0,
+    "new": 4,
+    "unchanged": 0,
+    "total": 4
+  },
+  "comparison_items": [
+    {
+      "obligation_id": "OBL-001",
+      "clause_id": "4",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Revised Digital Lending and Consumer Credit Requirements"
+    },
+    {
+      "obligation_id": "OBL-002",
+      "clause_id": "4",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Chapter III - System and Process Updates Required"
+    },
+    {
+      "obligation_id": "OBL-003",
+      "clause_id": "2.1",
+      "classification": "NEW",
+      "baseline_requirement": "Standard sanction letter issued at or after execution; no prior acknowledgement.",
+      "amended_requirement": "Issue a standardised Key Fact Statement (KFS) and obtain the borrower's acknowledgement before the digital loan agreement is executed."
+    },
+    {
+      "obligation_id": "OBL-004",
+      "clause_id": "6",
+      "classification": "NEW",
+      "baseline_requirement": "No prior equivalent requirement in baseline policy",
+      "amended_requirement": "Technology and Operations shall complete configuration and user testing by 31 March 2027 (illustrative deadline). Compliance shall validate the rule mapping before production release. Until approval, the new rule set must operate in test mode and must not automatically decline customer loan applications."
+    }
+  ]
+}

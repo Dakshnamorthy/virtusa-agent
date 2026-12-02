@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "15d8be7e-982e-4877-8459-119674308bd2",
+  "mapping_run_id": null,
+  "timestamp": "2026-12-02T15:03:43.919366+00:00",
+  "total_findings": 5,
+  "status_counts": {
+    "not_found": 3,
+    "partially_covered": 2
+  },
+  "findings": [
+    {
+      "obligation_id": "OBL-001",
+      "status": "not_found",
+      "matching_policy_provision": "Clause 2.1",
+      "circular_citation": {
+        "document_id": "41811fb5bb93e9884714cd8a136f1825d514328b54507391e65ae5e80bc27141",
+        "filename": "circular_usecase-1 new.pdf",
+        "document_type": "amendment",
+        "page": 1,
+        "excerpt": "Clause 4\n\nA. Revised Cyber Resilience and Data Governance Requirements",
+        "chunk_id": "41811fb5-p1-c5"
+      },
+      "policy_citations": [
+        {
+          "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+          "filename": "usecase-1 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 2] Clause=2.1 | Control area=Cloud storage - encryption and key management | Requirement in force (v3.2)=Confidential data should be encrypted at rest with a minimum 128-bit key (AES-128 or stronger); cipher mode not prescribed. Keys may sit in the CSP's software key store; an HSM is optional. | Control type=Guideline",
+          "chunk_id": "05d2f65f-p4-c36"
+        },
+        {
+          "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+          "filename": "usecase-1 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 6] Clause=5.2 | Control area=Audit log retention | Requirement in force (v3.2)=Audit logs retained for a minimum of 3 years on the central log platform; archived to standard storage after 12 months. Immutability not required. | Control type=Standard",
+          "chunk_id": "05d2f65f-p4-c40"
+        }
+      ],
+      "reasoning": "The retrieved policy passages address cloud storage encryption and audit log retention, but contain no provisions related to revised cyber resilience and data governance require...",
+      "missing_or_inconsistent": "No matching provision found for revised cyber resilience and data governance requirements in the retrieved policy excerpts.",
+      "operational_impact": "Unable to assess compliance with revised cyber resilience obligations based on available policy evidence.",
+      "recommended_action": "Retrieve additional policy documents containing cyber resilience and data governance provisions.",
+      "confidence": 0.7,
+      "evidence_confidence": 0.7,
+      "model_reported_confidence": 0.95,
+      "evidence_limitations": [
+        "Policy excerpts retrieved are limited to cloud storage and audit log controls.",
+        "No explicit mention of revised cyber resilience or data governance requirements in retrieved pass..."
+      ]
+    },
+    {
+      "obligation_id": "OBL-002",
+      "status": "partially_covered",
+      "matching_policy_provision": "Clause Annexure A",
+      "circular_citation": {
+        "document_id": "41811fb5bb93e9884714cd8a136f1825d514328b54507391e65ae5e80bc27141",
+        "filename": "circular_usecase-1 new.pdf",
+        "document_type": "amendment",
+        "page": 1,
+        "excerpt": "Clause 4\n\nChapter III - System and Process Updates Required",
+        "chunk_id": "41811fb5-p1-c6"
+      },
+      "policy_citations": [
+        {
+          "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+          "filename": "usecase-1 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 1,
+          "excerpt": "Reserve Bank of India\n\nINTERNAL POLICY DOCUMENT \u2014 v3.2 \u2014 2024\n\nInformation Security Standard Operating Procedure\n\nInternal Bank Information Security Standard\nOperating Procedure (v3.2 - 2024)\n\nTable of Contents\n\nChapter 1: Purpose and scope of SOP\n\nChapter 2: Control requirements in force (v3.2)\n\nChapter 3: System and process requirements\n\nChapter 4: Review and compliance\n\nChapter 5: Supersession\n\nAnnexure A - Baseline Rule Extraction\n\nAnnexure B - Important Distinction\n\nCustomer Service Department, Reserve Bank of India, Central Office, Mumbai - 400 001",
+          "chunk_id": "05d2f65f-p1-c27"
+        },
+        {
+          "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+          "filename": "usecase-1 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 5,
+          "excerpt": "Chapter 3: System and process requirements\n\na) Maintain the approved CSP list and cloud storage configuration standards in the asset inventory.\n\nb) Enable encryption at rest for Confidential data using the CSP-native key management service.\n\nc) Schedule the annual penetration test and track remediation of findings to closure.\n\nd) Operate the SOC incident register and regulator reporting workflow against the 72-hour timeline.\n\ne) Apply discretionary access with data-owner approval, retain audit logs for 3 years, and protect\n\npersonal data.",
+          "chunk_id": "05d2f65f-p5-c41"
+        }
+      ],
+      "reasoning": "The obligation requires system and process updates, and the policy includes Chapter 3 on system and process requirements, but the excerpt ends mid-sentence and does not specify...",
+      "missing_or_inconsistent": "The policy excerpt for Chapter 3 is truncated and does not detail the specific system and process updates required.",
+      "operational_impact": "Incomplete knowledge of required updates may lead to insufficient system modifications or process gaps.",
+      "recommended_action": "Obtain the full Chapter 3 text to determine if all required updates are addressed.",
+      "confidence": 0.45,
+      "evidence_confidence": 0.8,
+      "model_reported_confidence": 0.45,
+      "evidence_limitations": [
+        "Policy excerpt for Chapter 3 ends mid-sentence, limiting scope assessment.",
+        "No explicit mapping between obligation actions and policy provisions."
+      ]
+    },
+    {
+      "obligation_id": "OBL-003",
+      "status": "partially_covered",
+      "matching_policy_provision": "Clause 5.2",
+      "circular_citation": {
+        "document_id": "41811fb5bb93e9884714cd8a136f1825d514328b54507391e65ae5e80bc27141",
+        "filename": "circular_usecase-1 new.pdf",
+        "document_type": "amendment",
+        "page": 4,
+        "excerpt": "Chapter II - Changes Introduced in 2026\n\nA. Revised Cyber Resilience and Data Governance Requirements\n\n4.\nThe clause-wise amendments introduced in 2026 vis-\u00e0-vis the existing SOP v3.2 position are\nspecified below:",
+        "chunk_id": "41811fb5-p4-c12"
+      },
+      "policy_citations": [
+        {
+          "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+          "filename": "usecase-1 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "Chapter 2: Control requirements in force (v3.2)",
+          "chunk_id": "05d2f65f-p4-c34"
+        },
+        {
+          "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+          "filename": "usecase-1 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 6] Clause=5.2 | Control area=Audit log retention | Requirement in force (v3.2)=Audit logs retained for a minimum of 3 years on the central log platform; archived to standard storage after 12 months. Immutability not required. | Control type=Standard",
+          "chunk_id": "05d2f65f-p4-c40"
+        }
+      ],
+      "reasoning": "The retrieved policy passage specifies audit log retention requirements under v3.2, but does not address 2026 clause-wise amendments or SOP v3.2 comparison.",
+      "missing_or_inconsistent": "No information provided about 2026 amendments or their impact on existing SOP v3.2 provisions.",
+      "operational_impact": "Inability to determine if 2026 changes require updates to audit log retention workflows or compliance monitoring.",
+      "recommended_action": "Obtain 2026 amendment details and compare against current SOP v3.2 audit log retention controls.",
+      "confidence": 0.45,
+      "evidence_confidence": 0.8,
+      "model_reported_confidence": 0.45,
+      "evidence_limitations": [
+        "Policy passage references only v3.2 baseline, not 2026 amendments",
+        "No SOP v3.2 comparison data present in retrieved text"
+      ]
+    },
+    {
+      "obligation_id": "OBL-004",
+      "status": "not_found",
+      "matching_policy_provision": "usecase-1 policy.pdf (p. 8)",
+      "circular_citation": {
+        "document_id": "41811fb5bb93e9884714cd8a136f1825d514328b54507391e65ae5e80bc27141",
+        "filename": "circular_usecase-1 new.pdf",
+        "document_type": "amendment",
+        "page": 8,
+        "excerpt": "[TABLE t1 ROW 1] Rule ID=CR-001 | Condition=Customer PII or transaction ledger is stored or backed up | Action=Permit storage and processing only within India; flag any offshore location. Replaces SOP-001. | Version=2026 amended",
+        "chunk_id": "41811fb5-p8-c22"
+      },
+      "policy_citations": [
+        {
+          "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+          "filename": "usecase-1 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 8,
+          "excerpt": "[TABLE t1 ROW 1] Rule ID=SOP-001 | Condition=Customer PII or transaction ledger stored in cloud | Action=Permit storage in any approved CSP region, including outside India; no cross-border approval needed. | Version=2024",
+          "chunk_id": "05d2f65f-p8-c45"
+        }
+      ],
+      "reasoning": "The retrieved policy passage specifies storage in any approved CSP region, including outside India, which contradicts the obligation to permit storage and processing only within...",
+      "missing_or_inconsistent": "Policy permits storage outside India while obligation requires storage only within India.",
+      "operational_impact": "Data may be stored in non-Indian regions without triggering required offshore flags.",
+      "recommended_action": "Review and update storage location controls to enforce India-only processing.",
+      "confidence": 0.7,
+      "evidence_confidence": 0.7,
+      "model_reported_confidence": 0.95,
+      "evidence_limitations": [
+        "Policy excerpt references CSP regions broadly, not specific geography",
+        "Obligation scope (amount_threshold, currency) not specified in source document"
+      ]
+    },
+    {
+      "obligation_id": "OBL-005",
+      "status": "not_found",
+      "matching_policy_provision": "Clause 5.2",
+      "circular_citation": {
+        "document_id": "41811fb5bb93e9884714cd8a136f1825d514328b54507391e65ae5e80bc27141",
+        "filename": "circular_usecase-1 new.pdf",
+        "document_type": "amendment",
+        "page": 8,
+        "excerpt": "[TABLE t1 ROW 2] Rule ID=CR-002 | Condition=Customer PII or transaction ledger at rest | Action=Require AES-256 GCM encryption and keys in a FIPS 140-2 Level 3 HSM. Replaces SOP-002. | Version=2026 amended",
+        "chunk_id": "41811fb5-p8-c23"
+      },
+      "policy_citations": [
+        {
+          "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+          "filename": "usecase-1 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 6] Clause=5.2 | Control area=Audit log retention | Requirement in force (v3.2)=Audit logs retained for a minimum of 3 years on the central log platform; archived to standard storage after 12 months. Immutability not required. | Control type=Standard",
+          "chunk_id": "05d2f65f-p4-c40"
+        },
+        {
+          "document_id": "05d2f65f33f12b95bf9c25dc3fad563cdacc7808f0cb8751d7a49db6807bd958",
+          "filename": "usecase-1 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 8,
+          "excerpt": "[TABLE t1 ROW 6] Rule ID=SOP-006 | Condition=Audit log created | Action=Retain for a minimum of 3 years; immutability not required. | Version=2024",
+          "chunk_id": "05d2f65f-p8-c50"
+        }
+      ],
+      "reasoning": "The retrieved policy passages discuss audit log retention and immutability requirements, with no mention of AES-256 GCM encryption or FIPS 140-2 Level 3 HSM specifications.",
+      "missing_or_inconsistent": "No provision found requiring AES-256 GCM encryption or FIPS 140-2 Level 3 HSM for key management.",
+      "operational_impact": "Inability to verify compliance with the specified encryption and key storage requirements.",
+      "recommended_action": "Search policy documents for cryptographic and key management controls.",
+      "confidence": 0.7,
+      "evidence_confidence": 0.7,
+      "model_reported_confidence": 0.95,
+      "evidence_limitations": [
+        "Policy excerpts focus on audit logging, not encryption standards",
+        "No direct reference to FIPS 140-2 or HSM requirements in retrieved sections"
+      ]
+    }
+  ]
+}

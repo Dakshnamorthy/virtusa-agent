@@ -4,7 +4,11 @@ import time
 from typing import Any, Callable
 from uuid import uuid4
 
-from langchain_core.exceptions import OutputParserException
+try:
+    from langchain_core.exceptions import OutputParserException
+except ImportError:  # pragma: no cover - optional when running dashboard without LLM deps
+    class OutputParserException(Exception):  # type: ignore[no-redef]
+        pass
 from pydantic import BaseModel, Field
 
 from cidan.agents.base import invoke_structured

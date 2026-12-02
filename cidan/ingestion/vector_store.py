@@ -90,7 +90,7 @@ def ingest(settings: Settings | None = None) -> dict[str, object]:
     from cidan.ingestion.pdf_loader import find_pdfs, ingestion_status
     status = ingestion_status(active)
     pdfs = find_pdfs(active)
-    if len(pdfs) == 2 and all(status.get(p.name) == "indexed" for p in pdfs):
+    if len(pdfs) >= 1 and all(status.get(p.name) == "indexed" for p in pdfs):
         manifest_path = active.chroma_persist_directory.parent / "ingestion_manifest.json"
         try:
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))

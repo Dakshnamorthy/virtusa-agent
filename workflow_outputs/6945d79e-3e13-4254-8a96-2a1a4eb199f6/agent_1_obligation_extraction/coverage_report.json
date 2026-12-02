@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.1.0",
+  "workflow_id": "6945d79e-3e13-4254-8a96-2a1a4eb199f6",
+  "extraction_run_id": null,
+  "timestamp": "2026-12-02T11:25:01.539284+00:00",
+  "documents_processed": 2,
+  "document_names": [
+    "circular_usecase-3 new.pdf"
+  ],
+  "total_pages": 1,
+  "pages_processed": 1,
+  "obligations_extracted": 6,
+  "coverage_percentage": 100.0
+}

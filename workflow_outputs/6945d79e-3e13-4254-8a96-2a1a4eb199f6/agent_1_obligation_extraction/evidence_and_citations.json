@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.1.0",
+  "workflow_id": "6945d79e-3e13-4254-8a96-2a1a4eb199f6",
+  "extraction_run_id": null,
+  "timestamp": "2026-12-02T11:25:01.526664+00:00",
+  "total_citations": 6,
+  "evidence": [
+    {
+      "document_id": "625e99f54edae7d7eed7869a89d8ff0db6c98c50f83c31bd98621715c105c808",
+      "filename": "circular_usecase-3 new.pdf",
+      "document_type": "amendment",
+      "page": 1,
+      "excerpt": "Clause 4\n\nA. Revised KYC and AML Requirements",
+      "chunk_id": "625e99f5-p1-c5",
+      "obligation_id": "OBL-001",
+      "source_document": "circular_usecase-3 new.pdf",
+      "page_number": 1,
+      "exact_supporting_excerpt": "Clause 4\n\nA. Revised KYC and AML Requirements"
+    },
+    {
+      "document_id": "625e99f54edae7d7eed7869a89d8ff0db6c98c50f83c31bd98621715c105c808",
+      "filename": "circular_usecase-3 new.pdf",
+      "document_type": "amendment",
+      "page": 1,
+      "excerpt": "Clause 4\n\nChapter III - System and Process Updates Required",
+      "chunk_id": "625e99f5-p1-c6",
+      "obligation_id": "OBL-002",
+      "source_document": "circular_usecase-3 new.pdf",
+      "page_number": 1,
+      "exact_supporting_excerpt": "Clause 4\n\nChapter III - System and Process Updates Required"
+    },
+    {
+      "document_id": "625e99f54edae7d7eed7869a89d8ff0db6c98c50f83c31bd98621715c105c808",
+      "filename": "circular_usecase-3 new.pdf",
+      "document_type": "amendment",
+      "page": 4,
+      "excerpt": "Chapter II - Changes Introduced in 2026\n\nA. Revised KYC and AML Requirements\n\n4.\nThe clause-wise amendments introduced in 2026 vis-\u00e0-vis the existing 2023 manual position\nare specified below:",
+      "chunk_id": "625e99f5-p4-c12",
+      "obligation_id": "OBL-003",
+      "source_document": "circular_usecase-3 new.pdf",
+      "page_number": 1,
+      "exact_supporting_excerpt": "Chapter II - Changes Introduced in 2026\n\nA. Revised KYC and AML Requirements\n\n4.\nThe clause-wise amendments introduced in 2026 vis-\u00e0-vis the existing 2023 manual position\nare specified below:"
+    },
+    {
+      "document_id": "625e99f54edae7d7eed7869a89d8ff0db6c98c50f83c31bd98621715c105c808",
+      "filename": "circular_usecase-3 new.pdf",
+      "document_type": "amendment",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 3] Clause=3.5 Beneficial ownership | Existing 2023 manual position=Identification above 25% equity; branch manager may waive for low-risk entities. | 2026 amended position=Identify beneficial owners holding more than 10% equity. Discretionary waiver is strictly prohibited. | Change=Modified",
+      "chunk_id": "625e99f5-p4-c15",
+      "obligation_id": "OBL-004",
+      "source_document": "circular_usecase-3 new.pdf",
+      "page_number": 1,
+      "exact_supporting_excerpt": "[TABLE t1 ROW 3] Clause=3.5 Beneficial ownership | Existing 2023 manual position=Identification above 25% equity; branch manager may waive for low-risk entities. | 2026 amended position=Identify beneficial owners holding more than 10% equity. Discretionary waiver is strictly prohibited. | Change=Modified"
+    },
+    {
+      "document_id": "625e99f54edae7d7eed7869a89d8ff0db6c98c50f83c31bd98621715c105c808",
+      "filename": "circular_usecase-3 new.pdf",
+      "document_type": "amendment",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 1] Clause=1.4 CTR filing | Existing 2023 manual position=CTR dispatched to FIU-IND within 30 days of month-end at the Principal Officer's discretion; no aggregate threshold. | 2026 amended position=File a CTR with FIU-IND for aggregate \u20b910,00,000 cash transactions exceeding within strictly 15 days. | Change=Modified",
+      "chunk_id": "625e99f5-p4-c13",
+      "obligation_id": "OBL-005",
+      "source_document": "circular_usecase-3 new.pdf",
+      "page_number": 1,
+      "exact_supporting_excerpt": "[TABLE t1 ROW 1] Clause=1.4 CTR filing | Existing 2023 manual position=CTR dispatched to FIU-IND within 30 days of month-end at the Principal Officer's discretion; no aggregate threshold. | 2026 amended position=File a CTR with FIU-IND for aggregate \u20b910,00,000 cash transactions exceeding within strictly 15 days. | Change=Modified"
+    },
+    {
+      "document_id": "625e99f54edae7d7eed7869a89d8ff0db6c98c50f83c31bd98621715c105c808",
+      "filename": "circular_usecase-3 new.pdf",
+      "document_type": "amendment",
+      "page": 8,
+      "excerpt": "[TABLE t1 ROW 1] Rule ID=KYC-001 | Condition=Aggregate cash transactions \u20b910,00,000 exceed | Action=File CTR with FIU-IND within strictly 15 days. Replaces AML-002. | Version=2026 amended",
+      "chunk_id": "625e99f5-p8-c22",
+      "obligation_id": "OBL-006",
+      "source_document": "circular_usecase-3 new.pdf",
+      "page_number": 1,
+      "exact_supporting_excerpt": "[TABLE t1 ROW 1] Rule ID=KYC-001 | Condition=Aggregate cash transactions \u20b910,00,000 exceed | Action=File CTR with FIU-IND within strictly 15 days. Replaces AML-002. | Version=2026 amended"
+    }
+  ]
+}

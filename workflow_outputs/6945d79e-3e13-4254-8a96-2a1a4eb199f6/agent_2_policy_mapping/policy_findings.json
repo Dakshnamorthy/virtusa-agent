@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "6945d79e-3e13-4254-8a96-2a1a4eb199f6",
+  "mapping_run_id": null,
+  "timestamp": "2026-12-02T11:25:01.552266+00:00",
+  "total_findings": 6,
+  "status_counts": {
+    "partially_covered": 5,
+    "not_found": 1
+  },
+  "findings": [
+    {
+      "obligation_id": "OBL-001",
+      "status": "partially_covered",
+      "matching_policy_provision": "usecase-3 policy.pdf (p. 3)",
+      "circular_citation": {
+        "document_id": "625e99f54edae7d7eed7869a89d8ff0db6c98c50f83c31bd98621715c105c808",
+        "filename": "circular_usecase-3 new.pdf",
+        "document_type": "amendment",
+        "page": 1,
+        "excerpt": "Clause 4\n\nA. Revised KYC and AML Requirements",
+        "chunk_id": "625e99f5-p1-c5"
+      },
+      "policy_citations": [
+        {
+          "document_id": "fb135e57505b377f2dd275ecfd9c9004548721afbe935168413e8cf63b9b8a9b",
+          "filename": "usecase-3 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 3,
+          "excerpt": "Chapter 1: Purpose and scope of manual\n\nThis manual sets out the anti-money laundering (AML) and customer due diligence (CDD) requirements\n\nin force at the Bank under AML-CDD-MAN-2023. It covers monthly cash transaction review, voluntary\n\nCash Transaction Report (CTR) dispatch within 30 days, standard Politically Exposed Person (PEP)\n\nscreening and general suspicious transaction reporting. It is intended to be read together with the\n\nBank's Board-approved KYC and AML Policy. Provisions not listed in Chapter 2 are shown as\n\ncontinuing unchanged for purposes of this test example.",
+          "chunk_id": "fb135e57-p3-c33"
+        },
+        {
+          "document_id": "fb135e57505b377f2dd275ecfd9c9004548721afbe935168413e8cf63b9b8a9b",
+          "filename": "usecase-3 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 8,
+          "excerpt": "[TABLE t1 ROW 1] Rule ID=AML-001 | Condition=Customer onboarded | Action=Collect identity and address proof; assign low, medium or high risk category. | Version=2023",
+          "chunk_id": "fb135e57-p8-c46"
+        }
+      ],
+      "reasoning": "The policy outlines AML and CDD requirements but does not explicitly address revised KYC obligations.",
+      "missing_or_inconsistent": "No explicit requirement for revised KYC processes beyond standard CDD provisions.",
+      "operational_impact": "Potential gaps in meeting updated customer verification standards.",
+      "recommended_action": "Review policy for explicit revised KYC integration.",
+      "confidence": 0.65,
+      "evidence_confidence": 0.8,
+      "model_reported_confidence": 0.65,
+      "evidence_limitations": [
+        "Policy excerpt focuses on baseline AML-CDD procedures, not revised KYC specifics.",
+        "No direct comparison between obligation text and revised KYC mandates provided."
+      ]
+    },
+    {
+      "obligation_id": "OBL-002",
+      "status": "partially_covered",
+      "matching_policy_provision": "Clause 5.3",
+      "circular_citation": {
+        "document_id": "625e99f54edae7d7eed7869a89d8ff0db6c98c50f83c31bd98621715c105c808",
+        "filename": "circular_usecase-3 new.pdf",
+        "document_type": "amendment",
+        "page": 1,
+        "excerpt": "Clause 4\n\nChapter III - System and Process Updates Required",
+        "chunk_id": "625e99f5-p1-c6"
+      },
+      "policy_citations": [
+        {
+          "document_id": "fb135e57505b377f2dd275ecfd9c9004548721afbe935168413e8cf63b9b8a9b",
+          "filename": "usecase-3 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 5,
+          "excerpt": "Chapter 3: System and process requirements\n\na) Run the monthly cash transaction review and record the CTR decision against each reviewed\n\naccount.\n\nb) Screen customers against the vendor PEP list at onboarding and record branch manager approval.\n\nc) Capture beneficial ownership details above 25% equity and record any waiver granted by the branch\n\nmanager.\n\nd) Route automated transaction alerts to weekly review batches and track disposition against the\n\n30-day target.\n\ne) Log sanction screening queries for 5 years and protect personal data held in customer files.",
+          "chunk_id": "fb135e57-p5-c42"
+        },
+        {
+          "document_id": "fb135e57505b377f2dd275ecfd9c9004548721afbe935168413e8cf63b9b8a9b",
+          "filename": "usecase-3 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 7] Clause=5.3 | Control area=Sanction screening records | Requirement in force (2023)=Sanction list screening queries are logged in standard application logs and retained for 5 years. Cryptographic signing is not required. | Control type=Standard",
+          "chunk_id": "fb135e57-p4-c41"
+        }
+      ],
+      "reasoning": "The retrieved policy addresses system requirements but lacks explicit linkage to the obligation's chapter structure.",
+      "missing_or_inconsistent": "No explicit mapping found between the obligation's chapter requirements and the policy's operational controls.",
+      "operational_impact": "Staff may not align monthly review workflows with the specified chapter update requirements.",
+      "recommended_action": "Map policy controls to the obligation's chapter structure to verify completeness.",
+      "confidence": 0.55,
+      "evidence_confidence": 0.8,
+      "model_reported_confidence": 0.55,
+      "evidence_limitations": [
+        "Policy excerpt focuses on transaction monitoring, not chapter-level system updates",
+        "Obligation text provides no specific actionable requirements for comparison"
+      ]
+    },
+    {
+      "obligation_id": "OBL-003",
+      "status": "not_found",
+      "matching_policy_provision": "Clause 4.1",
+      "circular_citation": {
+        "document_id": "625e99f54edae7d7eed7869a89d8ff0db6c98c50f83c31bd98621715c105c808",
+        "filename": "circular_usecase-3 new.pdf",
+        "document_type": "amendment",
+        "page": 4,
+        "excerpt": "Chapter II - Changes Introduced in 2026\n\nA. Revised KYC and AML Requirements\n\n4.\nThe clause-wise amendments introduced in 2026 vis-\u00e0-vis the existing 2023 manual position\nare specified below:",
+        "chunk_id": "625e99f5-p4-c12"
+      },
+      "policy_citations": [
+        {
+          "document_id": "fb135e57505b377f2dd275ecfd9c9004548721afbe935168413e8cf63b9b8a9b",
+          "filename": "usecase-3 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 7] Clause=5.3 | Control area=Sanction screening records | Requirement in force (2023)=Sanction list screening queries are logged in standard application logs and retained for 5 years. Cryptographic signing is not required. | Control type=Standard",
+          "chunk_id": "fb135e57-p4-c41"
+        },
+        {
+          "document_id": "fb135e57505b377f2dd275ecfd9c9004548721afbe935168413e8cf63b9b8a9b",
+          "filename": "usecase-3 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 5] Clause=4.1 | Control area=Transaction monitoring alerts | Requirement in force (2023)=Automated alerts are reviewed in weekly batches and dispositioned within 30 days of generation. | Control type=Guideline",
+          "chunk_id": "fb135e57-p4-c39"
+        }
+      ],
+      "reasoning": "The retrieved policy passages address sanction screening and transaction monitoring controls, but contain no clause-wise amendment data or references to 2026 changes versus 2023...",
+      "missing_or_inconsistent": "No provision found specifying clause-wise amendments introduced in 2026 relative to the 2023 manual position.",
+      "operational_impact": "Inability to verify whether 2026 amendments exist or how they modify the 2023 baseline, risking outdated compliance posture.",
+      "recommended_action": "Locate amendment documentation covering 2026 clause changes and compare against the 2023 manual position.",
+      "confidence": 0.7,
+      "evidence_confidence": 0.7,
+      "model_reported_confidence": 0.95,
+      "evidence_limitations": [
+        "Policy passages retrieved are from a baseline policy document, not an amendment source",
+        "Obligation references clause-wise amendments but no matching amendment provisions appear in retri..."
+      ]
+    },
+    {
+      "obligation_id": "OBL-004",
+      "status": "partially_covered",
+      "matching_policy_provision": "Clause 3.5",
+      "circular_citation": {
+        "document_id": "625e99f54edae7d7eed7869a89d8ff0db6c98c50f83c31bd98621715c105c808",
+        "filename": "circular_usecase-3 new.pdf",
+        "document_type": "amendment",
+        "page": 4,
+        "excerpt": "[TABLE t1 ROW 3] Clause=3.5 Beneficial ownership | Existing 2023 manual position=Identification above 25% equity; branch manager may waive for low-risk entities. | 2026 amended position=Identify beneficial owners holding more than 10% equity. Discretionary waiver is strictly prohibited. | Change=Modified",
+        "chunk_id": "625e99f5-p4-c15"
+      },
+      "policy_citations": [
+        {
+          "document_id": "fb135e57505b377f2dd275ecfd9c9004548721afbe935168413e8cf63b9b8a9b",
+          "filename": "usecase-3 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 4] Clause=3.5 | Control area=Beneficial ownership | Requirement in force (2023)=Beneficial owners holding more than 25% equity of a corporate customer are identified. The branch manager may waive identification for low-risk entities. | Control type=Discretionary",
+          "chunk_id": "fb135e57-p4-c38"
+        },
+        {
+          "document_id": "fb135e57505b377f2dd275ecfd9c9004548721afbe935168413e8cf63b9b8a9b",
+          "filename": "usecase-3 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 8,
+          "excerpt": "[TABLE t1 ROW 4] Rule ID=AML-004 | Condition=Corporate customer with beneficial owner above 25% equity | Action=Identify beneficial owner; branch manager may waive for low-risk entities. | Version=2023",
+          "chunk_id": "fb135e57-p8-c49"
+        }
+      ],
+      "reasoning": "The policy requires identification of beneficial owners above 25% equity and permits discretionary waivers, while the obligation mandates identification above 10% equity with st...",
+      "missing_or_inconsistent": "Policy threshold of 25% equity is higher than the obligation's 10% threshold, and the policy allows discretionary waivers which the oblig...",
+      "operational_impact": "Inconsistent thresholds and waiver rules may lead to non-compliance with the stricter 10% identification requirement and prohibited waive...",
+      "recommended_action": "Review and update policy thresholds and waiver controls to align with the 10% equity identification and no-waiver requirement.",
+      "confidence": 0.8,
+      "evidence_confidence": 0.8,
+      "model_reported_confidence": 0.85,
+      "evidence_limitations": [
+        "Policy excerpt references 2023 baseline controls, not the amended position",
+        "Obligation effective date and amount currency are not specified in the source text"
+      ]
+    },
+    {
+      "obligation_id": "OBL-005",
+      "status": "partially_covered",
+      "matching_policy_provision": "usecase-3 policy.pdf (p. 8)",
+      "circular_citation": {
+        "document_id": "625e99f54edae7d7eed7869a89d8ff0db6c98c50f83c31bd98621715c105c808",
+        "filename": "circular_usecase-3 new.pdf",
+        "document_type": "amendment",
+        "page": 4,
+        "excerpt": "[TABLE t1 ROW 1] Clause=1.4 CTR filing | Existing 2023 manual position=CTR dispatched to FIU-IND within 30 days of month-end at the Principal Officer's discretion; no aggregate threshold. | 2026 amended position=File a CTR with FIU-IND for aggregate \u20b910,00,000 cash transactions exceeding within strictly 15 days. | Change=Modified",
+        "chunk_id": "625e99f5-p4-c13"
+      },
+      "policy_citations": [
+        {
+          "document_id": "fb135e57505b377f2dd275ecfd9c9004548721afbe935168413e8cf63b9b8a9b",
+          "filename": "usecase-3 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 8,
+          "excerpt": "[TABLE t1 ROW 6] Rule ID=AML-006 | Condition=Transaction concluded as suspicious | Action=File STR with FIU-IND within 7 working days. | Version=2023",
+          "chunk_id": "fb135e57-p8-c51"
+        }
+      ],
+      "reasoning": "The policy mandates CTR filing with FIU-IND but specifies a 30-day month-end deadline and no aggregate threshold, while the obligation requires strict 15-day filing for aggregat...",
+      "missing_or_inconsistent": "The policy lacks an aggregate threshold of \u20b910,00,000 and a strict 15-day filing deadline, instead using a 30-day month-end discretionary...",
+      "operational_impact": "Inconsistent filing timelines may cause missed 15-day CTR deadlines, requiring manual reconciliation to avoid regulatory penalties.",
+      "recommended_action": "Update the policy to explicitly adopt the 15-day strict deadline and \u20b910,00,000 aggregate threshold for CTR filings.",
+      "confidence": 0.55,
+      "evidence_confidence": 0.55,
+      "model_reported_confidence": 0.85,
+      "evidence_limitations": [
+        "Policy excerpt references existing 2023 manual position, not the amended 2026 position directly",
+        "No explicit mention of \u20b910,00,000 aggregate threshold or 15-day deadline in retrieved chunks"
+      ]
+    },
+    {
+      "obligation_id": "OBL-006",
+      "status": "partially_covered",
+      "matching_policy_provision": "usecase-3 policy.pdf (p. 8)",
+      "circular_citation": {
+        "document_id": "625e99f54edae7d7eed7869a89d8ff0db6c98c50f83c31bd98621715c105c808",
+        "filename": "circular_usecase-3 new.pdf",
+        "document_type": "amendment",
+        "page": 8,
+        "excerpt": "[TABLE t1 ROW 1] Rule ID=KYC-001 | Condition=Aggregate cash transactions \u20b910,00,000 exceed | Action=File CTR with FIU-IND within strictly 15 days. Replaces AML-002. | Version=2026 amended",
+        "chunk_id": "625e99f5-p8-c22"
+      },
+      "policy_citations": [
+        {
+          "document_id": "fb135e57505b377f2dd275ecfd9c9004548721afbe935168413e8cf63b9b8a9b",
+          "filename": "usecase-3 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 2] Clause=1.4 | Control area=Cash transaction review and CTR | Requirement in force (2023)=Cash transactions are reviewed monthly. A CTR may be dispatched to FIU-IND within 30 days of month-end, at the Principal Officer's discretion; no aggregate threshold is prescribed. | Control type=Discretionary",
+          "chunk_id": "fb135e57-p4-c36"
+        },
+        {
+          "document_id": "fb135e57505b377f2dd275ecfd9c9004548721afbe935168413e8cf63b9b8a9b",
+          "filename": "usecase-3 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 8,
+          "excerpt": "[TABLE t1 ROW 6] Rule ID=AML-006 | Condition=Transaction concluded as suspicious | Action=File STR with FIU-IND within 7 working days. | Version=2023",
+          "chunk_id": "fb135e57-p8-c51"
+        }
+      ],
+      "reasoning": "The policy references CTR filing within 30 days of month-end at the Principal Officer's discretion, but lacks the strict 15-day aggregate threshold and mandatory requirement spe...",
+      "missing_or_inconsistent": "Policy specifies a 30-day month-end discretionary window with no aggregate threshold, whereas the obligation requires a strict 15-day fil...",
+      "operational_impact": "The institution may file CTRs outside the 15-day window or miss the aggregate threshold trigger, risking delayed or non-compliant reporti...",
+      "recommended_action": "Map the 15-day strict trigger against the 30-day discretionary cycle and define a compliance rule that enforces the shorter deadline for...",
+      "confidence": 0.75,
+      "evidence_confidence": 0.8,
+      "model_reported_confidence": 0.75,
+      "evidence_limitations": [
+        "Policy excerpt references month-end discretion without aggregate threshold specification",
+        "Obligation amount threshold and currency are not specified in the retrieved passage"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "c2932fbb-28cb-493e-957c-13b682bd3100",
+  "mapping_run_id": null,
+  "timestamp": "2026-12-02T15:06:06.076896+00:00",
+  "total_citations": 12,
+  "evidence": [
+    {
+      "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+      "filename": "usecase-4 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 2,
+      "excerpt": "[TABLE t1 ROW 4] Document=Subject | Treasury Deposit Products & Asset-Liability Guidelines=Retail fixed deposits, institutional liquidity management and allocation of green deposit proceeds",
+      "chunk_id": "9a71aaf6-p2-c32"
+    },
+    {
+      "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+      "filename": "usecase-4 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 6] Clause=4.1 | Control area=Allocation reporting | Requirement in force (2024)=An internal annual allocation note is placed before ALCO. Publication on the Bank's portal is not required. | Control type=Guideline",
+      "chunk_id": "9a71aaf6-p4-c40"
+    },
+    {
+      "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+      "filename": "usecase-4 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 1] Clause=1.1 | Control area=Green deposit proceeds | Requirement in force (2024)=Green deposits are accepted under the standard retail fixed deposit framework. Proceeds are pooled with general funds; ring-fencing is not required. | Control type=Guideline",
+      "chunk_id": "9a71aaf6-p4-c35"
+    },
+    {
+      "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+      "filename": "usecase-4 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 5,
+      "excerpt": "Chapter 3: System and process requirements\n\na) Maintain the retail fixed deposit product catalogue, tenors and card rates in the core banking system.\n\nb) Record green deposit proceeds in the general treasury pool with a green deposit flag for reporting.\n\nc) Prepare the monthly ALCO liquidity report and track the LCR against the 100% minimum.\n\nd) Record ALCO's allocation decisions for green deposit proceeds, with the sector and the rationale for\n\neach decision.\n\ne) Prepare the internal annual ESG self-assessment and allocation note, and protect personal data held\n\nin deposit records.",
+      "chunk_id": "9a71aaf6-p5-c42"
+    },
+    {
+      "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+      "filename": "usecase-4 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 2,
+      "excerpt": "[TABLE t1 ROW 4] Document=Subject | Treasury Deposit Products & Asset-Liability Guidelines=Retail fixed deposits, institutional liquidity management and allocation of green deposit proceeds",
+      "chunk_id": "9a71aaf6-p2-c32"
+    },
+    {
+      "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+      "filename": "usecase-4 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 4] Clause=2.3 | Control area=Allocation of green deposit proceeds | Requirement in force (2024)=ALCO may allocate green deposit proceeds to any sector at its discretion. No sector exclusions or taxonomy verification are prescribed. | Control type=Discretionary",
+      "chunk_id": "9a71aaf6-p4-c38"
+    },
+    {
+      "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+      "filename": "usecase-4 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 5,
+      "excerpt": "Chapter 3: System and process requirements\n\na) Maintain the retail fixed deposit product catalogue, tenors and card rates in the core banking system.\n\nb) Record green deposit proceeds in the general treasury pool with a green deposit flag for reporting.\n\nc) Prepare the monthly ALCO liquidity report and track the LCR against the 100% minimum.\n\nd) Record ALCO's allocation decisions for green deposit proceeds, with the sector and the rationale for\n\neach decision.\n\ne) Prepare the internal annual ESG self-assessment and allocation note, and protect personal data held\n\nin deposit records.",
+      "chunk_id": "9a71aaf6-p5-c42"
+    },
+    {
+      "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+      "filename": "usecase-4 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 2,
+      "excerpt": "[TABLE t1 ROW 4] Document=Subject | Treasury Deposit Products & Asset-Liability Guidelines=Retail fixed deposits, institutional liquidity management and allocation of green deposit proceeds",
+      "chunk_id": "9a71aaf6-p2-c32"
+    },
+    {
+      "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+      "filename": "usecase-4 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 6] Clause=4.1 | Control area=Allocation reporting | Requirement in force (2024)=An internal annual allocation note is placed before ALCO. Publication on the Bank's portal is not required. | Control type=Guideline",
+      "chunk_id": "9a71aaf6-p4-c40"
+    },
+    {
+      "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+      "filename": "usecase-4 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 5,
+      "excerpt": "Chapter 3: System and process requirements\n\na) Maintain the retail fixed deposit product catalogue, tenors and card rates in the core banking system.\n\nb) Record green deposit proceeds in the general treasury pool with a green deposit flag for reporting.\n\nc) Prepare the monthly ALCO liquidity report and track the LCR against the 100% minimum.\n\nd) Record ALCO's allocation decisions for green deposit proceeds, with the sector and the rationale for\n\neach decision.\n\ne) Prepare the internal annual ESG self-assessment and allocation note, and protect personal data held\n\nin deposit records.",
+      "chunk_id": "9a71aaf6-p5-c42"
+    },
+    {
+      "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+      "filename": "usecase-4 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 7] Clause=5.4 | Control area=Unallocated green deposit funds | Requirement in force (2024)=Unallocated funds are held in the general treasury pool and may be invested in any approved instrument, including corporate bonds and certificates of deposit. | Control type=Discretionary",
+      "chunk_id": "9a71aaf6-p4-c41"
+    },
+    {
+      "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+      "filename": "usecase-4 policy.pdf",
+      "document_type": "baseline_policy",
+      "page": 4,
+      "excerpt": "[TABLE t1 ROW 5] Clause=3.2 | Control area=ESG assurance | Requirement in force (2024)=An internal ESG self-assessment is prepared annually and shared with ALCO. External assurance is not required. | Control type=Guideline",
+      "chunk_id": "9a71aaf6-p4-c39"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.1.0",
+  "workflow_id": "4d011a24-c5f4-4f48-b3f8-f519cad18db8",
+  "extraction_run_id": null,
+  "timestamp": "2026-12-02T14:54:01.085554+00:00",
+  "documents_processed": 2,
+  "document_names": [
+    "rbi_circulatory.pdf",
+    "rbi_policy.pdf"
+  ],
+  "total_pages": 1,
+  "pages_processed": 1,
+  "obligations_extracted": 4,
+  "coverage_percentage": 100.0
+}

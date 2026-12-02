@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.1.0",
+  "workflow_id": "15d8be7e-982e-4877-8459-119674308bd2",
+  "extraction_run_id": null,
+  "agent": "Agent 1 - Obligation Extraction",
+  "timestamp": "2026-12-02T15:03:43.914228+00:00",
+  "source": "remote_render_api",
+  "endpoint": "https://virtusa-agent.onrender.com",
+  "stage": "awaiting_human_review",
+  "documents_processed": 2,
+  "document_names": [
+    "Regulatory Amendment Circular.pdf"
+  ],
+  "total_pages": 1,
+  "obligations_extracted": 5,
+  "coverage_percentage": 100.0
+}

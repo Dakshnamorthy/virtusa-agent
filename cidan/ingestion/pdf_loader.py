@@ -17,6 +17,9 @@ from cidan.ingestion.document_classifier import DocumentClassifier
 logger = logging.getLogger(__name__)
 
 
+SUPPORTED_SOURCE_EXTENSIONS = {".pdf", ".txt", ".jpg", ".jpeg", ".png"}
+
+
 def find_pdfs(settings: Settings | None = None) -> list[Path]:
     active = settings or get_settings()
     candidates = [active.source_pdf_directory, ROOT / "data", ROOT / "cidan" / "data", ROOT]
@@ -24,7 +27,8 @@ def find_pdfs(settings: Settings | None = None) -> list[Path]:
         if directory.is_dir():
             found = {
                 str(path.resolve()).casefold(): path.resolve()
-                for path in directory.glob("*.pdf")
+                for path in directory.iterdir()
+                if path.is_file() and path.suffix.casefold() in SUPPORTED_SOURCE_EXTENSIONS
             }
             if found:
                 return sorted(found.values(), key=lambda path: path.name.casefold())
@@ -311,15 +315,93 @@ def extract_page_tables_and_text(
 
 
 def load_pdf(path: Path, max_bytes: int = 25 * 1024 * 1024) -> list[Document]:
-    if path.suffix.casefold() != ".pdf":
+    suffix = path.suffix.casefold()
+    if suffix not in SUPPORTED_SOURCE_EXTENSIONS:
         raise ValueError(f"Unsupported source file type: {path.name}")
     if not path.is_file():
-        raise FileNotFoundError(f"PDF does not exist: {path}")
+        raise FileNotFoundError(f"Source document does not exist: {path}")
     if path.stat().st_size > max_bytes:
-        raise ValueError(f"PDF exceeds the configured size limit: {path.name}")
+        raise ValueError(f"Source document exceeds the configured size limit: {path.name}")
 
     document_id = hashlib.sha256(path.read_bytes()).hexdigest()
     ingested_at = datetime.now(timezone.utc).isoformat()
+
+    if suffix == ".txt":
+        raw_text = path.read_text(encoding="utf-8", errors="replace").strip()
+        if not raw_text:
+            raise ValueError(f"Text document contains no readable text: {path.name}")
+        classification_info = DocumentClassifier.classify_text_and_name(path.name, raw_text[:5000])
+        document_type = classification_info["document_type"]
+        page_slices = [raw_text[i:i + 3500].strip() for i in range(0, len(raw_text), 3500) if raw_text[i:i + 3500].strip()]
+        total_pages = len(page_slices)
+        txt_pages: list[Document] = []
+        for idx, content in enumerate(page_slices, start=1):
+            clauses = detect_clause_ids(content)
+            txt_pages.append(Document(
+                page_content=content,
+                metadata={
+                    "document_id": document_id,
+                    "filename": path.name,
+                    "document_type": document_type,
+                    "document_classification": classification_info,
+                    "page": idx,
+                    "total_pages": total_pages,
+                    "ingested_at": ingested_at,
+                    "has_tables": False,
+                    "table_count": 0,
+                    "tables": [],
+                    "clause_ids": clauses,
+                    "detected_clauses": ", ".join(clauses) if clauses else "none",
+                    "is_scanned": False,
+                    "ocr_status": "not_needed",
+                    "page_status": "processed",
+                    "headers_removed": [],
+                },
+            ))
+        return txt_pages
+
+    if suffix in {".jpg", ".jpeg", ".png"}:
+        ocr_text = ""
+        if shutil.which("tesseract") is not None:
+            try:
+                with pymupdf.open(path) as img_doc:
+                    if len(img_doc) > 0:
+                        ocr_text = img_doc[0].get_textpage_ocr(language="eng").extractText().strip()
+            except Exception as exc:
+                logger.debug("PyMuPDF image OCR failed for %s: %s", path.name, exc)
+        if not ocr_text:
+            try:
+                import pytesseract
+                from PIL import Image
+                ocr_text = pytesseract.image_to_string(Image.open(path)).strip()
+            except Exception as exc:
+                logger.debug("pytesseract image OCR unavailable for %s: %s", path.name, exc)
+        if not ocr_text:
+            raise ValueError(f"Image document contains no extractable text (OCR required): {path.name}")
+        classification_info = DocumentClassifier.classify_text_and_name(path.name, ocr_text[:5000])
+        clauses = detect_clause_ids(ocr_text)
+        return [Document(
+            page_content=ocr_text,
+            metadata={
+                "document_id": document_id,
+                "filename": path.name,
+                "document_type": classification_info["document_type"],
+                "document_classification": classification_info,
+                "page": 1,
+                "total_pages": 1,
+                "ingested_at": ingested_at,
+                "has_tables": False,
+                "table_count": 0,
+                "tables": [],
+                "clause_ids": clauses,
+                "detected_clauses": ", ".join(clauses) if clauses else "none",
+                "is_scanned": True,
+                "ocr_status": "completed",
+                "page_status": "processed",
+                "headers_removed": [],
+            },
+        )]
+
     pages: list[Document] = []
     has_tesseract = shutil.which("tesseract") is not None
 

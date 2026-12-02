@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "4d011a24-c5f4-4f48-b3f8-f519cad18db8",
+  "mapping_run_id": null,
+  "timestamp": "2026-12-02T14:54:01.094895+00:00",
+  "total_findings": 4,
+  "status_counts": {
+    "not_found": 2,
+    "requires_human_review": 2
+  },
+  "findings": [
+    {
+      "obligation_id": "OBL-001",
+      "status": "not_found",
+      "matching_policy_provision": "Clause 4.1",
+      "circular_citation": {
+        "document_id": "34b4001eae8ea277448b5bf1212fd1eb57366b0f8e7cb3842f42005d714588ec",
+        "filename": "rbi_circulatory.pdf",
+        "document_type": "amendment",
+        "page": 1,
+        "excerpt": "Clause 4\n\nChapter III - System and Process Updates Required",
+        "chunk_id": "34b4001e-p1-c30"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 1] Clause=1.1 | Control area=Green deposit proceeds | Requirement in force (2024)=Green deposits are accepted under the standard retail fixed deposit framework. Proceeds are pooled with general funds; ring-fencing is not required. | Control type=Guideline",
+          "chunk_id": "9a71aaf6-p4-c35"
+        },
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 4,
+          "excerpt": "[TABLE t1 ROW 6] Clause=4.1 | Control area=Allocation reporting | Requirement in force (2024)=An internal annual allocation note is placed before ALCO. Publication on the Bank's portal is not required. | Control type=Guideline",
+          "chunk_id": "9a71aaf6-p4-c40"
+        }
+      ],
+      "reasoning": "The retrieved policy passages describe green deposit controls and allocation reporting, with no mention of age-based service eligibility or additional safeguards.",
+      "missing_or_inconsistent": "No provision addressing age-based eligibility or related safeguards found in the retrieved policy excerpts.",
+      "operational_impact": "Inability to verify compliance with age-based service eligibility requirements using the provided policy text.",
+      "recommended_action": "Obtain the full bank handbook or age-specific policy documents to assess eligibility criteria.",
+      "confidence": 0.7,
+      "evidence_confidence": 0.7,
+      "model_reported_confidence": 0.95,
+      "evidence_limitations": [
+        "Policy excerpts focus on green deposit controls, not age-based eligibility.",
+        "Retrieved passages do not contain relevant age-band or safeguard provisions."
+      ]
+    },
+    {
+      "obligation_id": "OBL-002",
+      "status": "not_found",
+      "matching_policy_provision": "usecase-4 policy.pdf (p. 2)",
+      "circular_citation": {
+        "document_id": "34b4001eae8ea277448b5bf1212fd1eb57366b0f8e7cb3842f42005d714588ec",
+        "filename": "rbi_circulatory.pdf",
+        "document_type": "amendment",
+        "page": 4,
+        "excerpt": "[TABLE t1 ROW 1] Clause=2.1 Eligibility | 2025 position=Customers aged 60+ receive priority-service safeguards. | 2026 amended position=Eligibility remains 60+, with age bands 60-69, 70-79 and 80+ identified for differentiated assistance. | Change=Modified",
+        "chunk_id": "34b4001e-p4-c37"
+      },
+      "policy_citations": [
+        {
+          "document_id": "9a71aaf60f71511c5a4617407490d14335032e60ac304e2b9f54b6514032d14c",
+          "filename": "usecase-4 policy.pdf",
+          "document_type": "baseline_policy",
+          "page": 2,
+          "excerpt": "[TABLE t1 ROW 2] Document=Date | Treasury Deposit Products & Asset-Liability Guidelines=1 April 2024",
+          "chunk_id": "9a71aaf6-p2-c30"
+        }
+      ],
+      "reasoning": "The retrieved policy passage from usecase-4 policy.pdf contains no eligibility criteria or age-band references relevant to the obligation.",
+      "missing_or_inconsistent": "No provision in the retrieved policy addresses eligibility age bands 60+, 60-69, 70-79, or 80+.",
+      "operational_impact": "Unable to verify differentiated assistance workflows for the specified age bands, risking unverified service-level delivery.",
+      "recommended_action": "Obtain the full bank handbook or amendment covering age-based eligibility criteria.",
+      "confidence": 0.7,
+      "evidence_confidence": 0.7,
+      "model_reported_confidence": 0.95,
+      "evidence_limitations": [
+        "The retrieved passage is a generic treasury guideline with no age-band content.",
+        "The obligation references a specific RBI circular (34b4001eae8ea277448b5bf1212fd1eb57366b0f8e7cb3..."
+      ]
+    },
+    {
+      "obligation_id": "OBL-003",
+      "status": "requires_human_review",
+      "matching_policy_provision": null,
+      "circular_citation": {
+        "document_id": "a778cfde87d7a5ccc7072a0f11c3e1ccbed41b20cac8757903624572d6ac0a4a",
+        "filename": "policy_handbook_rbi_policy.pdf",
+        "document_type": "amendment",
+        "page": 8,
+        "excerpt": "[TABLE t1 ROW 5] Rule ID=SC-005 | Condition=Senior-citizen complaint received | Action=Acknowledge within 1 working day; target resolution within 7 working days. | Version=2026 \u2014 amended",
+        "chunk_id": "a778cfde-p8-c23"
+      },
+      "policy_citations": [],
+      "reasoning": "The policy handbook explicitly states the required acknowledge and resolution timeline for senior-citizen complaints.",
+      "missing_or_inconsistent": "None; the policy matches the obligation exactly.",
+      "operational_impact": "Complaints can be processed within the mandated timeframe without additional procedural changes.",
+      "recommended_action": "Proceed with implementation using the existing acknowledgment and resolution workflow.",
+      "confidence": 0.0,
+      "evidence_confidence": 0.0,
+      "model_reported_confidence": 1.0,
+      "evidence_limitations": [
+        "Unverified citations: a778cfde-p8-c23.",
+        "Model cited unverified policy chunk IDs; downgraded to review."
+      ]
+    },
+    {
+      "obligation_id": "OBL-004",
+      "status": "requires_human_review",
+      "matching_policy_provision": null,
+      "circular_citation": {
+        "document_id": "34b4001eae8ea277448b5bf1212fd1eb57366b0f8e7cb3842f42005d714588ec",
+        "filename": "rbi_circulatory.pdf",
+        "document_type": "amendment",
+        "page": 8,
+        "excerpt": "[TABLE t1 ROW 5] Rule ID=SC-005 | Condition=Senior-citizen complaint received | Action=Acknowledge within 1 working day; target resolution within 7 working days. | Version=2026 amended",
+        "chunk_id": "34b4001e-p8-c51"
+      },
+      "policy_citations": [],
+      "reasoning": "The RBI handbook explicitly mandates acknowledge within 1 working day and target resolution within 7 working days for senior-citizen complaints.",
+      "missing_or_inconsistent": "",
+      "operational_impact": "",
+      "recommended_action": "Proceed with current acknowledgment and resolution workflows.",
+      "confidence": 0.0,
+      "evidence_confidence": 0.0,
+      "model_reported_confidence": 1.0,
+      "evidence_limitations": [
+        "Unverified citations: 34b4001e-p8-c51.",
+        "Model cited unverified policy chunk IDs; downgraded to review."
+      ]
+    }
+  ]
+}
