@@ -84,19 +84,35 @@ def build_graph() -> Any:
 
             print(f"[AGENT 2] 🔍 Cross-referencing {len(obligations)} obligations against bank internal policy handbook...", flush=True)
             import time
-            findings = []
-            for idx, obligation in enumerate(obligations, start=1):
-                if idx > 1:
-                    time.sleep(1.8)  # Allow TPM bucket to replenish
+            from concurrent.futures import ThreadPoolExecutor
+            from cidan.config import get_settings
+
+            use_nvidia = bool(get_settings().nvidia_api_key)
+
+            def _map_one(obligation: Obligation):
                 query = (
                     f"{obligation.text} {obligation.applicability} "
                     f"{obligation.product_type} {obligation.required_action}"
                 )
                 policy_docs = retrieve(query, ["policy_handbook", "baseline_policy"], k=2)
-                mapped = policy_mapping.run([obligation], policy_docs)
-                findings.extend(mapped)
-                status_label = mapped[0].status if mapped else "requires_human_review"
-                print(f"[AGENT 2]   [{idx}/{len(obligations)}] Obligation {obligation.obligation_id} -> Finding: {status_label}", flush=True)
+                return policy_mapping.run([obligation], policy_docs)
+
+            findings = []
+            if use_nvidia and len(obligations) > 1:
+                with ThreadPoolExecutor(max_workers=min(4, len(obligations))) as pool:
+                    mapped_batches = list(pool.map(_map_one, obligations))
+                for idx, (obligation, mapped) in enumerate(zip(obligations, mapped_batches), start=1):
+                    findings.extend(mapped)
+                    status_label = mapped[0].status if mapped else "requires_human_review"
+                    print(f"[AGENT 2]   [{idx}/{len(obligations)}] Obligation {obligation.obligation_id} -> Finding: {status_label}", flush=True)
+            else:
+                for idx, obligation in enumerate(obligations, start=1):
+                    if idx > 1 and not use_nvidia:
+                        time.sleep(1.8)  # Allow TPM bucket to replenish
+                    mapped = _map_one(obligation)
+                    findings.extend(mapped)
+                    status_label = mapped[0].status if mapped else "requires_human_review"
+                    print(f"[AGENT 2]   [{idx}/{len(obligations)}] Obligation {obligation.obligation_id} -> Finding: {status_label}", flush=True)
 
             findings_json = [item.model_dump(mode="json") for item in findings]
             print(f"[AGENT 2] ✅ AGENT 2 COMPLETED: Identified {len(findings_json)} policy gaps and alignment findings!", flush=True)
@@ -129,20 +145,38 @@ def build_graph() -> Any:
             print("[AGENT 4] 🤖 AGENT 4 RUNNING: Testing & Sandbox Validation...", flush=True)
             from cidan.models import RuleProposal
 
+            from concurrent.futures import ThreadPoolExecutor
+            from cidan.config import get_settings
+
             proposals = [RuleProposal.model_validate(p) for p in state["proposals"]]
+            obligations = [Obligation.model_validate(o) for o in state.get("obligations", [])]
             print(f"[AGENT 4] 🧪 Generating and executing synthetic validation test suites for {len(proposals)} rules...", flush=True)
 
+            use_nvidia = bool(get_settings().nvidia_api_key)
             summaries = []
-            for idx, proposal in enumerate(proposals, start=1):
-                summary = testing_validation.run(proposal)
-                summaries.append(summary)
-                print(f"[AGENT 4]   [{idx}/{len(proposals)}] Rule {proposal.rule_id}: {summary.total} tests executed (Passed: {summary.passed}, Failed: {summary.failed})", flush=True)
-
-            # Enrich with LLM-generated document-specific concrete test cases (e.g. age=79, age=20, etc.)
-            obligations = [Obligation.model_validate(o) for o in state.get("obligations", [])]
-            doc_cases = testing_validation.generate_llm_document_cases(
-                obligations, proposals, target_count=25
-            )
+            doc_cases = []
+            if use_nvidia and proposals:
+                with ThreadPoolExecutor(max_workers=min(5, len(proposals) + 1)) as pool:
+                    rule_futures = [pool.submit(testing_validation.run, p) for p in proposals]
+                    doc_future = pool.submit(
+                        testing_validation.generate_llm_document_cases,
+                        obligations,
+                        proposals,
+                        target_count=25,
+                    )
+                    for idx, (proposal, fut) in enumerate(zip(proposals, rule_futures), start=1):
+                        summary = fut.result()
+                        summaries.append(summary)
+                        print(f"[AGENT 4]   [{idx}/{len(proposals)}] Rule {proposal.rule_id}: {summary.total} tests executed (Passed: {summary.passed}, Failed: {summary.failed})", flush=True)
+                    doc_cases = doc_future.result()
+            else:
+                for idx, proposal in enumerate(proposals, start=1):
+                    summary = testing_validation.run(proposal)
+                    summaries.append(summary)
+                    print(f"[AGENT 4]   [{idx}/{len(proposals)}] Rule {proposal.rule_id}: {summary.total} tests executed (Passed: {summary.passed}, Failed: {summary.failed})", flush=True)
+                doc_cases = testing_validation.generate_llm_document_cases(
+                    obligations, proposals, target_count=25
+                )
             if doc_cases:
                 if summaries:
                     summaries[0] = summaries[0].model_copy(

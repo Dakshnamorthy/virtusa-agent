@@ -57,8 +57,10 @@ def run(documents: list, llm_call=invoke_structured) -> list[Obligation]:
         raise ValueError("No circular passages were retrieved.")
     extracted: list[Obligation] = []
     import time
+    from cidan.config import get_settings
+    use_nvidia = bool(get_settings().nvidia_api_key)
     for index in range(0, len(passages), 3):
-        if index > 0:
+        if index > 0 and not use_nvidia:
             time.sleep(2.0)  # Allow Groq TPM bucket to replenish
         batch_passages = passages[index:index + 3]
         evidence = "\n\n".join(
