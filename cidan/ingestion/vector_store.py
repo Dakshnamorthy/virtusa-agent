@@ -69,6 +69,22 @@ def create_vector_store(settings: Settings | None = None) -> Chroma:
     )
 
 
+def _sanitize_chroma_metadata(metadata: dict) -> dict:
+    """Ensure all metadata values are ChromaDB-compatible primitives or primitive lists."""
+    sanitized: dict = {}
+    for key, value in metadata.items():
+        if value is None or isinstance(value, (str, int, float, bool)):
+            sanitized[key] = value
+        elif isinstance(value, list) and value and all(isinstance(item, (str, int, float, bool)) for item in value):
+            sanitized[key] = value
+        else:
+            try:
+                sanitized[key] = json.dumps(value, ensure_ascii=False)
+            except TypeError:
+                sanitized[key] = str(value)
+    return sanitized
+
+
 def ingest(settings: Settings | None = None) -> dict[str, object]:
     active = settings or get_settings()
     from cidan.ingestion.pdf_loader import find_pdfs, ingestion_status
@@ -100,6 +116,8 @@ def ingest(settings: Settings | None = None) -> dict[str, object]:
         if previous_ids:
             store.delete(ids=previous_ids)
     print(f"[INGESTION] ⚡ Vectorizing & indexing {len(chunks)} document chunks on CPU with ChromaDB...", flush=True)
+    for chunk in chunks:
+        chunk.metadata = _sanitize_chroma_metadata(chunk.metadata)
     store.add_documents(chunks, ids=ids)
     print(f"[INGESTION] ✅ Vector store ingestion finished! Indexed {len(chunks)} chunks.", flush=True)
     manifest_path = active.chroma_persist_directory.parent / "ingestion_manifest.json"
