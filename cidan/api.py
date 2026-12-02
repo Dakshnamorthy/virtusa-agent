@@ -420,6 +420,61 @@ def remediate_workflow(
         raise HTTPException(status_code=500, detail=f"Remediation failed: {exc}") from exc
 
 
+class CustomTestCaseRequest(BaseModel):
+    custom_testcase: str = Field(..., min_length=1, max_length=2000)
+    obligations: list[dict[str, Any]] = Field(default_factory=list)
+    findings: list[dict[str, Any]] = Field(default_factory=list)
+    proposals: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class CustomTestCaseEvaluation(BaseModel):
+    related: bool = Field(description="True if the custom test case is related to the analyzed regulatory document/rules; False if unrelated.")
+    status: Literal["passed", "failed", "unrelated"] = Field(description="Use 'unrelated' when related=False; otherwise 'passed' or 'failed' under the new updated rules.")
+    reason: str = Field(max_length=260, description="Clear explanation of relevance and evaluation result.")
+    matched_rule_id: str | None = Field(default=None, description="ID of the matched rule/obligation if related.")
+
+
+@app.post("/workflows/verify-custom-testcase")
+def verify_custom_testcase(
+    request: CustomTestCaseRequest,
+    _: None = Depends(require_access_token),
+) -> dict[str, Any]:
+    try:
+        import json
+        from cidan.agents.base import invoke_structured
+
+        system_prompt = (
+            "You are CIDAN Compliance Test Verifier. Given a custom user test case and the "
+            "compliance analysis output (obligations, policy findings, and newly updated rule proposals), "
+            "first determine if the custom test case is related to the regulatory document and banking rules.\n"
+            "- If NOT related to the document/rules, set related=false, status='unrelated', and explain why.\n"
+            "- If related, evaluate whether the custom test case works and passes under the newly updated rules "
+            "(proposals + obligations), returning related=true, status='passed' (or 'failed' if it violates or fails), "
+            "matched_rule_id, and a concise reason."
+        )
+        user_prompt = json.dumps(
+            {
+                "custom_testcase": request.custom_testcase,
+                "obligations": request.obligations[:12],
+                "findings": request.findings[:12],
+                "proposals": request.proposals[:12],
+            },
+            ensure_ascii=False,
+        )
+        result = invoke_structured(CustomTestCaseEvaluation, system_prompt, user_prompt)
+        if not result.related:
+            return {
+                "related": False,
+                "status": "unrelated",
+                "reason": result.reason,
+                "matched_rule_id": None,
+            }
+        return result.model_dump(mode="json")
+    except Exception as exc:
+        logger.exception("Custom test case verification failed")
+        raise HTTPException(status_code=500, detail=f"Custom test verification failed: {exc}") from exc
+
+
 @app.get("/workflows")
 def workflows(_: None = Depends(require_access_token)) -> list[dict[str, Any]]:
     return [
