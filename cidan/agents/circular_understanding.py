@@ -45,9 +45,12 @@ digits (for example, I80,000), do not treat that I as a digit: the numeric value
 """
 
 
+_REGULATORY_DOC_TYPES = ("circular", "amendment", "standalone_document")
+
+
 def run(documents: list, llm_call=invoke_structured) -> list[Obligation]:
     passages = sorted(
-        (doc for doc in documents if doc.metadata["document_type"] == "circular"),
+        (doc for doc in documents if doc.metadata.get("document_type") in _REGULATORY_DOC_TYPES),
         key=lambda doc: (int(doc.metadata["page"]), int(doc.metadata.get("start_index", 0))),
     )
     if not passages:
@@ -83,7 +86,7 @@ def run(documents: list, llm_call=invoke_structured) -> list[Obligation]:
                     f"Source reference {candidate.source_chunk_id} does not identify "
                     "a retrieved circular passage."
                 )
-            if source_doc.metadata["document_type"] != "circular":
+            if source_doc.metadata.get("document_type") not in _REGULATORY_DOC_TYPES:
                 raise ValueError("Circular obligations must cite a circular source.")
 
             obligation = Obligation(

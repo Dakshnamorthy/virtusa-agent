@@ -46,7 +46,7 @@ def build_graph() -> Any:
             ingest()
             docs = retrieve(
                 "loan approval requirements, obligations, scope, thresholds, actions",
-                "circular", k=6,
+                ["circular", "amendment", "standalone_document"], k=6,
             )
             print(f"[INGESTION] ✅ Ingestion completed: Retrieved {len(docs)} circular passages from vector store.", flush=True)
             return {
@@ -92,7 +92,7 @@ def build_graph() -> Any:
                     f"{obligation.text} {obligation.applicability} "
                     f"{obligation.product_type} {obligation.required_action}"
                 )
-                policy_docs = retrieve(query, "policy_handbook", k=2)
+                policy_docs = retrieve(query, ["policy_handbook", "baseline_policy"], k=2)
                 mapped = policy_mapping.run([obligation], policy_docs)
                 findings.extend(mapped)
                 status_label = mapped[0].status if mapped else "requires_human_review"
