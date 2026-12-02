@@ -66,6 +66,7 @@ def structured_llm(
     api_key: str | None = None,
     max_retries: int | None = None,
     max_tokens: int | None = None,
+    method: str | None = None,
 ) -> Any:
     settings = require_llm_settings(get_settings())
     chosen_key = api_key or settings.groq_api_key
@@ -82,7 +83,7 @@ def structured_llm(
         max_retries=retries,
         temperature=0,
     )
-    return model.with_structured_output(schema, method="json_schema")
+    return model.with_structured_output(schema, method=method or "json_schema")
 
 
 def _invoke_openai_structured(
@@ -94,7 +95,9 @@ def _invoke_openai_structured(
     model_name: str,
     max_tokens: int,
     disable_thinking: bool = False,
+    use_json_object: bool = False,
 ) -> T:
+    import json
     import httpx
 
     url = f"{base_url.rstrip('/')}/chat/completions"
@@ -102,21 +105,32 @@ def _invoke_openai_structured(
         "Authorization": f"Bearer {api_key or 'railway-cidan'}",
         "Content-Type": "application/json",
     }
+    schema_json = schema.model_json_schema()
+    effective_system = system_prompt
+    if use_json_object:
+        effective_system = (
+            f"{system_prompt}\n\n"
+            "Respond ONLY with a single valid JSON object matching this JSON schema:\n"
+            f"{json.dumps(schema_json)}"
+        )
+        response_format: dict[str, Any] = {"type": "json_object"}
+    else:
+        response_format = {
+            "type": "json_schema",
+            "json_schema": {
+                "name": schema.__name__,
+                "schema": schema_json,
+            },
+        }
     payload: dict[str, Any] = {
         "model": model_name,
         "messages": [
-            {"role": "system", "content": system_prompt},
+            {"role": "system", "content": effective_system},
             {"role": "user", "content": user_prompt},
         ],
         "temperature": 0,
         "max_tokens": max_tokens,
-        "response_format": {
-            "type": "json_schema",
-            "json_schema": {
-                "name": schema.__name__,
-                "schema": schema.model_json_schema(),
-            },
-        },
+        "response_format": response_format,
     }
     if disable_thinking:
         payload["chat_template_kwargs"] = {"enable_thinking": False}
@@ -144,6 +158,7 @@ def invoke_structured(
     system_prompt: str,
     user_prompt: str,
     max_tokens: int | None = None,
+    method: str | None = None,
 ) -> T:
     settings = require_llm_settings(get_settings())
     if settings.nvidia_api_key:
@@ -157,6 +172,7 @@ def invoke_structured(
             model_name=settings.nvidia_model,
             max_tokens=nvidia_tokens,
             disable_thinking=True,
+            use_json_object=True,
         )
     keys = settings.groq_api_keys or (
         (settings.groq_api_key,) if settings.groq_api_key else ()
@@ -171,6 +187,7 @@ def invoke_structured(
             api_key=key,
             max_retries=retries,
             max_tokens=max_tokens,
+            method=method,
         )
         try:
             return runnable.invoke([("system", system_prompt), ("human", user_prompt)])
