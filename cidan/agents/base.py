@@ -93,6 +93,7 @@ def _invoke_openai_structured(
     api_key: str | None,
     model_name: str,
     max_tokens: int,
+    disable_thinking: bool = False,
 ) -> T:
     import httpx
 
@@ -101,7 +102,7 @@ def _invoke_openai_structured(
         "Authorization": f"Bearer {api_key or 'railway-cidan'}",
         "Content-Type": "application/json",
     }
-    payload = {
+    payload: dict[str, Any] = {
         "model": model_name,
         "messages": [
             {"role": "system", "content": system_prompt},
@@ -117,6 +118,8 @@ def _invoke_openai_structured(
             },
         },
     }
+    if disable_thinking:
+        payload["chat_template_kwargs"] = {"enable_thinking": False}
     response = httpx.post(url, headers=headers, json=payload, timeout=120.0)
     response.raise_for_status()
     data = response.json()
@@ -144,7 +147,7 @@ def invoke_structured(
 ) -> T:
     settings = require_llm_settings(get_settings())
     if settings.nvidia_api_key:
-        nvidia_tokens = max(max_tokens or settings.llm_max_output_tokens, 2048)
+        nvidia_tokens = max(max_tokens or settings.llm_max_output_tokens, 4096)
         return _invoke_openai_structured(
             schema,
             system_prompt,
@@ -153,6 +156,7 @@ def invoke_structured(
             api_key=settings.nvidia_api_key,
             model_name=settings.nvidia_model,
             max_tokens=nvidia_tokens,
+            disable_thinking=True,
         )
     keys = settings.groq_api_keys or (
         (settings.groq_api_key,) if settings.groq_api_key else ()
