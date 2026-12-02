@@ -94,30 +94,33 @@ def _invoke_openai_structured(
     model_name: str,
     max_tokens: int,
 ) -> T:
-    from openai import OpenAI
+    import httpx
 
-    client = OpenAI(
-        base_url=base_url,
-        api_key=api_key or "railway-cidan",
-        timeout=120.0,
-    )
-    response = client.chat.completions.create(
-        model=model_name,
-        messages=[
+    url = f"{base_url.rstrip('/')}/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {api_key or 'railway-cidan'}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "model": model_name,
+        "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
-        temperature=0,
-        max_tokens=max_tokens,
-        response_format={
+        "temperature": 0,
+        "max_tokens": max_tokens,
+        "response_format": {
             "type": "json_schema",
             "json_schema": {
                 "name": schema.__name__,
                 "schema": schema.model_json_schema(),
             },
         },
-    )
-    content = (response.choices[0].message.content or "").strip()
+    }
+    response = httpx.post(url, headers=headers, json=payload, timeout=120.0)
+    response.raise_for_status()
+    data = response.json()
+    content = (data["choices"][0]["message"].get("content") or "").strip()
     if content.startswith("```"):
         lines = content.splitlines()
         if lines and lines[0].startswith("```"):
