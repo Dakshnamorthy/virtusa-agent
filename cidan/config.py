@@ -36,12 +36,39 @@ class Settings:
     railway_llm_api_key: str | None = None
     railway_llm_model: str = "qwen2.5-3b-instruct"
     nvidia_api_key: str | None = None
+    nvidia_api_keys: tuple[str, ...] = ()
     nvidia_base_url: str = "https://integrate.api.nvidia.com/v1"
     nvidia_model: str = "nvidia/nemotron-3.5-lightning-30b-a3b"
 
     @property
     def llm_configured(self) -> bool:
-        return bool(self.nvidia_api_key or self.groq_api_key or self.groq_api_keys or self.railway_llm_base_url)
+        return bool(
+            self.nvidia_api_key
+            or self.nvidia_api_keys
+            or self.groq_api_key
+            or self.groq_api_keys
+            or self.railway_llm_base_url
+        )
+
+
+def _load_nvidia_api_keys() -> tuple[str, ...]:
+    keys: list[str] = []
+    primary = os.getenv("NVIDIA_API_KEY", "").strip()
+    if primary:
+        keys.append(primary)
+
+    multi = os.getenv("NVIDIA_API_KEYS", "")
+    for item in multi.split(","):
+        cleaned = item.strip()
+        if cleaned and cleaned not in keys:
+            keys.append(cleaned)
+
+    for idx in range(1, 11):
+        numbered = os.getenv(f"NVIDIA_API_KEY_{idx}", "").strip()
+        if numbered and numbered not in keys:
+            keys.append(numbered)
+
+    return tuple(keys)
 
 
 def _load_groq_api_keys() -> tuple[str, ...]:
@@ -88,6 +115,7 @@ def get_settings() -> Settings:
     chroma_dir = chroma_dir if chroma_dir.is_absolute() else ROOT / chroma_dir
     outputs_dir = outputs_dir if outputs_dir.is_absolute() else ROOT / outputs_dir
     groq_keys = _load_groq_api_keys()
+    nvidia_keys = _load_nvidia_api_keys()
     return Settings(
         groq_api_key=groq_keys[0] if groq_keys else None,
         groq_api_keys=groq_keys,
@@ -112,7 +140,8 @@ def get_settings() -> Settings:
         railway_llm_base_url=(os.getenv("RAILWAY_LLM_BASE_URL") or "").strip() or None,
         railway_llm_api_key=(os.getenv("RAILWAY_LLM_API_KEY") or "").strip() or None,
         railway_llm_model=os.getenv("RAILWAY_LLM_MODEL", "qwen2.5-3b-instruct"),
-        nvidia_api_key=(os.getenv("NVIDIA_API_KEY") or "").strip() or None,
+        nvidia_api_key=nvidia_keys[0] if nvidia_keys else None,
+        nvidia_api_keys=nvidia_keys,
         nvidia_base_url=(os.getenv("NVIDIA_BASE_URL") or "https://integrate.api.nvidia.com/v1").strip(),
         nvidia_model=(os.getenv("NVIDIA_MODEL") or "nvidia/nemotron-3.5-lightning-30b-a3b").strip(),
     )

@@ -13,6 +13,8 @@ T = TypeVar("T", bound=BaseModel)
 
 _key_lock = threading.Lock()
 _active_key_index = 0
+_nvidia_key_lock = threading.Lock()
+_active_nvidia_key_index = 0
 
 
 def _ordered_keys(keys: tuple[str, ...]) -> list[tuple[int, str]]:
@@ -35,7 +37,34 @@ def _advance_key_index(failed_index: int, total_keys: int) -> None:
             _active_key_index = (failed_index + 1) % total_keys
 
 
+def _ordered_nvidia_keys(keys: tuple[str, ...]) -> list[tuple[int, str]]:
+    if not keys:
+        return []
+    with _nvidia_key_lock:
+        start = _active_nvidia_key_index % len(keys)
+    return [
+        ((start + offset) % len(keys), keys[(start + offset) % len(keys)])
+        for offset in range(len(keys))
+    ]
+
+
+def _advance_nvidia_key_index(failed_index: int, total_keys: int) -> None:
+    if total_keys <= 1:
+        return
+    with _nvidia_key_lock:
+        global _active_nvidia_key_index
+        if _active_nvidia_key_index % total_keys == failed_index:
+            _active_nvidia_key_index = (failed_index + 1) % total_keys
+
+
 def _is_rotatable_error(exc: Exception) -> bool:
+    import httpx
+
+    if isinstance(exc, (httpx.TimeoutException, httpx.TransportError)):
+        return True
+    if isinstance(exc, httpx.HTTPStatusError):
+        if exc.response.status_code in (401, 402, 403, 429, 500, 502, 503, 504):
+            return True
     if isinstance(
         exc,
         (groq.RateLimitError, groq.AuthenticationError, groq.PermissionDeniedError),
@@ -190,19 +219,61 @@ def invoke_structured(
     method: str | None = None,
 ) -> T:
     settings = require_llm_settings(get_settings())
-    if settings.nvidia_api_key:
+    nvidia_keys = settings.nvidia_api_keys or (
+        (settings.nvidia_api_key,) if settings.nvidia_api_key else ()
+    )
+    if nvidia_keys:
         nvidia_tokens = max(max_tokens or settings.llm_max_output_tokens, 4096)
-        return _invoke_openai_structured(
-            schema,
-            system_prompt,
-            user_prompt,
-            base_url=settings.nvidia_base_url,
-            api_key=settings.nvidia_api_key,
-            model_name=settings.nvidia_model,
-            max_tokens=nvidia_tokens,
-            disable_thinking=True,
-            use_json_object=True,
-        )
+        ordered_nvidia = _ordered_nvidia_keys(nvidia_keys)
+        last_nvidia_exc: Exception | None = None
+        for attempt_num, (key_idx, key) in enumerate(ordered_nvidia, start=1):
+            try:
+                return _invoke_openai_structured(
+                    schema,
+                    system_prompt,
+                    user_prompt,
+                    base_url=settings.nvidia_base_url,
+                    api_key=key,
+                    model_name=settings.nvidia_model,
+                    max_tokens=nvidia_tokens,
+                    disable_thinking=True,
+                    use_json_object=True,
+                )
+            except Exception as exc:
+                last_nvidia_exc = exc
+                if (
+                    len(ordered_nvidia) > 1
+                    and attempt_num < len(ordered_nvidia)
+                    and _is_rotatable_error(exc)
+                ):
+                    _advance_nvidia_key_index(key_idx, len(ordered_nvidia))
+                    next_idx = (key_idx + 1) % len(ordered_nvidia)
+                    logger.warning(
+                        "[NVIDIA ROTATION] Key #%d failed (%s). Rotating to Key #%d for %s.",
+                        key_idx + 1,
+                        type(exc).__name__,
+                        next_idx + 1,
+                        schema.__name__,
+                    )
+                    print(
+                        f"[NVIDIA ROTATION] 🔄 Key #{key_idx + 1} hit limit/error; switching to Key #{next_idx + 1}...",
+                        flush=True,
+                    )
+                    continue
+                if settings.railway_llm_base_url and _is_rotatable_error(exc):
+                    return _invoke_railway_structured(
+                        schema,
+                        system_prompt,
+                        user_prompt,
+                        base_url=settings.railway_llm_base_url,
+                        api_key=settings.railway_llm_api_key,
+                        model_name=settings.railway_llm_model,
+                        max_tokens=max_tokens or settings.llm_max_output_tokens,
+                    )
+                logger.exception("NVIDIA LLM invocation failed for schema %s", schema.__name__)
+                raise
+        if last_nvidia_exc is not None:
+            raise last_nvidia_exc
     keys = settings.groq_api_keys or (
         (settings.groq_api_key,) if settings.groq_api_key else ()
     )
