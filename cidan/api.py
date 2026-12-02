@@ -12,6 +12,8 @@ from pydantic import BaseModel, Field
 
 from cidan.config import ConfigurationError, get_settings
 from cidan.ingestion.pdf_loader import classify_document, find_pdfs, ingestion_status, load_pdf
+from cidan.sandbox import service as sandbox_service
+from cidan.sandbox.schemas import SandboxRule
 from cidan.services.approval_service import approve_rule, export_preview
 from cidan.services.delta_analysis_service import (
     DeltaAnalysisResult,
@@ -1723,4 +1725,74 @@ def mark_notification_read_endpoint(
 ) -> dict[str, Any]:
     success = BackendPersistence.mark_notification_read(notification_id, user.bank_id)
     return {"status": "SUCCESS" if success else "NOT_FOUND", "notification_id": notification_id}
+
+
+# ============================================================================
+# DIFFERENTIAL SANDBOX TESTING & REGRESSION APIS
+# ============================================================================
+
+class SandboxSuiteCreateRequest(BaseModel):
+    document_id: str
+    change_id: str
+    baseline_rule: SandboxRule
+    proposed_rule: SandboxRule
+    unrelated_product_types: list[str] = Field(default_factory=list)
+
+
+@app.post("/sandbox/suites", status_code=201, summary="Generate Differential Sandbox Suite")
+def create_sandbox_suite(
+    request: SandboxSuiteCreateRequest,
+    _: None = Depends(require_access_token),
+) -> dict[str, Any]:
+    try:
+        return sandbox_service.generate_suite(
+            document_id=request.document_id,
+            change_id=request.change_id,
+            baseline_rule=request.baseline_rule,
+            proposed_rule=request.proposed_rule,
+            unrelated_product_types=request.unrelated_product_types,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except ConfigurationError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@app.get("/sandbox/suites", summary="List Differential Sandbox Suites")
+def list_sandbox_suites(_: None = Depends(require_access_token)) -> list[dict[str, Any]]:
+    return sandbox_service.list_suites()
+
+
+@app.get("/sandbox/suites/{suite_id}", summary="Get Differential Sandbox Suite")
+def get_sandbox_suite(
+    suite_id: str,
+    _: None = Depends(require_access_token),
+) -> dict[str, Any]:
+    try:
+        return sandbox_service.get_suite(suite_id)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.post("/sandbox/suites/{suite_id}/execute", summary="Execute Differential Sandbox Suite")
+def execute_sandbox_suite(
+    suite_id: str,
+    _: None = Depends(require_access_token),
+) -> dict[str, Any]:
+    try:
+        return sandbox_service.run_suite(suite_id)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.get("/sandbox/suites/{suite_id}/history", summary="Get Differential Sandbox Suite History")
+def get_sandbox_suite_history(
+    suite_id: str,
+    _: None = Depends(require_access_token),
+) -> list[dict[str, Any]]:
+    try:
+        return sandbox_service.get_history(suite_id)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
 

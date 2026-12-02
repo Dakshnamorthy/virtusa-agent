@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "CIDAN-001",
+  "mapping_run_id": null,
+  "timestamp": "2026-12-02T06:15:12.327221+00:00",
+  "total_findings": 6,
+  "status_counts": {
+    "partially_covered": 2,
+    "not_found": 1,
+    "requires_human_review": 1,
+    "potential_conflict": 1,
+    "covered": 1
+  },
+  "findings": [
+    {
+      "obligation_id": "OBL-001",
+      "status": "partially_covered",
+      "matching_policy_provision": "Clause 2.1 Priority service",
+      "circular_citation": {
+        "document_id": "doc-amd-2026",
+        "filename": "Amendment Policy_2026.pdf",
+        "document_type": "amendment",
+        "page": 1,
+        "excerpt": "Clause 2.1: Priority service for senior citizens (60+) with dedicated service bands shall be introduced across all retail branches.",
+        "chunk_id": "chunk-amd-2026-p1-c2.1"
+      },
+      "policy_citations": [
+        {
+          "document_id": "doc-policy-2025",
+          "filename": "Baseline_Policy_2025.pdf",
+          "document_type": "policy_handbook",
+          "page": 2,
+          "excerpt": "Clause 2.1 Priority service: Provide a clearly marked priority queue or counter for customers aged 60+. Staff must offer assistance where requested.",
+          "chunk_id": "chunk-pol-2025-p2-c2.1"
+        }
+      ],
+      "reasoning": "Existing policy provides senior priority counters but lacks the newly mandated differentiated assistance age bands.",
+      "missing_or_inconsistent": "Dedicated service bands for age brackets (60\u201369, 70\u201379, 80+) are not defined in current policy.",
+      "operational_impact": "Branch operations must implement tiered age-band routing rules.",
+      "recommended_action": "Update branch service handbook to specify procedures for each age band.",
+      "confidence": 0.85,
+      "evidence_confidence": 0.85,
+      "model_reported_confidence": 0.95,
+      "evidence_limitations": [
+        "Current policy only defines uniform 60+ priority."
+      ],
+      "synthetic_fixture": true
+    },
+    {
+      "obligation_id": "OBL-002",
+      "status": "partially_covered",
+      "matching_policy_provision": "Clause 2.2 Digital assistance",
+      "circular_citation": {
+        "document_id": "doc-amd-2026",
+        "filename": "Amendment Policy_2026.pdf",
+        "document_type": "amendment",
+        "page": 1,
+        "excerpt": "Clause 2.2: Branches must provide dedicated assisted digital support for customers aged 60+ seeking self-service digital adoption.",
+        "chunk_id": "chunk-amd-2026-p1-c2.2"
+      },
+      "policy_citations": [
+        {
+          "document_id": "doc-policy-2025",
+          "filename": "Baseline_Policy_2025.pdf",
+          "document_type": "policy_handbook",
+          "page": 2,
+          "excerpt": "Clause 2.2 Digital banking support: General assistance provided upon customer request at branch kiosks.",
+          "chunk_id": "chunk-pol-2025-p2-c2.2"
+        }
+      ],
+      "reasoning": "General assistance exists but does not mandate credential safety safeguards for assisted digital banking.",
+      "missing_or_inconsistent": "Explicit prohibition on staff collecting customer credentials/OTP during assisted sessions is missing.",
+      "operational_impact": "Potential security vulnerability during branch kiosk assistance.",
+      "recommended_action": "Incorporate credential protection guidelines into digital customer service SOP.",
+      "confidence": 0.8,
+      "evidence_confidence": 0.8,
+      "model_reported_confidence": 0.9,
+      "evidence_limitations": [
+        "Credential protection policy is separate from general service SOP."
+      ],
+      "synthetic_fixture": true
+    },
+    {
+      "obligation_id": "OBL-003",
+      "status": "not_found",
+      "matching_policy_provision": null,
+      "circular_citation": {
+        "document_id": "doc-amd-2026",
+        "filename": "Amendment Policy_2026.pdf",
+        "document_type": "amendment",
+        "page": 2,
+        "excerpt": "Clause 2.3: Inbound customer care systems shall provide priority routing and direct specialist access for customers aged 70+ with access difficulties.",
+        "chunk_id": "chunk-amd-2026-p2-c2.3"
+      },
+      "policy_citations": [],
+      "reasoning": "Contact center policy does not have any dedicated routing workflow or IVR bypass for customers aged 70+.",
+      "missing_or_inconsistent": "Priority case routing and callback mechanism for 70+ customers is completely missing.",
+      "operational_impact": "70+ customers experience standard IVR queue times.",
+      "recommended_action": "Configure telephony routing rules to identify 70+ callers and route to senior support queue.",
+      "confidence": 0.7,
+      "evidence_confidence": 0.7,
+      "model_reported_confidence": 0.9,
+      "evidence_limitations": [
+        "Contact center telephony guidelines were reviewed; no 70+ routing rule exists."
+      ],
+      "synthetic_fixture": true
+    },
+    {
+      "obligation_id": "OBL-004",
+      "status": "requires_human_review",
+      "matching_policy_provision": "Section 4 Fraud controls",
+      "circular_citation": {
+        "document_id": "doc-amd-2026",
+        "filename": "Amendment Policy_2026.pdf",
+        "document_type": "amendment",
+        "page": 2,
+        "excerpt": "Clause 2.4: Additional transaction alert safeguards including outbound verification call for transactions exceeding 50,000 shall be enforced for customers aged 80+.",
+        "chunk_id": "chunk-amd-2026-p2-c2.4"
+      },
+      "policy_citations": [
+        {
+          "document_id": "doc-policy-2025",
+          "filename": "Baseline_Policy_2025.pdf",
+          "document_type": "policy_handbook",
+          "page": 3,
+          "excerpt": "Section 4: High-value transaction verification procedures for unusual account activity.",
+          "chunk_id": "chunk-pol-2025-p3-c4.1"
+        }
+      ],
+      "reasoning": "Fraud controls require secondary confirmation for high-value transactions, but specific age 80+ welfare confirmation rules need compliance review.",
+      "missing_or_inconsistent": "Unclear whether existing fraud triggers satisfy the specific 80+ welfare check requirement.",
+      "operational_impact": "Risk of inappropriately delaying transactions or failing to perform required welfare checks.",
+      "recommended_action": "Fraud risk committee must review and calibrate the high-value rule threshold for 80+ customers.",
+      "confidence": 0.35,
+      "evidence_confidence": 0.4,
+      "model_reported_confidence": 0.35,
+      "evidence_limitations": [
+        "General fraud policy passages do not reference age-based welfare confirmation."
+      ],
+      "synthetic_fixture": true
+    },
+    {
+      "obligation_id": "OBL-005",
+      "status": "potential_conflict",
+      "matching_policy_provision": "Clause 2.5 Grievance handling",
+      "circular_citation": {
+        "document_id": "doc-amd-2026",
+        "filename": "Amendment Policy_2026.pdf",
+        "document_type": "amendment",
+        "page": 2,
+        "excerpt": "Acknowledge senior-citizen complaints within 1 working day and target resolution within 7 working days.",
+        "chunk_id": "chunk-amd-2026-p2-c2.5"
+      },
+      "policy_citations": [
+        {
+          "document_id": "doc-policy-2025",
+          "filename": "Baseline_Policy_2025.pdf",
+          "document_type": "policy_handbook",
+          "page": 2,
+          "excerpt": "Clause 2.5 Grievance handling: Acknowledge senior-citizen complaints within 2 working days; target resolution within 10 working days.",
+          "chunk_id": "chunk-pol-2025-p2-c2.5"
+        }
+      ],
+      "reasoning": "Existing policy specifies 2-day acknowledgment and 10-day resolution, conflicting with mandated 1-day and 7-day SLAs.",
+      "missing_or_inconsistent": "SLA conflict: 2 days vs 1 day acknowledgment, and 10 days vs 7 days resolution.",
+      "operational_impact": "Direct regulatory breach if complaints are processed under the existing 2-day/10-day SLA.",
+      "recommended_action": "Immediately update grievance management system timers to 1 day acknowledgment and 7 days resolution.",
+      "confidence": 0.85,
+      "evidence_confidence": 0.85,
+      "model_reported_confidence": 0.95,
+      "evidence_limitations": [
+        "Conflict confirmed against Clause 2.5 of the 2025 policy handbook."
+      ],
+      "synthetic_fixture": true
+    },
+    {
+      "obligation_id": "OBL-006",
+      "status": "covered",
+      "matching_policy_provision": "Clause 2.6 Audit evidence",
+      "circular_citation": {
+        "document_id": "doc-amd-2026",
+        "filename": "Amendment Policy_2026.pdf",
+        "document_type": "amendment",
+        "page": 3,
+        "excerpt": "Clause 2.6: Compliance records shall be maintained with mandatory monthly internal reviews and quarterly reporting to the customer service committee.",
+        "chunk_id": "chunk-amd-2026-p3-c2.6"
+      },
+      "policy_citations": [
+        {
+          "document_id": "doc-policy-2025",
+          "filename": "Baseline_Policy_2025.pdf",
+          "document_type": "policy_handbook",
+          "page": 3,
+          "excerpt": "Clause 2.6 Record retention: Maintain monthly branch logs of priority service and quarterly compliance review reports for audit.",
+          "chunk_id": "chunk-pol-2025-p3-c2.6"
+        }
+      ],
+      "reasoning": "Existing policy mandates monthly branch records and quarterly compliance review, fully satisfying the circular requirement.",
+      "missing_or_inconsistent": "None identified; existing policy satisfies required retention and review schedules.",
+      "operational_impact": "Continue current branch record-keeping procedures without modification.",
+      "recommended_action": "Maintain existing record retention controls and quarterly compliance reviews.",
+      "confidence": 0.9,
+      "evidence_confidence": 0.95,
+      "model_reported_confidence": 0.9,
+      "evidence_limitations": [],
+      "synthetic_fixture": true
+    }
+  ],
+  "obligations_evaluated": 6
+}

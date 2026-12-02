@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "CIDAN-001",
+  "mapping_run_id": null,
+  "timestamp": "2026-12-02T06:15:12.329337+00:00",
+  "total_citations": 5,
+  "evidence": [
+    {
+      "obligation_id": "OBL-001",
+      "status": "partially_covered",
+      "circular_chunk_id": "chunk-amd-2026-p1-c2.1",
+      "policy_chunk_id": "chunk-pol-2025-p2-c2.1",
+      "policy_filename": "Baseline_Policy_2025.pdf",
+      "policy_page": 2,
+      "policy_excerpt": "Clause 2.1 Priority service: Provide a clearly marked priority queue or counter for customers aged 60+. Staff must offer assistance where requested.",
+      "synthetic_fixture": true
+    },
+    {
+      "obligation_id": "OBL-002",
+      "status": "partially_covered",
+      "circular_chunk_id": "chunk-amd-2026-p1-c2.2",
+      "policy_chunk_id": "chunk-pol-2025-p2-c2.2",
+      "policy_filename": "Baseline_Policy_2025.pdf",
+      "policy_page": 2,
+      "policy_excerpt": "Clause 2.2 Digital banking support: General assistance provided upon customer request at branch kiosks.",
+      "synthetic_fixture": true
+    },
+    {
+      "obligation_id": "OBL-004",
+      "status": "requires_human_review",
+      "circular_chunk_id": "chunk-amd-2026-p2-c2.4",
+      "policy_chunk_id": "chunk-pol-2025-p3-c4.1",
+      "policy_filename": "Baseline_Policy_2025.pdf",
+      "policy_page": 3,
+      "policy_excerpt": "Section 4: High-value transaction verification procedures for unusual account activity.",
+      "synthetic_fixture": true
+    },
+    {
+      "obligation_id": "OBL-005",
+      "status": "potential_conflict",
+      "circular_chunk_id": "chunk-amd-2026-p2-c2.5",
+      "policy_chunk_id": "chunk-pol-2025-p2-c2.5",
+      "policy_filename": "Baseline_Policy_2025.pdf",
+      "policy_page": 2,
+      "policy_excerpt": "Clause 2.5 Grievance handling: Acknowledge senior-citizen complaints within 2 working days; target resolution within 10 working days.",
+      "synthetic_fixture": true
+    },
+    {
+      "obligation_id": "OBL-006",
+      "status": "covered",
+      "circular_chunk_id": "chunk-amd-2026-p3-c2.6",
+      "policy_chunk_id": "chunk-pol-2025-p3-c2.6",
+      "policy_filename": "Baseline_Policy_2025.pdf",
+      "policy_page": 3,
+      "policy_excerpt": "Clause 2.6 Record retention: Maintain monthly branch logs of priority service and quarterly compliance review reports for audit.",
+      "synthetic_fixture": true
+    }
+  ]
+}

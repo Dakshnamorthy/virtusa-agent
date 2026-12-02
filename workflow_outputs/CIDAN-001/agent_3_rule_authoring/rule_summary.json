@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "CIDAN-001",
+  "authoring_run_id": null,
+  "timestamp": "2026-12-02T06:15:12.343499+00:00",
+  "total_proposals": 2,
+  "eligible_findings": 2,
+  "draft_count": 2,
+  "sandbox_ready_count": 1,
+  "human_review_required_count": 1,
+  "status_counts": {
+    "draft": 2
+  },
+  "action_counts": {
+    "require_exception_reason": 1,
+    "second_review": 1
+  },
+  "risk_counts": {
+    "medium": 1,
+    "high": 1
+  },
+  "synthetic_fixture": true
+}

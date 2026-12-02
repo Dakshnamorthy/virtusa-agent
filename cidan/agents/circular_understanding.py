@@ -1,6 +1,6 @@
 import re
 
-from pydantic import BaseModel, Field, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 
 from cidan.agents.base import invoke_structured
 from cidan.ingestion.retrieval import citation_for
@@ -8,6 +8,7 @@ from cidan.models import Obligation, StrictModel
 
 
 class ObligationCandidate(StrictModel):
+    model_config = ConfigDict(extra="ignore")
     source_chunk_id: str = Field(description="chunk_id from the supplied circular passage label")
     clause_id: str
     text: str = Field(description="Concise statement of the source-supported obligation")

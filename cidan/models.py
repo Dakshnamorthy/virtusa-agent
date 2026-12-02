@@ -3,6 +3,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
 
+from cidan.sandbox.schemas import SandboxRule
+
 
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -11,7 +13,14 @@ class StrictModel(BaseModel):
 class Citation(StrictModel):
     document_id: str
     filename: str
-    document_type: Literal["circular", "policy_handbook", "unknown"]
+    document_type: Literal[
+        "circular",
+        "policy_handbook",
+        "amendment",
+        "baseline_policy",
+        "standalone_document",
+        "unknown",
+    ]
     page: int
     excerpt: str
     chunk_id: str
@@ -31,11 +40,51 @@ class Obligation(StrictModel):
     deadline_or_frequency: str = "not_specified"
     exceptions: list[str] = Field(default_factory=list)
     source: Citation
-    supporting_excerpt: str
-    confidence: float = Field(ge=0, le=1)
+    supporting_excerpt: str = ""
+    confidence: float = Field(default=0.0, ge=0, le=1)
+    evidence_confidence: float = Field(default=0.0, ge=0, le=1)
+    model_reported_confidence: float | None = Field(default=None, ge=0, le=1)
     ambiguities: list[str] = Field(default_factory=list)
-    source_label: Literal["synthetic_demo_source"] = "synthetic_demo_source"
+    source_label: str = "synthetic_demo_source"
     status: str = "needs_review"
+    change_classification: Literal[
+        "NEW", "MODIFIED", "UNCHANGED", "SUPERSEDED", "POTENTIAL_CONFLICT", "NEEDS_REVIEW"
+    ] = "NEW"
+    previous_requirement: str | None = None
+    amended_requirement: str | None = None
+    source_document: str = ""
+    page_number: int = 1
+    evidence_references: list[Citation] = Field(default_factory=list)
+    surrounding_context: str = ""
+    verification_status: Literal[
+        "verified", "partially_verified", "unverified", "needs_human_review"
+    ] = "verified"
+
+    document_type: str = "circular"
+    model_quote: str | None = None
+    excerpt_char_start: int | None = None
+    excerpt_char_end: int | None = None
+    baseline_citation: Citation | None = None
+    changed_values: list[dict[str, Any]] = Field(default_factory=list)
+    review_reasons: list[str] = Field(default_factory=list)
+    extraction_method: str = "deterministic_verified"
+    baseline_available: bool = True
+
+    @property
+    def change_type(self) -> str:
+        return self.change_classification
+
+    @property
+    def source_page(self) -> int:
+        return self.page_number
+
+    @property
+    def deadline(self) -> str:
+        return self.deadline_or_frequency
+
+    @property
+    def validation_status(self) -> str:
+        return self.verification_status
 
 
 class PolicyFinding(StrictModel):
@@ -52,6 +101,8 @@ class PolicyFinding(StrictModel):
     operational_impact: str
     recommended_action: str
     confidence: float = Field(ge=0, le=1)
+    evidence_confidence: float = Field(default=0.0, ge=0, le=1)
+    model_reported_confidence: float | None = Field(default=None, ge=0, le=1)
     evidence_limitations: list[str] = Field(default_factory=list)
 
 
@@ -64,12 +115,13 @@ class RuleCondition(StrictModel):
 class RuleProposal(StrictModel):
     rule_id: str
     version: StrictInt = Field(ge=1)
+    change_id: str | None = None
     business_purpose: str
     source_obligation_ids: list[str] = Field(min_length=1)
     source_policy_references: list[str] = Field(default_factory=list)
     description: str
-    trigger_conditions: list[RuleCondition] = Field(min_length=1)
-    required_inputs: list[str] = Field(min_length=1)
+    trigger_conditions: list[RuleCondition] = Field(default_factory=list)
+    required_inputs: list[str] = Field(default_factory=list)
     decision_outcomes: list[str] = Field(min_length=1)
     exceptions: list[str] = Field(default_factory=list)
     effective_date: str = "not_specified"
@@ -79,10 +131,23 @@ class RuleProposal(StrictModel):
     validation_criteria: list[str] = Field(min_length=1)
     rollback_considerations: str
     supporting_citations: list[Citation] = Field(min_length=1)
+    baseline_rule: SandboxRule | None = None
+    sandbox_rule: SandboxRule | None = None
+    unrelated_product_types: list[str] = Field(default_factory=list)
     action: Literal[
         "flag_review", "second_review", "require_exception_reason", "retention_gap"
     ]
     status: Literal["draft", "validated", "approved_for_export"] = "draft"
+    existing_policy_provision: str | None = None
+    proposed_rule: str | None = None
+    reason_for_change: str | None = None
+    operational_impact: str | None = None
+    confidence: float = Field(default=0.85, ge=0.0, le=1.0)
+    review_reasons: list[str] = Field(default_factory=list)
+
+    @property
+    def obligation_id(self) -> str:
+        return self.source_obligation_ids[0] if self.source_obligation_ids else ""
 
 
 class MappingResult(StrictModel):
@@ -141,6 +206,8 @@ class TestSummary(StrictModel):
     invalid: int
     pass_rate: float | None
     results: list[TestResult]
+    sandbox_suite_id: str | None = None
+    pending: int = 0
 
 
 class ApprovalRecord(StrictModel):

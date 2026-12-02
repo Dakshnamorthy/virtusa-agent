@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "CIDAN-001",
+  "authoring_run_id": null,
+  "timestamp": "2026-12-02T06:15:12.345280+00:00",
+  "status": "completed",
+  "completed_at": "2025-04-23T10:24:00+00:00",
+  "execution_time_seconds": 6.4,
+  "synthetic_fixture": true
+}

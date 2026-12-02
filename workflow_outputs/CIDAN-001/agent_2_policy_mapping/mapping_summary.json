@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "CIDAN-001",
+  "mapping_run_id": null,
+  "timestamp": "2026-12-02T06:15:12.331541+00:00",
+  "total_obligations": 6,
+  "total_findings": 6,
+  "status_counts": {
+    "covered": 1,
+    "partially_covered": 2,
+    "potential_conflict": 1,
+    "not_found": 1,
+    "requires_human_review": 1
+  },
+  "fully_covered_count": 1,
+  "partially_covered_count": 2,
+  "potential_conflict_count": 1,
+  "not_found_count": 1,
+  "requires_human_review_count": 1,
+  "synthetic_fixture": true
+}

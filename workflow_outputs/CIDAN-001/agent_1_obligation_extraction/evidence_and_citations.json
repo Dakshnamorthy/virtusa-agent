@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.1.0",
+  "workflow_id": "CIDAN-001",
+  "extraction_run_id": null,
+  "timestamp": "2026-12-02T06:15:12.318859+00:00",
+  "total_citations": 6,
+  "evidence": [
+    {
+      "obligation_id": "OBL-001",
+      "clause_id": "2.1",
+      "source_document": "Amendment Policy_2026.pdf",
+      "page_number": 1,
+      "exact_supporting_excerpt": "Priority service for senior citizens (60+) with dedicated service bands shall be introduced across all retail branches.",
+      "surrounding_context": "Section 2: Senior Citizen Care and Assisted Services\nClause 2.1: Priority service for senior citizens (60+) with dedicated service bands shall be introduced across all retail branches. This supersedes the previous uniform queuing framework.",
+      "verification_status": "verified",
+      "confidence": 0.95,
+      "ambiguities": [],
+      "synthetic_fixture": true
+    },
+    {
+      "obligation_id": "OBL-002",
+      "clause_id": "2.2",
+      "source_document": "Amendment Policy_2026.pdf",
+      "page_number": 1,
+      "exact_supporting_excerpt": "Branches must provide dedicated assisted digital support for customers aged 60+ seeking self-service digital adoption.",
+      "surrounding_context": "Clause 2.2: Branches must provide dedicated assisted digital support for customers aged 60+ seeking self-service digital adoption. Staff shall be trained on assisted kiosk workflows.",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "ambiguities": [],
+      "synthetic_fixture": true
+    },
+    {
+      "obligation_id": "OBL-003",
+      "clause_id": "2.3",
+      "source_document": "Amendment Policy_2026.pdf",
+      "page_number": 2,
+      "exact_supporting_excerpt": "Inbound customer care systems shall provide priority routing and direct specialist access for customers aged 70+ with access difficulties.",
+      "surrounding_context": "Clause 2.3: Inbound customer care systems shall provide priority routing and direct specialist access for customers aged 70+ with access difficulties, bypassing multi-level automated menus.",
+      "verification_status": "verified",
+      "confidence": 0.93,
+      "ambiguities": [],
+      "synthetic_fixture": true
+    },
+    {
+      "obligation_id": "OBL-004",
+      "clause_id": "2.4",
+      "source_document": "Amendment Policy_2026.pdf",
+      "page_number": 2,
+      "exact_supporting_excerpt": "Additional transaction alert safeguards including outbound verification call for transactions exceeding 50,000 shall be enforced for customers aged 80+.",
+      "surrounding_context": "Clause 2.4: Additional transaction alert safeguards including outbound verification call for transactions exceeding 50,000 shall be enforced for customers aged 80+. Exemption applies only to recurring pre-authorized mandates.",
+      "verification_status": "verified",
+      "confidence": 0.96,
+      "ambiguities": [],
+      "synthetic_fixture": true
+    },
+    {
+      "obligation_id": "OBL-005",
+      "clause_id": "2.5",
+      "source_document": "Amendment Policy_2026.pdf",
+      "page_number": 2,
+      "exact_supporting_excerpt": "Acknowledge senior-citizen complaints within 1 working day and target resolution within 7 working days.",
+      "surrounding_context": "Clause 2.5: Dispute and Grievance Resolution for Elderly Customers.\nAcknowledge senior-citizen complaints within 1 working day and target resolution within 7 working days. Replaces earlier SLA of 2 working days acknowledgement and 10 working days resolution from 2025 Baseline Policy.",
+      "verification_status": "verified",
+      "confidence": 0.98,
+      "ambiguities": [],
+      "synthetic_fixture": true
+    },
+    {
+      "obligation_id": "OBL-006",
+      "clause_id": "2.6",
+      "source_document": "Amendment Policy_2026.pdf",
+      "page_number": 3,
+      "exact_supporting_excerpt": "Clause 2.6: Compliance records shall be maintained with mandatory monthly internal reviews and quarterly reporting to the customer service committee.",
+      "surrounding_context": "Clause 2.6: Reporting Cadence and Oversight.\nCompliance records shall be maintained with mandatory monthly internal reviews and quarterly reporting to the customer service committee. Prior provisions for annual review are hereby superseded.",
+      "verification_status": "verified",
+      "confidence": 0.94,
+      "ambiguities": [],
+      "synthetic_fixture": true
+    }
+  ]
+}

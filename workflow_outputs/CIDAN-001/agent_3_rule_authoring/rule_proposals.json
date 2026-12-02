@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "CIDAN-001",
+  "authoring_run_id": null,
+  "timestamp": "2026-12-02T06:15:12.337458+00:00",
+  "total_proposals": 2,
+  "eligible_findings_evaluated": 2,
+  "draft_count": 2,
+  "sandbox_ready_count": 1,
+  "status_counts": {
+    "draft": 2
+  },
+  "action_counts": {
+    "require_exception_reason": 1,
+    "second_review": 1
+  },
+  "risk_counts": {
+    "medium": 1,
+    "high": 1
+  },
+  "proposals": [
+    {
+      "rule_id": "RULE-2-2-REV",
+      "version": 1,
+      "change_id": "CHG-2-2",
+      "business_purpose": "Mandate credential protection safeguards during assisted digital banking sessions for senior citizens.",
+      "source_obligation_ids": [
+        "OBL-002"
+      ],
+      "source_policy_references": [
+        "Clause 2.2 Digital assistance"
+      ],
+      "description": "Require exception reason logging and prohibit staff capture of credentials/OTP during branch kiosk assistance.",
+      "trigger_conditions": [
+        {
+          "field": "is_emergency",
+          "operator": "eq",
+          "value": true
+        }
+      ],
+      "required_inputs": [
+        "transaction_id",
+        "is_emergency"
+      ],
+      "decision_outcomes": [
+        "require_exception_reason"
+      ],
+      "exceptions": [
+        "Supervised emergency recovery by branch manager"
+      ],
+      "effective_date": "2026-04-01",
+      "assumptions": [
+        "Branch kiosks support guided assistance mode"
+      ],
+      "unresolved_questions": [
+        "Requires compliance confirmation of kiosk supervisor override protocol."
+      ],
+      "risk_level": "medium",
+      "validation_criteria": [
+        "Verify credential entry is blocked during assisted kiosk session."
+      ],
+      "rollback_considerations": "Revert to standard staff assistance guidelines with supervisory log.",
+      "supporting_citations": [
+        {
+          "document_id": "doc-amd-2026",
+          "filename": "Amendment Policy_2026.pdf",
+          "document_type": "amendment",
+          "page": 1,
+          "excerpt": "Clause 2.2: Branches must provide dedicated assisted digital support for customers aged 60+ seeking self-service digital adoption.",
+          "chunk_id": "chunk-amd-2026-p1-c2.2"
+        },
+        {
+          "document_id": "doc-policy-2025",
+          "filename": "Baseline_Policy_2025.pdf",
+          "document_type": "policy_handbook",
+          "page": 2,
+          "excerpt": "Clause 2.2 Digital banking support: General assistance provided upon customer request at branch kiosks.",
+          "chunk_id": "chunk-pol-2025-p2-c2.2"
+        }
+      ],
+      "baseline_rule": null,
+      "sandbox_rule": null,
+      "unrelated_product_types": [
+        "trade_finance"
+      ],
+      "action": "require_exception_reason",
+      "status": "draft",
+      "existing_policy_provision": "Clause 2.2 Digital assistance",
+      "proposed_rule": "Require exception reason logging and prohibit staff capture of credentials/OTP during branch kiosk assistance.",
+      "reason_for_change": "Existing policy provides general assistance but lacks credential safety safeguards against OTP/PIN capture.",
+      "operational_impact": "Prevents potential security breaches during assisted digital banking kiosk adoption.",
+      "confidence": 0.8,
+      "review_reasons": [
+        "Supervisory override protocol requires operational compliance approval."
+      ],
+      "sandbox_readiness": false,
+      "synthetic_fixture": true,
+      "obligation_id": "OBL-002"
+    },
+    {
+      "rule_id": "RULE-2-5-SLA",
+      "version": 1,
+      "change_id": "CHG-2-5",
+      "business_purpose": "Update senior citizen grievance escalation timers to align with mandated 1-day acknowledgment and 7-day resolution SLAs.",
+      "source_obligation_ids": [
+        "OBL-005"
+      ],
+      "source_policy_references": [
+        "Clause 2.5 Grievance handling"
+      ],
+      "description": "Flag grievance cases exceeding 7 days retention/resolution time for mandatory second review.",
+      "trigger_conditions": [
+        {
+          "field": "retention_days",
+          "operator": "gt",
+          "value": 7
+        }
+      ],
+      "required_inputs": [
+        "transaction_id",
+        "retention_days"
+      ],
+      "decision_outcomes": [
+        "second_review"
+      ],
+      "exceptions": [
+        "Legal or regulatory escalation holds"
+      ],
+      "effective_date": "2026-04-01",
+      "assumptions": [
+        "Grievance tracking CRM records resolution elapsed days"
+      ],
+      "unresolved_questions": [],
+      "risk_level": "high",
+      "validation_criteria": [
+        "Verify complaint cases open > 7 days trigger second review alert."
+      ],
+      "rollback_considerations": "Maintain prior 10-day timer threshold in sandbox staging environment.",
+      "supporting_citations": [
+        {
+          "document_id": "doc-amd-2026",
+          "filename": "Amendment Policy_2026.pdf",
+          "document_type": "amendment",
+          "page": 2,
+          "excerpt": "Acknowledge senior-citizen complaints within 1 working day and target resolution within 7 working days.",
+          "chunk_id": "chunk-amd-2026-p2-c2.5"
+        },
+        {
+          "document_id": "doc-policy-2025",
+          "filename": "Baseline_Policy_2025.pdf",
+          "document_type": "policy_handbook",
+          "page": 2,
+          "excerpt": "Clause 2.5 Grievance handling: Acknowledge senior-citizen complaints within 2 working days; target resolution within 10 working days.",
+          "chunk_id": "chunk-pol-2025-p2-c2.5"
+        }
+      ],
+      "baseline_rule": {
+        "rule_id": "RULE-2-5-SLA",
+        "version": 1,
+        "change_id": "CHG-2-5",
+        "product_type": "retail_banking",
+        "conditions": [
+          {
+            "field": "retention_days",
+            "operator": "gt",
+            "value": 10
+          }
+        ],
+        "logical_operator": "AND",
+        "outcome_when_matched": "second_review",
+        "outcome_when_unmatched": "standard_processing",
+        "manual_review_reason": null
+      },
+      "sandbox_rule": {
+        "rule_id": "RULE-2-5-SLA",
+        "version": 2,
+        "change_id": "CHG-2-5",
+        "product_type": "retail_banking",
+        "conditions": [
+          {
+            "field": "retention_days",
+            "operator": "gt",
+            "value": 7
+          }
+        ],
+        "logical_operator": "AND",
+        "outcome_when_matched": "second_review",
+        "outcome_when_unmatched": "standard_processing",
+        "manual_review_reason": null
+      },
+      "unrelated_product_types": [
+        "commercial_loans"
+      ],
+      "action": "second_review",
+      "status": "draft",
+      "existing_policy_provision": "Clause 2.5 Grievance handling: Target resolution within 10 working days.",
+      "proposed_rule": "Flag grievance cases exceeding 7 days retention/resolution time for mandatory second review.",
+      "reason_for_change": "Direct conflict between existing 10-day resolution SLA and circular mandated 7-day SLA.",
+      "operational_impact": "Eliminates risk of regulatory non-compliance for unresolved senior citizen grievances.",
+      "confidence": 0.85,
+      "review_reasons": [],
+      "sandbox_readiness": true,
+      "synthetic_fixture": true,
+      "obligation_id": "OBL-005"
+    }
+  ]
+}

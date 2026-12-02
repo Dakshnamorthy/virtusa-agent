@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.1.0",
+  "workflow_id": "CIDAN-001",
+  "extraction_run_id": null,
+  "timestamp": "2026-12-02T06:15:12.321658+00:00",
+  "documents_count": 2,
+  "document_names": [
+    "Baseline_Policy_2025.pdf",
+    "Amendment_Policy_2026.pdf"
+  ],
+  "document_types": [
+    "baseline_policy",
+    "amendment"
+  ],
+  "total_pages": 7,
+  "pages_processed": 7,
+  "coverage_percentage": 100.0,
+  "total_chunks": 14,
+  "chunks_processed": 14,
+  "chunk_coverage_percentage": 100.0,
+  "quality_checks": {
+    "all_pages_processed": true,
+    "clause_and_table_extraction": true,
+    "amendment_relationship_detected": true,
+    "duplicate_obligations_checked": true,
+    "source_excerpts_preserved": true,
+    "extraction_quality_score": 94.0,
+    "missing_clauses": [],
+    "duplicates_detected": [],
+    "human_review_required": 0
+  },
+  "synthetic_fixture": true
+}

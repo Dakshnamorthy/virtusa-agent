@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "CIDAN-001",
+  "authoring_run_id": null,
+  "timestamp": "2026-12-02T06:15:12.341031+00:00",
+  "total_citations": 4,
+  "evidence": [
+    {
+      "rule_id": "RULE-2-2-REV",
+      "obligation_id": "OBL-002",
+      "document_id": "doc-amd-2026",
+      "filename": "Amendment Policy_2026.pdf",
+      "document_type": "amendment",
+      "page": 1,
+      "chunk_id": "chunk-amd-2026-p1-c2.2",
+      "excerpt": "Clause 2.2: Branches must provide dedicated assisted digital support for customers aged 60+ seeking self-service digital adoption.",
+      "is_valid": true,
+      "synthetic_fixture": true
+    },
+    {
+      "rule_id": "RULE-2-2-REV",
+      "obligation_id": "OBL-002",
+      "document_id": "doc-policy-2025",
+      "filename": "Baseline_Policy_2025.pdf",
+      "document_type": "policy_handbook",
+      "page": 2,
+      "chunk_id": "chunk-pol-2025-p2-c2.2",
+      "excerpt": "Clause 2.2 Digital banking support: General assistance provided upon customer request at branch kiosks.",
+      "is_valid": true,
+      "synthetic_fixture": true
+    },
+    {
+      "rule_id": "RULE-2-5-SLA",
+      "obligation_id": "OBL-005",
+      "document_id": "doc-amd-2026",
+      "filename": "Amendment Policy_2026.pdf",
+      "document_type": "amendment",
+      "page": 2,
+      "chunk_id": "chunk-amd-2026-p2-c2.5",
+      "excerpt": "Acknowledge senior-citizen complaints within 1 working day and target resolution within 7 working days.",
+      "is_valid": true,
+      "synthetic_fixture": true
+    },
+    {
+      "rule_id": "RULE-2-5-SLA",
+      "obligation_id": "OBL-005",
+      "document_id": "doc-policy-2025",
+      "filename": "Baseline_Policy_2025.pdf",
+      "document_type": "policy_handbook",
+      "page": 2,
+      "chunk_id": "chunk-pol-2025-p2-c2.5",
+      "excerpt": "Clause 2.5 Grievance handling: Acknowledge senior-citizen complaints within 2 working days; target resolution within 10 working days.",
+      "is_valid": true,
+      "synthetic_fixture": true
+    }
+  ]
+}

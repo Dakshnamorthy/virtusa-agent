@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.1.0",
+  "workflow_id": "CIDAN-001",
+  "extraction_run_id": null,
+  "timestamp": "2026-12-02T06:15:12.316668+00:00",
+  "summary": {
+    "new": 3,
+    "modified": 3,
+    "unchanged": 0,
+    "superseded": 0,
+    "potential_conflict": 0,
+    "needs_review": 0
+  },
+  "total_analyzed": 6,
+  "comparison_items": [
+    {
+      "obligation_id": "OBL-001",
+      "clause_id": "2.1",
+      "classification": "MODIFIED",
+      "baseline_requirement": "Uniform general queuing without service bands.",
+      "amended_requirement": "Priority service for senior citizens (60+) with service bands introduced.",
+      "effective_date": "2026-04-01",
+      "responsible_function": "Branch Operations",
+      "key_changes": [
+        "Status: MODIFIED",
+        "Action: Dedicated priority queue bands"
+      ],
+      "source_document": "Amendment Policy_2026.pdf",
+      "page_number": 1
+    },
+    {
+      "obligation_id": "OBL-002",
+      "clause_id": "2.2",
+      "classification": "NEW",
+      "baseline_requirement": "None (New requirement introduced)",
+      "amended_requirement": "Assisted digital support for customers aged 60+.",
+      "effective_date": "2026-04-01",
+      "responsible_function": "Digital Banking",
+      "key_changes": [
+        "Status: NEW",
+        "Action: Branch digital assistance"
+      ],
+      "source_document": "Amendment Policy_2026.pdf",
+      "page_number": 1
+    },
+    {
+      "obligation_id": "OBL-003",
+      "clause_id": "2.3",
+      "classification": "NEW",
+      "baseline_requirement": "None (New requirement introduced)",
+      "amended_requirement": "Priority routing and support for customers aged 70+ with access difficulties.",
+      "effective_date": "2026-05-01",
+      "responsible_function": "Contact Center",
+      "key_changes": [
+        "Status: NEW",
+        "Action: Direct specialist routing without IVR"
+      ],
+      "source_document": "Amendment Policy_2026.pdf",
+      "page_number": 2
+    },
+    {
+      "obligation_id": "OBL-004",
+      "clause_id": "2.4",
+      "classification": "NEW",
+      "baseline_requirement": "None (New requirement introduced)",
+      "amended_requirement": "Additional transaction alert safeguards for customers aged 80+.",
+      "effective_date": "2026-05-01",
+      "responsible_function": "Fraud Risk",
+      "key_changes": [
+        "Status: NEW",
+        "Threshold: > 50,000 INR verification call"
+      ],
+      "source_document": "Amendment Policy_2026.pdf",
+      "page_number": 2
+    },
+    {
+      "obligation_id": "OBL-005",
+      "clause_id": "2.5",
+      "classification": "MODIFIED",
+      "baseline_requirement": "Acknowledge within 2 working days; resolution within 10 working days.",
+      "amended_requirement": "Acknowledge within 1 working day and resolve within 7 working days.",
+      "effective_date": "2026-04-01",
+      "responsible_function": "Grievance Redressal",
+      "key_changes": [
+        "Status: MODIFIED",
+        "Acknowledgement SLA: 2 working days -> 1 working day",
+        "Resolution SLA: 10 working days -> 7 working days"
+      ],
+      "before_after_metrics": {
+        "baseline_label": "2025 (Baseline)",
+        "amendment_label": "2026 (Amendment)",
+        "metrics": [
+          {
+            "label": "Acknowledge within",
+            "before": "2 working days",
+            "after": "1 working day"
+          },
+          {
+            "label": "Target resolution",
+            "before": "10 working days",
+            "after": "7 working days"
+          }
+        ]
+      },
+      "source_document": "Amendment Policy_2026.pdf",
+      "page_number": 2
+    },
+    {
+      "obligation_id": "OBL-006",
+      "clause_id": "2.6",
+      "classification": "MODIFIED",
+      "baseline_requirement": "Annual compliance summary and dispute logs.",
+      "amended_requirement": "Enhanced records, monthly review and quarterly reporting.",
+      "effective_date": "2026-04-01",
+      "responsible_function": "Compliance",
+      "key_changes": [
+        "Status: MODIFIED",
+        "Cadence: Annual -> Monthly review + Quarterly reporting"
+      ],
+      "source_document": "Amendment Policy_2026.pdf",
+      "page_number": 3
+    }
+  ],
+  "synthetic_fixture": true
+}
