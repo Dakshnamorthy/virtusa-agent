@@ -147,7 +147,36 @@ def _invoke_openai_structured(
         content = "\n".join(lines).strip()
     if not content:
         raise ValueError(f"Empty structured response from {model_name} for {schema.__name__}.")
-    return schema.model_validate_json(content)
+    from pydantic import ValidationError
+
+    try:
+        return schema.model_validate_json(content)
+    except ValidationError as exc:
+        if not use_json_object:
+            raise
+        length_errors = [
+            err for err in exc.errors()
+            if err.get("type") in ("string_too_long", "too_long") and err.get("ctx", {}).get("max_length")
+        ]
+        if not length_errors:
+            raise
+        parsed = json.loads(content)
+        for err in length_errors:
+            loc = err.get("loc", ())
+            max_len = int(err["ctx"]["max_length"])
+            if not loc:
+                continue
+            target = parsed
+            for part in loc[:-1]:
+                if isinstance(target, (dict, list)):
+                    target = target[part]
+            last = loc[-1]
+            val = target[last]
+            if isinstance(val, str) and len(val) > max_len:
+                target[last] = (val[: max_len - 3].rstrip() + "...") if max_len > 10 else val[:max_len]
+            elif isinstance(val, list) and len(val) > max_len:
+                target[last] = val[:max_len]
+        return schema.model_validate(parsed)
 
 
 _invoke_railway_structured = _invoke_openai_structured
